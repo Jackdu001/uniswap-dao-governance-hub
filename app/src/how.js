@@ -32,7 +32,7 @@ const HOW = {
       { h: "It's the owner, not a guard", p: "The timelock isn't controlled by a person, a board or a multisig. It obeys only the voting contract. That's what makes a UNI vote binding.",
         fig: { type: "flow", nodes: [{ t: "UNI holders", s: "vote", k: "v" }, { a: "A passed vote gives the order", t: "Voting contract", k: "p" }, { a: "Waits two days", t: "Timelock", s: "holds the treasury, owns the settings", k: "d" }, { a: "Then acts", t: "Treasury, fees and other contracts" }] } },
     ],
-    src: [["Timelock code", GH + "governance/blob/master/contracts/Timelock.sol"], ["Voting contract code", "https://etherscan.io/address/0x53a328F4086d7C0F1Fa19e594c9b842125263026#code"], ["Governance process", D + "ecosystem/governance/governance-process"], ["Proposal #105", "https://cactushq.xyz/gov/uniswap/proposal/105"]],
+    src: [["Timelock code", GH + "governance/blob/master/contracts/Timelock.sol"], ["The voting contract", "https://etherscan.io/address/0x408ED6354d4973f66138C91495F2f2FCbd8724C3"], ["Governance process", D + "ecosystem/governance/governance-process"], ["Proposal #105", "https://cactushq.xyz/gov/uniswap/proposal/105"]],
   },
   treasury: {
     open: "The treasury is one contract, and only a passed vote can open it. Nearly everything in it is UNI.",
