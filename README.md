@@ -7,7 +7,7 @@
 </h3>
 
 <p align="center">
-  <a href="#status"><img src="https://img.shields.io/badge/Status-being%20built-D97706" alt="Status: being built"></a>
+  <a href="#status"><img src="https://img.shields.io/badge/Status-working-4D9440" alt="Status: working"></a>
   <a href="https://snapshot.box/#/s:uniswapgovernance.eth"><img src="https://img.shields.io/badge/Snapshot-test%20votes-C08A16" alt="Snapshot: test votes"></a>
   <a href="https://cactushq.xyz/gov/uniswap"><img src="https://img.shields.io/badge/Cactus-real%20votes-2F66B3" alt="Cactus: real votes"></a>
   <a href="https://gov.uniswap.org"><img src="https://img.shields.io/badge/Forum-gov.uniswap.org-D6156C" alt="Forum: gov.uniswap.org"></a>
@@ -15,23 +15,27 @@
 </p>
 
 People who hold **UNI**, Uniswap's token, vote on how Uniswap is run. The proposals are spread
-over several sites and written for insiders. This hub will bring them together in one app,
-explain each one in plain words, and send an alert when there is something to vote on.
+over several sites and written for insiders. This hub brings them together in one app,
+explains each one in plain words, and sends an alert when there is something to vote on.
 
-It will only read and explain. It will never ask for a wallet, and it will never vote for you.
+It only reads and explains. It never asks for a wallet, and it never votes for you.
+
+<p align="center">
+  <img src="assets/app.jpg" width="100%" alt="Three screens of the app side by side on a phone: a proposal's explainer with a diagram of how fees turn into burned UNI, the Learn page on Unichain, and the Learn page on how a version 1 pool works.">
+</p>
 
 This is a personal project. It is not made by, approved by or connected to Uniswap Labs, the
 Uniswap Foundation or the Uniswap DAO.
 
 - [How it works](#how-it-works)
-- [What it will show](#what-it-will-show)
+- [What it shows](#what-it-shows)
 - [Who it is for](#who-it-is-for)
 - [Where the information comes from](#where-the-information-comes-from)
 - [Status](#status)
 
 ## How it works
 
-A proposal moves through five steps, and the hub will follow it from start to finish:
+A proposal moves through five steps, and the hub follows it from start to finish:
 
 1. **Idea.** Someone posts it on the Uniswap forum, and people respond.
 2. **Test vote.** A vote on Snapshot shows how much support it has. It changes nothing by
@@ -46,11 +50,11 @@ A proposal that fails the real vote stops there.
 <p align="center">
   <picture>
     <source media="(max-width: 640px)" srcset="assets/pipeline-phone.svg">
-    <img src="assets/pipeline.svg" width="100%" alt="The path of a proposal. One, an idea is posted on the forum. Two, a test vote on Snapshot, which some proposals skip. Three, the binding vote on-chain. Four, a waiting period. Five, the change is carried out. Alongside it, the hub will read forum posts quietly, explain each vote and send alerts when it is posted, open, closing soon and decided, explain the wait, and send an alert when the change is executed.">
+    <img src="assets/pipeline.svg" width="100%" alt="The path of a proposal. One, an idea is posted on the forum. Two, a test vote on Snapshot, which some proposals skip. Three, the binding vote on-chain. Four, a waiting period. Five, the change is carried out. Alongside it, the hub reads forum posts quietly, explains each vote and sends alerts when it is posted, open, closing soon and decided, explains the wait, and sends an alert when the change is executed.">
   </picture>
 </p>
 
-## What it will show
+## What it shows
 
 | Screen | What is on it |
 |---|---|
@@ -62,7 +66,7 @@ A proposal that fails the real vote stops there.
 ## Who it is for
 
 Anyone who wants to follow or vote on Uniswap proposals without already being an expert. Every
-technical word will open its own short explanation when you tap it.
+technical word opens its own short explanation when you tap it.
 
 ## Where the information comes from
 
@@ -73,4 +77,9 @@ technical word will open its own short explanation when you tap it.
 
 ## Status
 
-The plan is finished and the app is not built yet. A picture of it will go here once it exists.
+The app is built and working. It checks Snapshot, Cactus and the forum twice a day, at 10:17 AM and
+8:17 PM New York time.
+
+The app itself is private, so there is no public link to it. This repository holds all of its code.
+To look around with made-up numbers, run `node app/build.mjs`, start any local web server in this
+folder and open `app/dev/index.html`. [PROGRESS.md](PROGRESS.md) lists what was built and tested.

@@ -1,18 +1,28 @@
 # Progress
 
-What is done, and what comes next. Updated with every step.
+Every step of the build is done. New proposals and numbers are added by the twice-a-day check, not here.
 
 | Step | State |
 |---|---|
 | Front page of this repository | Done |
-| Test that a scheduled check can read Snapshot, Cactus and the forum by itself | Done, it reads all three |
+| Test that a scheduled check can read Snapshot, Cactus and the forum by itself | Done |
 | The look, with sample content | Done |
-| Home: open votes, treasury, burned UNI, delegates | Done, waiting for the full test |
-| Proposals: original text, explainer, votes, what people think | Done, waiting for the full test |
-| Forum: every section, with background and explainers | Done, waiting for the full test |
-| Learn Uniswap and every "How it works" | Done, waiting for the full test |
-| Twice-a-day check and alerts | Rules pass a replay of 21 real votes and 80 special cases. The first real run sent one correct alert. A run that has to stay silent comes next |
-| Full test of the finished app | Under way. A fresh reader answered every question from the explainers alone and listed 40 spots to improve, now rewritten |
+| Home: open votes, treasury, burned UNI, delegates | Done |
+| Proposals: original text, explainer, votes, what people think | Done |
+| Forum: every section, with background and explainers | Done |
+| Learn Uniswap and every "How it works" | Done |
+| Twice-a-day check and alerts | Done, runs at 10:17 AM and 8:17 PM New York time |
+| Full test of the finished app | Done |
+
+## What the full test covered
+
+- **Layout:** `app/dev/audit.html` opened every screen at four widths, from a small iPhone to a computer, pressed 1,496
+  things and opened 4,137 terms. It found nothing cut off, overlapping or sticking out.
+- **Alerts:** a replay of 21 real votes and 80 special cases all came out right, and nothing was sent twice. Two real
+  scheduled runs followed: one sent the right alert, and one with nothing new stayed silent.
+- **Explainers:** a fresh reader answered 20 questions from the explainers alone. What was unclear was rewritten.
+- **Facts:** numbers, original texts, addresses and links were compared with Snapshot, Cactus, the forum and Uniswap's
+  own documents.
 
 ## How the app is put together
 
