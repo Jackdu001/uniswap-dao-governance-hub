@@ -18,7 +18,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;-webkit-
 .hero i{position:absolute;z-index:-1;background:center/contain no-repeat;pointer-events:none}
 .hero .g1{width:190px;height:190px;right:-84px;top:16px;background-image:url(art/coin.webp)}
 .hero .g2{width:220px;height:220px;left:-142px;top:250px;background-image:url(art/ring.webp);opacity:.9}
-.hero .g3{width:150px;height:150px;left:64px;top:30px;background-image:url(art/bar.webp);opacity:.75}
+.hero .g3{width:150px;height:150px;left:8%;top:34px;background-image:url(art/bar.webp);opacity:.75}
 .hero .g4{width:210px;height:210px;right:-74px;bottom:-96px;background-image:url(art/links.webp);opacity:.82}
 @media(min-width:760px){.hero .g1{width:350px;height:350px;right:max(-60px,calc(50vw - 680px));top:76px}.hero .g2{width:330px;height:330px;left:max(-110px,calc(50vw - 720px));top:150px}.hero .g3{width:230px;height:230px;left:22%;top:24px}.hero .g4{width:290px;height:290px;right:max(40px,calc(50vw - 500px));bottom:-176px}}
 .crumb{border-bottom:1px solid rgba(190,214,232,.55);text-align:left;font-size:15px}
