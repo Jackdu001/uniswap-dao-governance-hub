@@ -13,13 +13,13 @@ const HOW = {
         { a: "Only if it passes", t: "On-chain vote", s: "2-day wait, then about 6 days of voting. Needs {{quorum}} UNI in favor", k: "p" },
         { a: "Only if it passes", t: "Timelock", s: "2-day wait", k: "p" },
         { a: "Anyone can press the button", t: "Executed", s: "The code runs and the change is real", k: "d" }] },
-        p: ["The first two stages are a conversation. They're off-chain, so they can stop a bad idea, but they can't move money or change a contract.", "The last three are binding. Once a proposal passes the on-chain vote, nobody can refuse it or change it. Somebody still has to press the button that runs it, but anyone may, and the code does exactly what was voted on."] },
+        p: ["The first two stages are a conversation. They're off-chain, so they can stop a bad idea, but they can't move money or change a contract.", "The last three are binding. Once a proposal passes the on-chain vote, no company or board has to approve it, and nobody can change it. Somebody still has to press the button that runs it, but anyone may, and the code does exactly what was voted on. Until that button is pressed, its author can still call it off.", "Forum and Snapshot come first because the DAO agreed to work that way. The contracts themselves only enforce the last three."] },
       { h: "Three rules decide the on-chain vote", p: "They work like rules for a shareholder meeting: who may put an item on the ballot, how many votes make it valid, and which side has more.",
         pk: "Each rule comes with its own example, in the same order.", pairs: [
         ["To put a proposal on-chain, an address needs {{threshold}} UNI of voting power behind it.", "An author holds 200,000 UNI and is delegated 900,000 more. That's 1.1 million, so they can submit."],
         ["At least {{quorum}} UNI must vote for it. This is the quorum, and only votes in favor count toward it.", "38 million vote for and 0 against. It still fails, because 38 is under 40."],
         ["More UNI must vote for it than against it.", "45 million for and 46 million against. It passes the quorum but fails, because more voted no."]] },
-      { h: "Some proposals skip a step", p: ["Routine changes to protocol fees use the expedited process: no RFC, straight to Snapshot, then the on-chain vote. UNI holders agreed to that shortcut in UNIfication.", "A proposal can also go straight on-chain without Snapshot. That's why the app watches both places."] },
+      { h: "Some proposals skip a step", p: ["Routine changes to protocol fees use the expedited process: no RFC, straight to Snapshot, then the on-chain vote. UNI holders agreed to that shortcut in UNIfication.", "The contracts would also accept a proposal that skipped Snapshot. That's unusual, and voters may reject it for that reason, but it's why the app watches both places."] },
     ],
     src: [["Governance process", D + "ecosystem/governance/governance-process"], ["Governance contracts", GH + "governance"], ["Cactus", "https://cactushq.xyz/gov/uniswap"]],
   },
@@ -57,14 +57,14 @@ const HOW = {
         ["Your UNI stays in your wallet. Only the voting power is pointed elsewhere.", "Your wallet still shows 500 UNI, and you can sell them any time."],
         ["That address can now vote with your UNI on every on-chain proposal.", "You open Cactus and vote with 500 votes."],
         ["You can switch or take it back at any time.", "You get busy, so you name a delegate you trust. They now vote with your 500."]] },
-      { h: "The date that catches people out", p: ["The voting contract looks at who had which votes at the moment voting opens. Delegate before then, or your UNI doesn't count for that proposal.", "UNI sitting on an exchange isn't in your wallet, so you can't delegate it.", "The same goes for the Snapshot poll before it. Snapshot counts delegated votes too."],
+      { h: "The date that catches people out", p: ["The voting contract looks at who had which votes at the moment voting opens. Delegate before then, or your UNI doesn't count for that proposal.", "Snapshot counts delegated votes as well. It looks at who had them when the poll was created, so delegate before that.", "UNI sitting on an exchange isn't in your wallet, so you can't delegate it for either vote."],
         fig: { type: "time", title: "When you need to be ready", steps: [["Day 0", "Proposal goes on-chain", "You still have about 2 days to delegate"], ["Day 2", "Voting opens", "Voting power is locked in for this vote"], ["Day 8", "Voting closes", "Votes are counted"]] } },
-      { h: "Why a few names matter so much", p: "Of the 1 billion UNI, about {{delegated}} million is delegated to anyone. A handful of large addresses can carry a vote most of the way to quorum.", fig: { type: "bars", title: "How far the delegated votes stretch, in millions of UNI", rows: [{ l: "All UNI ever created", v: 1000, t: "1,000M", c: 5 }, { l: "Delegated, so able to vote", v: 164, t: "{{delegated}}M", c: 0 }, { l: "Needed to pass", v: 40, t: "40M", c: 1 }] } },
+      { h: "Why a few names matter so much", p: "Of the 1 billion UNI, about {{delegated}} million is delegated to anyone. A handful of large addresses can carry a vote to quorum by themselves.", fig: { type: "bars", title: "How far the delegated votes stretch, in millions of UNI", rows: [{ l: "All UNI ever created", v: 1000, t: "1,000M", c: 5 }, { l: "Delegated, so able to vote", v: 164, t: "{{delegated}}M", c: 0 }, { l: "Needed to pass", v: 40, t: "40M", c: 1 }] } },
     ],
     src: [["Delegation guide", D + "ecosystem/governance/overview"], ["Delegates on Cactus", "https://cactushq.xyz/gov/uniswap/delegates"], ["UNI token code", GH + "governance/blob/master/contracts/Uni.sol"]],
   },
   burn: {
-    open: "Every swap leaves a sliver of value in a jar. The only way to open the jar is to give up a set amount of UNI forever.",
+    open: "Most swaps on Uniswap leave a sliver of value in a jar. The only way to open the jar is to give up a set amount of UNI forever.",
     parts: [
       { h: "The loop, step by step", fig: { type: "flow", title: "From a swap to a burn", nodes: [
         { t: "People swap", s: "A small part of the fee is Uniswap's share" },
@@ -72,7 +72,7 @@ const HOW = {
         { a: "Opens only for", t: "Firepit, the releaser", s: "Price of opening: {{burnEth}} UNI on Ethereum", k: "p" },
         { a: "Someone pays the UNI and keeps the jar", t: "Dead address", s: "The UNI is stuck there forever", k: "d" }], loop: "Fewer UNI are left in circulation. New swaps refill the jar, and it starts again." },
         ol: ["People swap on Uniswap, and a small part of the fee goes to the protocol.", "That money collects in a contract called TokenJar.", "To take the money out, someone has to give up a set amount of UNI through a second contract. On Ethereum it's called Firepit, and the price is {{burnEth}} UNI.", "They do it when the jar is worth more than that UNI, and they keep the difference. What they get is the mix of tokens in the jar, not more UNI.", "The UNI goes to a dead address that nobody can open. It isn't deleted. It still exists on the record, but it's locked away for good.", "Fewer UNI are left in circulation, and the next swaps start filling the jar again."] },
-      { h: "Why it isn't one for one", p: "The contract never checks what the jar is worth. It charges the same UNI every time, like a vending machine with a fixed price. Move the slider to see when somebody would pay it.", sim: "burn" },
+      { h: "Why $1 of fees doesn't burn $1 of UNI", p: "The contract never checks what the jar is worth. It charges the same UNI every time, like a vending machine with a fixed price. Move the slider to see when somebody would pay it.", sim: "burn" },
       { h: "The gap is there on purpose", pairs: [
         ["The price to open the jar stays fixed.", "It costs {{burnEth}} UNI. At ${{uniUsd}} each, that's about ${{burnUsd}}."],
         ["Fees keep piling up, so at some point the jar is worth more than the price.", "On Monday the jar holds $15,000. By Thursday it holds ${{burnUsdUp}}."],
@@ -85,12 +85,12 @@ const HOW = {
     src: [["Protocol fee docs", D + "protocols/protocol-fee/overview"], ["Fee contracts", GH + "protocol-fees"], ["Firepit contract", "https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721"]],
   },
   fees: {
-    open: "Each swap pays a fee. Most of it goes to the people who supplied the pool, and a small part goes to the protocol. This is the full path of that small part, from the swap to the burn.",
+    open: "Each swap in a pool pays a fee. Most of it goes to the people who supplied the pool. On the chains and pools where UNI holders have switched it on, a small part goes to the protocol. This is the full path of that small part, from the swap to the burn.",
     parts: [
       { h: "Who gets what from one swap", p: "Take a $10,000 swap in a pool that charges 0.30%. The fee is $30.", fig: { type: "split", title: "A $30 fee on a $10,000 swap, version 2 or 3", parts: [{ l: "Liquidity providers", s: "for supplying the tokens", v: 25, t: "$25" }, { l: "The protocol", s: "goes to the TokenJar", v: 5, t: "$5", c: 1 }] }, after: ["In v2 and v3 the protocol's part comes out of what the liquidity providers would have earned. The person swapping pays the same $30 either way.", "v4 works differently. The protocol's part is added on top, so the person swapping pays it. The same swap would cost $30 plus $5."] },
       { h: "How the size of the cut is set", p: "In v3 the cut depends on the pool's fee level: a quarter of the fee in 0.01% and 0.05% pools, and a sixth in 0.30% and 1% pools. In v4 it follows a curve and can never go above 0.1%.", wide: true, fig: { type: "bars", title: "The protocol's cut of a $10,000 swap", rows: [{ l: "v2, any pool (0.30%)", v: 5, t: "$5.00" }, { l: "v3, 0.01% pool", v: 0.25, t: "$0.25" }, { l: "v3, 0.05% pool", v: 1.25, t: "$1.25" }, { l: "v3, 0.30% pool", v: 5, t: "$5.00" }, { l: "v3, 1% pool", v: 16.67, t: "$16.67" }, { l: "v4, 0.05% pool, added on top", v: 1.25, t: "$1.25", c: 2 }, { l: "v4, 1% pool, added on top", v: 10, t: "$10.00", c: 2 }] } },
       { h: "The whole pipeline", p: ["Fees come in from several places, and each has a fee adapter: a small contract that works out Uniswap's share and passes it on.", "Everything on one chain ends up in one TokenJar. The jar's own code can never be changed, and it opens only for the releaser. Which releaser that is, UNI holders decide by vote."], fig: { type: "flow", title: "From swap to burn", nodes: [
-        { t: "v2, v3, v4 and Unichain", s: "UniswapX can be added by vote" },
+        { t: "v2, v3 and v4 pools, and the Unichain network", s: "UniswapX can be added by vote" },
         { a: "Works out Uniswap's share", t: "Fee adapter", k: "v" },
         { a: "One jar per chain", t: "TokenJar", s: "holds the mix of tokens", k: "v" },
         { a: "Someone gives up the set amount of UNI", t: "Releaser", s: "{{burnEth}} UNI on Ethereum, {{burnOther}} on most chains", k: "p" },
