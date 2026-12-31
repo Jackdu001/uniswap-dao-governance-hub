@@ -5,9 +5,9 @@
 <body><script>
 // Shows several screens side by side at phone width: sizes.html?w=390&h=960#home,proposals,forum-rfc,learn-pools
 const q = new URLSearchParams(location.search), w = +(q.get("w") || 390), h = +(q.get("h") || 960);
-for (const x of (location.hash.slice(1) || "home,proposals,forum-rfc,learn-pools").split(",")) {
+setTimeout(() => { for (const x of (location.hash.slice(1) || "home,proposals,forum-rfc,learn-pools").split(",")) {
   const f = document.createElement("iframe"); f.width = w; f.style.height = h + "px"; f.title = x; f.src = "index.html" + location.search + "#" + x; document.body.append(f);
-}
+} }, 900);
 addEventListener("hashchange", () => location.reload());
 </script></body>
 </html>

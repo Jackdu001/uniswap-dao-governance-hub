@@ -4,10 +4,10 @@
 <style>body{margin:0;height:900px;width:1560px;background:radial-gradient(60% 80% at 12% 10%,#3532b4,transparent),radial-gradient(60% 90% at 95% 100%,#3a1f8c,transparent),#120e3a;display:flex;gap:60px;align-items:center;justify-content:center;overflow:hidden}iframe{border:7px solid #23252e;border-radius:44px;background:#0b0c11;width:390px;height:812px;flex:none;box-shadow:0 26px 60px rgba(4,3,24,.6)}</style></head>
 <body><script>
 // Three phones side by side, for the picture on the front page: shot.html#proposal-105~2150~[data-ptab=explain],learn-unichain~0,learn-versions~900
-for (const s of decodeURIComponent(location.hash.slice(1)).split(",")) {
+setTimeout(() => { for (const s of decodeURIComponent(location.hash.slice(1)).split(",")) {
   const [x, y, tap] = s.split("~"), f = document.createElement("iframe"), q = new URLSearchParams({ still: "", y: y || 0 }); if (tap) q.set("tap", tap);
   f.title = x; f.src = "index.html?" + q + "#" + x; document.body.append(f);
-}
+} }, 900);
 addEventListener("hashchange", () => location.reload());
 </script></body>
 </html>

@@ -1129,7 +1129,7 @@ function toggleCard(b) {
 // ---------- Forum ----------
 function vForum(r) {
   const cur = FORUM.find((f) => f.id === r.sub) || FORUM[0];
-  return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
+  return `<div class="pills" style="padding-top:30px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px"><div class="head"><p class="eye">Forum section</p><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
   ${cur.about ? `<div class="card mk rise">${explainer(cur.about, "forum-" + cur.id)}</div>` : ""}
   ${cur.none ? "" : `<div class="head" style="margin:44px auto 20px"><h2 style="font-size:30px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
@@ -1164,7 +1164,7 @@ function vLearn(r) {
   if (c.id === "versions") body = `<div class="card mk"><div class="pills" role="tablist" aria-label="Uniswap versions">${["v1", "v2", "v3", "v4"].map((v) => `<button class="pill" role="tab" data-ver="${v}" aria-selected="${v === vNow}">Version ${v[1]}</button>`).join("")}</div><div class="pane mk" data-pane="v">${explainer(VERSIONS[vNow], "learn-versions-" + vNow)}</div></div><div class="card mk rise" id="compare">${cmpView()}</div>`;
   else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain-more")}</div>` : ""}`;
   else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
-  return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
+  return `<div class="pills" style="padding-top:30px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="eye">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
   <div class="nav2" style="margin-top:28px">${i ? `<a class="btn out" href="#learn-${LEARN[i - 1].id}">Back</a>` : "<span></span>"}${n ? `<a class="btn" href="#learn-${n.id}">Next: ${esc(n.name)}</a>` : `<a class="btn" href="#proposals">Now read a proposal</a>`}</div></section>`;
 }
