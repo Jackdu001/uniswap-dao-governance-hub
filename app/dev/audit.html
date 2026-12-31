@@ -3,8 +3,8 @@
 <head><meta charset="utf-8"><title>Uniswap DAO, layout audit</title><style>body{margin:20px;font:15px/1.5 system-ui}iframe{border:1px solid #999;height:900px}pre{white-space:pre-wrap}</style></head>
 <body><h1>Layout audit</h1><p id="s">Running…</p><pre id="o"></pre><div id="f"></div>
 <script>
-// Opens every screen at several widths with made-up numbers, presses everything, and lists what is cut off, overlaps or sticks out. audit.html?w=360,390,700,1280   With ?break the menu bar is made see-through and set lower on purpose, to prove the check sees it.
-const W = (new URLSearchParams(location.search).get("w") || "360,390,700,1280").split(",").map(Number), out = document.querySelector("#o"), S = document.querySelector("#s");
+// Opens every screen at several widths with made-up numbers, presses everything, and lists what is cut off, overlaps or sticks out. audit.html?w=360,390,440,700,1280   With ?break the menu bar is made see-through and set lower on purpose, to prove the check sees it.
+const W = (new URLSearchParams(location.search).get("w") || "360,390,440,700,1280").split(",").map(Number), out = document.querySelector("#o"), S = document.querySelector("#s");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let found = 0, looked = 0, pressed = 0, terms = 0; const seen = new Set();
 const say = (w, r, m) => { const k = w + m; if (seen.has(k)) return; seen.add(k); found++; out.textContent += `${w}px ${r}: ${m}\n`; };
 const ROUTES = ["home", "proposals", ...["rfc", "urc", "temp", "fees", "foundation", "service", "delegation", "meta", "site", "v4", "cfm", "consensus", "uncat"].map((x) => "forum-" + x), ...["pools", "versions", "hooks", "uniswapx", "unichain", "tokens"].map((x) => "learn-" + x)];
