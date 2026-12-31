@@ -200,9 +200,12 @@ const FIG = {
 const figure = (f) => (f && FIG[f.type] ? `<figure>${f.title ? `<div class="ttl">${own(f.title)}</div>` : ""}${FIG[f.type](f)}${f.cap ? `<figcaption>${own(f.cap)}</figcaption>` : ""}</figure>` : "");
 
 // ---------- Explainer: one shape for proposals, forum posts, How it works and Learn ----------
+// A later check can replace any built-in explainer (REDO) or put a dated note on top of it (CHECKS), without touching this file.
+let REDO = {};
 function explainer(x, key) {
+  if (REDO[key]) x = { ...REDO[key], quiet: x && x.quiet };
   if (!x) return "";
-  const chk = (CHECKS[key] || {});
+  const chk = CHECKS[key] || CHECKS[key.replace(/-(more|v\d|\d)$/, "")] || {};
   let side = 0;
   const parts = (x.parts || []).map((p) => {
     const vis = !!(p.fig || p.sim);

@@ -11,19 +11,20 @@ const chev = `<span class="chev">${I.down}</span>`;
 // ---------- Loading ----------
 async function load() {
   const cached = store.get("home");
-  if (cached) { S.home = cached; S.proposals = store.get("proposals"); S.status = store.get("status"); CHECKS = store.get("checks") || {}; FACTS = store.get("facts") || {}; S.state = "saved"; render(); }
+  if (cached) { S.home = cached; S.proposals = store.get("proposals"); S.status = store.get("status"); CHECKS = store.get("checks") || {}; FACTS = store.get("facts") || {}; REDO = store.get("redo") || {}; S.state = "saved"; render(); }
   let timer = setTimeout(() => { if (S.state === "loading") { S.state = "late"; render(); } }, 10000);
   try {
     db = await claude.use("db");
     if (!db) throw new Error("no database");
     const rows = async (c) => (await db.collection(c).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
-    const [home, props, meta] = await Promise.all([rows("home"), rows("proposals"), rows("meta")]);
+    const [home, props, meta, redo] = await Promise.all([rows("home"), rows("proposals"), rows("meta"), rows("explain").catch(() => [])]);
+    REDO = Object.fromEntries(redo.map((x) => [x.id, x]));
     const by = (l, id) => l.find((x) => x.id === id) || null;
     S.home = Object.fromEntries(home.map((h) => [h.id, h]));
     S.proposals = props.sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
     S.status = by(meta, "status"); CHECKS = by(meta, "checks") || {}; FACTS = by(meta, "facts") || {};
     S.state = "ok";
-    store.set("home", S.home); store.set("proposals", S.proposals); store.set("status", S.status); store.set("checks", CHECKS); store.set("facts", FACTS);
+    store.set("home", S.home); store.set("proposals", S.proposals); store.set("status", S.status); store.set("checks", CHECKS); store.set("facts", FACTS); store.set("redo", REDO);
   } catch (e) {
     S.state = S.home ? "saved" : "none";
   }
@@ -38,7 +39,7 @@ async function loadForum(sec) {
   try {
     if (!db) db = await claude.use("db");
     const r = await db.collection("forum").where("section", "==", sec).get();
-    const posts = r.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    const posts = r.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, ["rfc", "urc"].includes(sec) ? 8 : 3);
     S.forum[sec] = { posts, fresh: true };
     store.set("forum." + sec, posts);
   } catch {
@@ -197,8 +198,9 @@ function track(p) {
   return `<div class="track nt" role="img" aria-label="Progress: ${steps.filter((x) => x[1] && x[1] !== "n").map((x) => x[0]).join(", ") || "not started"}${failed ? ". Stopped: " + s : ""}">${steps.map(([t, y]) => `<div class="${y === "n" ? "n" : y ? "y" : ""}">${t}</div>`).join("")}</div>`;
 }
 function pPane(p, tab) {
+  if (tab === "overview" && !p.overview) return `<p class="mut">The text is being copied over. Until then, read it on the official page below.</p>`;
   if (tab === "overview") return `<p class="mut sm" style="margin-bottom:10px">Word for word, from the ${esc(p.overview.from)}.</p><div class="orig">${md(p.overview.text)}</div>${p.thread ? `<p class="sm" style="margin-top:14px">${link(p.thread.url, "Read the full proposal and discussion on the forum")}</p>` : ""}`;
-  if (tab === "explain") return `${explainer(p.explain, "p-" + p.key)}${p.v4 ? `<div class="box"><p>This one changes Uniswap v4, which is built around hooks.</p><a class="btn out" href="#learn-hooks">See how hooks work</a></div>` : ""}`;
+  if (tab === "explain") return `${explainer(p.explain, "p-" + p.key) || '<p class="mut">The explainer is being written. It will be here after the next check.</p>'}${p.v4 ? `<div class="box"><p>This one changes Uniswap v4, which is built around hooks.</p><a class="btn out" href="#learn-hooks">See how hooks work</a></div>` : ""}`;
   if (tab === "think") return !p.think || !p.think.points?.length ? `<p class="mut">${esc(p.think?.none || "The forum thread has no real discussion yet.")}</p>${p.thread ? `<p style="margin-top:12px">${link(p.thread.url, "Open the thread")}</p>` : ""}` : `<p class="mut" style="margin-bottom:14px">${esc(p.think.lead || "The main ideas from the forum thread, in our words.")}</p><div class="think">${p.think.points.map((x) => `<div class="${x.s === "for" ? "f" : x.s === "against" ? "a" : ""}"><small>${{ for: "In favor", against: "Against or doubtful", note: "Worth knowing" }[x.s]}</small>${own(x.t)}</div>`).join("")}</div><p class="sm" style="margin-top:14px">${link(p.thread.url, "Read the whole thread")}<span class="mut">, last read ${esc(day(p.think.checked))}.</span></p>`;
   const tl = [];
   if (p.snap) { tl.push([p.snap.start, "Snapshot vote opened"]); tl.push([p.snap.end, `Snapshot vote ${+new Date(p.snap.end) > Date.now() ? "closes" : "closed"}`, p.snap.result]); }
@@ -244,7 +246,7 @@ function fBody(p) {
   return `<div class="in"><div class="pills" role="tablist" aria-label="Parts of this post">${tabs.map(([k, t], i) => `<button class="pill" role="tab" data-ftab="${k}" data-sec="${esc(p.section)}" data-key="${esc(p.id)}" aria-selected="${!i}">${t}</button>`).join("")}</div><div class="pane mk" data-pane="f">${fPane(p, "post")}</div></div>`;
 }
 function fPane(p, tab) {
-  if (tab === "back") return explainer(p.back, "f-" + p.id);
+  if (tab === "back") return explainer(p.back, "b-" + p.id);
   if (tab === "explain") return explainer(p.explain, "f-" + p.id);
   const fp = firstPara(p.body);
   return `<div class="orig" data-full="0">${fp.h}</div>${p.left ? `<p class="sm mut" style="margin-top:10px">${esc(p.left)}</p>` : ""}<div class="links" style="margin-top:16px"><button class="btn" data-fullpost="${esc(p.id)}" data-sec="${esc(p.section)}" aria-expanded="false">Show the full post</button><a class="btn out" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.section === "urc" ? "Open the official copy" : "Open on the forum"}</a></div>`;
@@ -255,8 +257,8 @@ let vNow = "v1", cmp = ["v2", "v4"], stop = 0;
 function vLearn(r) {
   const i = Math.max(0, LEARN.findIndex((x) => x.id === r.sub)), c = LEARN[i], n = LEARN[i + 1];
   let body = "";
-  if (c.id === "versions") body = `<div class="card mk"><div class="pills" role="tablist" aria-label="Uniswap versions">${["v1", "v2", "v3", "v4"].map((v) => `<button class="pill" role="tab" data-ver="${v}" aria-selected="${v === vNow}">Version ${v[1]}</button>`).join("")}</div><div class="pane mk" data-pane="v">${explainer(VERSIONS[vNow], "learn-versions")}</div></div><div class="card mk rise" id="compare">${cmpView()}</div>`;
-  else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain")}</div>` : ""}`;
+  if (c.id === "versions") body = `<div class="card mk"><div class="pills" role="tablist" aria-label="Uniswap versions">${["v1", "v2", "v3", "v4"].map((v) => `<button class="pill" role="tab" data-ver="${v}" aria-selected="${v === vNow}">Version ${v[1]}</button>`).join("")}</div><div class="pane mk" data-pane="v">${explainer(VERSIONS[vNow], "learn-versions-" + vNow)}</div></div><div class="card mk rise" id="compare">${cmpView()}</div>`;
+  else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain-more")}</div>` : ""}`;
   else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="sm">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
@@ -289,7 +291,7 @@ function cmpView() {
 }
 function tripView() {
   const s = TRIP[stop];
-  return `<h4 style="font-size:23px;font-weight:400;margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain")}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
+  return `<h4 style="font-size:23px;font-weight:400;margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain-" + (stop + 1))}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
 }
 
 // ---------- Taps ----------
@@ -314,7 +316,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if ((b = q("[data-copy]"))) { const done = (t) => { b.textContent = t; setTimeout(() => (b.textContent = "Copy the link"), 2200); }; try { navigator.clipboard.writeText(b.dataset.copy).then(() => done("Copied"), () => showCopy(b)); } catch { showCopy(b); } return; }
-  if ((b = q("[data-ver]"))) { vNow = b.dataset.ver; selTab(b); return pane(b, "v", explainer(VERSIONS[vNow], "learn-versions")); }
+  if ((b = q("[data-ver]"))) { vNow = b.dataset.ver; selTab(b); return pane(b, "v", explainer(VERSIONS[vNow], "learn-versions-" + vNow)); }
   if ((b = q("[data-stop]"))) { stop = +b.dataset.stop; openTerm = null; const t = $("#trip"); const y = t.getBoundingClientRect().top; t.innerHTML = tripView(); markTerms($("#stop-out")); after(t); if (y < 0) t.scrollIntoView({ block: "start" }); }
 });
 function showCopy(b) { if (b.nextElementSibling?.matches("input")) return; const i = document.createElement("input"); i.readOnly = true; i.value = b.dataset.copy; i.setAttribute("aria-label", "Link to copy"); i.style.cssText = "width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid #9dbbe0"; b.after(i); i.select(); }
