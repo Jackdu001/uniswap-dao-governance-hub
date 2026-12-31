@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -104 208 208" role="img" aria-label="Uniswap DAO Governance Hub logo"><style>
+@keyframes d1{to{transform:translateX(-0px)}}@keyframes d2{to{transform:translateX(0px)}}
+@keyframes l1{to{transform:translateX(-110px)}}@keyframes l2{to{transform:translateX(88px)}}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes up{0%{transform:translateY(60px);opacity:0}25%{opacity:1}80%{opacity:.8}100%{transform:translateY(-150px);opacity:0}}
+@keyframes ping{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.1);opacity:0}}
+.w1{animation:d1 13s linear infinite}.w2{animation:d2 19s linear infinite}.w3{animation:d1 9s linear infinite}
+.l1{animation:l1 6s linear infinite}.l2{animation:l2 8s linear infinite}.bob{animation:bob 7s ease-in-out infinite}
+.b{animation:up 9s ease-in-out infinite}.ping{animation:ping 2.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.mv{display:none}}
+</style><defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3ec"/><stop offset=".5" stop-color="#ff4fae"/><stop offset="1" stop-color="#f4107f"/></linearGradient>
+<radialGradient id="in" cx=".5" cy=".25" r=".9"><stop offset="0" stop-color="#6a1a80"/><stop offset="1" stop-color="#210a45"/></radialGradient>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5db4"/><stop offset="1" stop-color="#e8086f"/></linearGradient>
+<clipPath id="orb"><circle r="87"/></clipPath><mask id="cut"><rect x="-104" y="-104" width="208" height="208" fill="#fff"/><circle cx="66" cy="-66" r="25" fill="#000"/></mask></defs><g transform="scale(1)"><g mask="url(#cut)"><circle r="87" fill="url(#in)"/><g clip-path="url(#orb)">
+<path class="l2" d="M-190 4q22 -20 44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0t44 0V100H-190Z" fill="#ff9bd2" opacity=".55"/>
+<path d="M-50 0L-17 34L33 -31" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="l1" d="M-100 16q27.5 -24 55 0t55 0t55 0t55 0t55 0t55 0V100H-100Z" fill="url(#lq)"/>
+<path d="M-50 0L-17 34L33 -31" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+<circle cx="-38" cy="58" r="5" fill="#fff" opacity=".5"/><circle cx="-22" cy="70" r="3" fill="#fff" opacity=".5"/><circle cx="34" cy="50" r="4" fill="#fff" opacity=".45"/></g>
+<circle r="91" fill="none" stroke="url(#ring)" stroke-width="10"/>
+<path d="M-70 -28A76 76 0 0 1 -30 -69" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+</g><g transform="translate(66 -66)"><circle class="ping" r="15" fill="#ff7cc4"/><circle r="16" fill="#ff2e98"/></g></g></svg>
