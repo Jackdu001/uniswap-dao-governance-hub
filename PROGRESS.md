@@ -1,0 +1,24 @@
+# Progress
+
+What is done, and what comes next. Updated with every step.
+
+| Step | State |
+|---|---|
+| Front page of this repository | Done |
+| Test that a scheduled check can read Snapshot, Cactus and the forum by itself | Done, it reads all three |
+| The look, with sample content | In progress |
+| Home: open votes, treasury, burned UNI, delegates | Drafted |
+| Proposals: original text, explainer, votes, what people think | Drafted |
+| Forum: every section, with background and explainers | Drafted |
+| Learn Uniswap and every "How it works" | Drafted |
+| Twice-a-day check and alerts | Next |
+| Full test of the finished app | After that |
+
+## How the app is put together
+
+- `app/src/` holds the page: `app.js` (the screens), `lib.js` (text, tap-to-open terms, diagrams), `kit.js`
+  (the interactive pieces), `terms.js`, `how.js`, `learn.js` and `forum.js` (the writing), `style.css`.
+- `app/content/` holds the explainers for proposals and forum posts.
+- `app/build.mjs` joins the page into one file, `app/index.html`. Run `node app/build.mjs`.
+- `app/dev/` opens the page with made-up numbers, to check the layout.
+- Live numbers and the original forum posts are kept in the app's own database, not here.

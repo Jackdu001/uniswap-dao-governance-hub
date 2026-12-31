@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Uniswap DAO, phone sizes</title><meta name="viewport" content="width=device-width">
+<style>body{margin:0;background:#8a93a5;display:flex;gap:14px;align-items:flex-start}iframe{border:0;background:#fff;height:960px;flex:none}</style></head>
+<body><script>
+// Shows several screens side by side at phone width: sizes.html?w=390#home,proposals,forum-rfc,learn-pools
+const w = +(new URLSearchParams(location.search).get("w") || 390);
+for (const x of (location.hash.slice(1) || "home,proposals,forum-rfc,learn-pools").split(",")) {
+  const f = document.createElement("iframe"); f.width = w; f.title = x; f.src = "index.html" + location.search + "#" + x; document.body.append(f);
+}
+addEventListener("hashchange", () => location.reload());
+</script></body>
+</html>

@@ -1,0 +1,3 @@
+# app/index.html is put together from app/src by app/build.mjs, so it isn't counted as hand-written code.
+app/index.html linguist-generated=true
+app/dev/** linguist-documentation=true

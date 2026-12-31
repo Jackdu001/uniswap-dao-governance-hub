@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Uniswap DAO, layout check</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body>
+<p>Opening the app with sample numbers…</p>
+<script type="module">
+// Opens the real page with made-up numbers and the real explainers, so the layout can be checked without the database.
+import { explain, think } from "../content/proposals.mjs";
+import { posts } from "../content/forum.mjs";
+const T = "2026-12-01T12:00:00Z", at = (d) => new Date(Date.now() + d * 864e5).toISOString();
+const docs = {
+  "home/treasury": { total: "$1,234,567,890", note: "Sample numbers, for checking the layout only.", assets: [["Uniswap", "UNI", "200M", "$1.2B"], ["Tether USD", "USDT", "1K", "$1K"], ["Ether", "ETH", "0.5", "$1K"]], small: "Sample line about small tokens.", read: T, url: "https://cactushq.xyz/gov/uniswap/treasury" },
+  "home/burn": { total: "12,345,678", extra: "plus a one-time amount", since: "2025-12-27", rate: "20 million", pct: "2%", points: [{ d: "2025-12-27", v: 0 }, { d: "2026-06-01", v: 5 }, { d: "2026-12-01", v: 12.3 }], chains: [{ n: "Ethereum", v: 6000000 }, { n: "Base", v: 4000000 }, { n: "World Chain", v: 14000 }], read: T, url: "https://cactushq.xyz/gov/uniswap", site: "Cactus" },
+  "home/delegates": { note: "Sample delegates.", top: [15, 14, 9, 8, 8, 7].map((v, i) => ({ name: "delegate-" + (i + 1) + ".eth", url: "https://cactushq.xyz/gov/uniswap/delegates", power: v + "M", v: v * 1e6, pct: v / 2 + "%", from: "from 12 holders" })), read: T, url: "https://cactushq.xyz/gov/uniswap/delegates" },
+  "meta/status": { checked: T, sources: { snapshot: { name: "Snapshot", ok: true, last_ok: T }, cactus: { name: "Cactus", ok: !location.search.includes("down"), last_ok: "2026-11-30T12:00:00Z" } } },
+};
+const live = location.search.includes("live");
+for (const key of Object.keys(explain)) {
+  const first = live && key === "105", n = +key || undefined, s = first ? at(-2) : "2026-10-01T12:00:00Z", e = first ? at(3.4) : "2026-10-07T12:00:00Z";
+  docs["proposals/p" + key] = { key, n, title: "Sample title for proposal " + key + ", long enough to take two lines", stage: first ? "Open" : n ? "Executed" : "Failed", where: n ? "Snapshot, then Cactus" : "Snapshot only", kind: n ? "On-chain, by the timelock contract" : "Off-chain", by: { name: "sample.eth", addr: "0x0000000000000000000000000000000000000000" }, sort: String(1000 + (n || 98.5)), done: e,
+    snap: { url: "https://snapshot.box/", start: "2026-09-20T12:00:00Z", end: "2026-09-25T12:00:00Z", for: 21e6, against: 1e6, abstain: 1800, voters: 340, need: 1e7, passed: !!n, result: n ? "Passed" : "Failed, too few votes" },
+    ...(n && { cactus: { url: "https://cactushq.xyz/gov/uniswap", published: "2026-09-29T12:00:00Z", start: s, end: e, queued: first ? null : "2026-10-08T12:00:00Z", executed: first ? null : "2026-10-10T12:00:00Z", for: 45.2e6, against: 1.2e6, abstain: 0, voters: 210, need: 4e7, result: first ? "Voting is open" : "Passed", tx: first ? null : "0x" + "0".repeat(64) } }),
+    overview: { from: "text put on-chain", text: "_Sample overview text._\n\nThis stands in for the proposal's own words:\n\n- A first point with `code` and **bold**\n- A second point" }, thread: { url: "https://gov.uniswap.org/" }, v4: true, explain: explain[key], think: think[key] };
+}
+const SEC = { rfc: [26297, 26229, 26208, 26160, 26137, 26132, 26123, 26080], urc: ["urc-1", "urc-2", "urc-3", "urc-4", "urc-5"], fees: [26349, 26348, 26337], foundation: [26068, 25921, 25827], service: [26082, 26081, 26065], delegation: [26036, 26001, 25998], meta: [26377, 25977, 25878], site: [22369, 20352, 20170], v4: [26428, 26380, 21671], cfm: [25700, 25699, 25697], uncat: [26422, 26351, 5142] };
+const LONG = "# A heading\n\nThis stands in for a real post, which isn't stored in this repository because other people wrote it. It's long enough to be a first paragraph.\n\n## A second heading\n\n1. First\n2. Second\n   - Nested point\n\n> A quoted line\n\n| Name | Address | Note |\n|---|---|---|\n| Pool | 0x000000000004444c5dc75cB358380D2e3dE08A90 | A long cell that wraps on a phone |\n\n```\nsome.code(\"that is a fairly long line, to see how it wraps on a small screen\")\n```\n\nA [link](https://gov.uniswap.org/) and *italics*.";
+for (const [section, ids] of Object.entries(SEC)) ids.forEach((id, i) => { docs["forum/" + id] = { section, title: `Sample post ${id} with a title that runs over two lines on a phone`, author: "Author", date: `2026-11-${20 - i}`, status: section === "urc" ? (i === 4 ? "Last Call" : "Final") : undefined, url: "https://gov.uniswap.org/", body: LONG, ...posts[id] }; });
+const col = (c, f = () => true) => ({ get: async () => ({ docs: Object.entries(docs).filter(([k, v]) => k.startsWith(c + "/") && f(v)).map(([k, v]) => ({ id: k.slice(c.length + 1), exists: true, data: () => v })) }) });
+window.claude = { use: async (n) => (n === "db" && !location.search.includes("nodb") ? { collection: (c) => ({ ...col(c), where: (k, _, v) => col(c, (d) => d[k] === v) }) } : null) };
+const html = await (await fetch("../index.html")).text();
+const keep = window.claude;
+document.open(); window.claude = keep; document.write(html); document.close();
+</script>
+</body>
+</html>

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uniswap DAO</title>
+<meta name="claude:search" content="A hub for following the Uniswap DAO: open votes with a countdown, the latest proposals with plain explainers, the treasury, UNI burned, delegates, forum posts, and a guided path through liquidity pools, v1 to v4, hooks and Unichain. White rounded cards under a deep blue to purple banner. Also known as a governance tracker or DAO dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14204a;--soft:#4b587c;--line:#dbe5f3;--bg:#f4f9ff;--blue:#0a4a8f;--blue2:#0b5cab;--pale:#dfeaf6;--card:#fff;--pink:#e0508f;--pink2:#fde7f1;--vio:#5b45c9;--vio2:#ece9fc;--ok:#1b7a55;--ok2:#e1f4ec;--bad:#b3293b;--bad2:#fce8ea;--amb:#8a5a00;--amb2:#fdf1d8;--sh:0 1px 2px rgba(20,32,74,.05),0 10px 30px rgba(20,60,120,.09);--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16.5px/1.6 "Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+h1,h2,h3{font-weight:300;letter-spacing:-.015em;text-wrap:balance}
+a{color:var(--blue2);text-underline-offset:3px;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #6aa7ef;outline-offset:2px;border-radius:8px}
+.wrap{width:min(1120px,100%);margin-inline:auto;padding-inline:max(18px,3vw)}
+/* banner */
+.hero{position:relative;color:#fff;text-align:center;padding:52px 0 64px;background:radial-gradient(60% 46% at 24% 108%,rgba(255,158,196,.95),rgba(255,130,190,0) 70%),radial-gradient(56% 42% at 74% 110%,rgba(255,180,190,.9),rgba(245,120,200,0) 72%),radial-gradient(70% 70% at 85% 0,rgba(92,70,222,.55),transparent 70%),linear-gradient(180deg,#15197f 0,#22229a 38%,#4a35bd 72%,#8a51d2 100%)}
+.hero .tile{width:76px;height:76px;border-radius:18px;background:#fff;display:grid;place-items:center;margin:0 auto 22px;box-shadow:0 10px 30px rgba(10,10,80,.35)}
+.hero .tile svg{width:54px;height:54px;display:block}
+.hero h1{font-size:clamp(38px,6.4vw,62px);line-height:1.06}
+.hero p{max-width:34em;margin:16px auto 0;color:#e9e6ff;font-size:clamp(17px,1.7vw,19px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid transparent;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 6px 18px rgba(10,74,143,.25)}.btn:active{transform:scale(.97)}
+.btn.lt{background:#cfe6fb;color:#0d2c5c}.btn.ghost{background:transparent;border-color:#cfe0ff;color:#fff}
+.btn.out{background:#fff;border-color:#9dbbe0;color:var(--blue)}
+.btn.on{background:var(--pale);color:var(--blue);border-color:var(--pale)}
+/* jump bar */
+.jump{position:sticky;top:max(10px,env(safe-area-inset-top,0px));z-index:20;width:min(620px,calc(100% - 24px));margin:-30px auto 0;background:rgba(255,255,255,.97);border-radius:18px;box-shadow:0 8px 28px rgba(20,40,100,.18);display:grid;grid-template-columns:repeat(4,1fr)}
+.jump a{display:grid;place-items:center;min-height:58px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15.5px;position:relative;border-radius:16px}
+.jump a::after{content:"";position:absolute;left:22%;right:22%;bottom:9px;height:3.5px;border-radius:3px;background:var(--blue);transform:scaleX(0);transition:transform .25s}
+.jump a[aria-current=page]::after{transform:none}
+.jump a:active{background:#eef5fd}
+/* pills */
+.pills{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px max(18px,calc((100vw - 1120px)/2 + 3vw));margin-inline:0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;scroll-snap-align:center;min-height:44px;padding:9px 20px;border-radius:999px;border:0;background:var(--pale);color:#0d3a72;font-weight:600;font-size:15.5px;transition:background .2s,color .2s,transform .15s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.pill:hover{background:#d0e0f2}.pill:active{transform:scale(.96)}
+.pill[aria-selected=true],.pill[aria-current=true]{background:var(--blue);color:#fff}
+.card .pills{padding-inline:22px;margin-inline:-22px}
+/* sections */
+.sec{padding-top:64px}
+.sec:last-child{padding-bottom:72px}
+.head{text-align:center;max-width:42em;margin:0 auto 28px}
+.head h2{font-size:clamp(32px,4.6vw,46px);line-height:1.12}
+.head p{margin-top:12px;color:var(--soft);font-size:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:26px 22px}
+.card+.card{margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+.row h2,.row h3{font-size:clamp(26px,3.4vw,34px);line-height:1.15}
+.mut{color:var(--soft)}.sm{font-size:14.5px}
+.big{font-size:clamp(38px,8.6vw,62px);font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.grid2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:34px 34px}.card .pills{padding-inline:34px;margin-inline:-34px}}
+.dark{background:linear-gradient(150deg,#0f1c5e,#23309a 60%,#5a3fc0);color:#fff}.dark .mut{color:#cdd6ff}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--pale);color:#0d3a72;white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:9px;background:currentColor}
+.chip.ok{background:var(--ok2);color:var(--ok)}.chip.bad{background:var(--bad2);color:var(--bad)}.chip.live{background:var(--pink2);color:#a81f60}.chip.amb{background:var(--amb2);color:var(--amb)}
+/* how it works panel + folds */
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.8,.3,1);visibility:hidden}
+.fold>div{overflow:hidden}.fold.open{grid-template-rows:1fr;visibility:visible}
+.how{margin-top:22px;border-top:1px solid var(--line);padding-top:24px}
+.dark .how{background:#fff;color:var(--ink);border-radius:18px;padding:24px 20px;border:0}.dark .how .mut{color:var(--soft)}
+/* lists */
+.asset{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.asset:first-child{border-top:0}.asset b{font-weight:600}.asset span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:9px;background:var(--pale);overflow:hidden;grid-column:1/-1}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2456c8,#7a53d8)}
+/* proposal and post cards */
+.pc{padding:0;overflow:clip}
+.pc>button{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:10px 14px;width:100%;text-align:left;background:none;border:0;padding:22px;align-items:start}
+.pc>button:active{background:#f6faff}
+.pc h3{font-size:21px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.pc .meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;grid-column:1/-1;font-size:14.5px;color:var(--soft)}
+.chev{width:28px;height:28px;border-radius:50%;background:var(--pale);display:grid;place-items:center;transition:transform .3s}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.pc .in{padding:2px 22px 26px}
+.pc .pills{margin-inline:-22px;padding-inline:22px}
+@media(min-width:820px){.pc>button{padding:26px 34px}.pc .in{padding:2px 34px 34px}.pc .pills{margin-inline:-34px;padding-inline:34px}}
+.facts{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:18px}
+.facts div{border-left:3px solid var(--line);padding-left:12px}.facts small{display:block;color:var(--soft);font-size:14px}
+.pane{padding-top:20px;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.orig{border-radius:18px;background:#f7faff;border:1px solid var(--line);padding:20px 18px;overflow-wrap:anywhere}
+.orig>*+*{margin-top:.8em}.orig h1,.orig h2,.orig h3,.orig h4{font-weight:600;font-size:18px;line-height:1.35;letter-spacing:0;margin-top:1.3em}.orig h1{font-size:21px}.orig h2{font-size:19.5px}
+.orig ul,.orig ol{padding-left:1.3em}.orig li+li{margin-top:.35em}.orig li>ul,.orig li>ol{margin-top:.35em}
+.orig blockquote{margin:0;padding-left:14px;border-left:3px solid #b9cbe6;color:#36456d}.orig blockquote>*+*{margin-top:.6em}
+.orig pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf1fa;border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#eaf1fa;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}pre code{background:none;padding:0;font-size:1em}
+.orig hr{border:0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:600}th,td{padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13.5px;color:var(--soft)}.stack td:empty{display:none}}
+/* explainer */
+.x{display:grid;gap:34px}
+.x .open1{font-size:20px;line-height:1.5;font-weight:400}
+.x h4{font-size:23px;font-weight:400;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px;text-wrap:balance}
+.x .part>p+p{margin-top:.75em}.x .part>*+figure,.x .part>*+.pairs,.x .part>*+.sim,.x .part>*+ol,.x .part>*+.go{margin-top:18px}.x .part>figure+p,.x .part>ol+p,.x .part>.pairs+p{margin-top:16px}
+.x .part{max-width:46em}.x .part.wide{max-width:none}
+@media(min-width:900px){.x .part.side{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:center}.x .part.side>figure,.x .part.side>.sim{grid-column:2;grid-row:1/span 9;margin-top:0!important}.x .part.side>:not(figure):not(.sim){grid-column:1}.x .part.side.flip>figure,.x .part.side.flip>.sim{grid-column:1}.x .part.side.flip>:not(figure):not(.sim){grid-column:2}}
+ol.st{list-style:none;padding:0;counter-reset:s;display:grid;gap:14px}
+ol.st>li{counter-increment:s;position:relative;padding-left:46px;min-height:32px}
+ol.st>li::before{content:counter(s);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:var(--vio2);color:var(--vio);display:grid;place-items:center;font-weight:600;font-size:15px}
+ol.st>li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:35px;bottom:-12px;width:1px;background:#cfc8f5}
+.t{border-bottom:1.5px dotted #5b8fd0;color:#0b4f97;cursor:pointer;padding:3px 0 1px;-webkit-tap-highlight-color:transparent}
+.t:hover{background:#e8f1fc}.t.on{background:#d9e8fb;border-bottom-style:solid;border-radius:4px 4px 0 0}
+.def{display:block;margin:10px 0 12px!important;background:#e8f1fc;border-radius:14px;padding:13px 16px;font-size:15.5px;line-height:1.55;color:#1a2c5a;font-weight:400;animation:fade .25s;letter-spacing:0;text-align:left}
+.def b{font-weight:650}
+.dark>.def,.hero .def{color:#1a2c5a}
+.pairs{display:grid;gap:12px}
+.pairs .pk{font-size:14.5px;color:var(--soft)}
+.pair{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pair>div{padding:14px 16px}.pair>div+div{background:var(--vio2);color:#2a2261}
+.pair small{display:block;font-weight:600;font-size:13.5px;margin-bottom:2px;opacity:.8}
+@media(min-width:760px){.pair{display:grid;grid-template-columns:1fr 1fr}}
+.src{font-size:14.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+.upd{background:var(--amb2);color:#5c3c00;border-radius:14px;padding:12px 16px}
+/* figures */
+figure{background:linear-gradient(180deg,#f2f7fe,#f7f3fe);border-radius:20px;padding:20px 16px}
+figure figcaption{margin-top:14px;font-size:14.5px;color:var(--soft);line-height:1.5}
+figure .ttl{font-weight:600;font-size:15.5px;margin-bottom:14px;line-height:1.35}
+.flow{display:grid;gap:0}
+.nd{background:#fff;border-radius:14px;padding:12px 15px;box-shadow:0 1px 3px rgba(20,40,90,.12);line-height:1.4}
+.nd b{font-weight:600;display:block}.nd span{font-size:14.5px;color:var(--soft)}
+.nd.p{background:var(--pink2)}.nd.v{background:var(--vio2)}.nd.d{background:#1f2c80;color:#fff}.nd.d span{color:#cfd8ff}.nd.g{background:var(--ok2)}.nd.r{background:var(--bad2)}
+.ar{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:8px;min-height:38px;padding-left:12px;font-size:14px;color:var(--soft);line-height:1.35}
+.ar svg{width:20px;height:38px;overflow:visible}.ar path{stroke:#7d8fc0;stroke-width:2;fill:none}
+.ar .dot{fill:var(--vio);animation:dn 2.4s linear infinite}
+@keyframes dn{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+.back{margin-top:12px;border:2px dashed #b9b0ec;border-radius:14px;padding:10px 14px;font-size:14.5px;color:#45389c;display:flex;gap:10px;align-items:center}.back svg{flex:none;width:22px;height:22px}
+.fan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:2px solid #b9c5e6;padding-top:14px;margin-top:0}
+.stem{width:2px;height:18px;background:#b9c5e6;margin:0 auto}
+.split{display:flex;gap:3px;height:46px;border-radius:12px;overflow:hidden}
+.split i{display:block;min-width:7px}.key{display:grid;gap:8px;margin-top:14px}.key div{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:baseline;line-height:1.4}.key i{width:14px;height:14px;border-radius:4px;transform:translateY(2px)}.key span{color:var(--soft);font-size:14.5px;display:block}.key b{font-weight:600;white-space:nowrap}
+.c0{background:#2a5bd0}.c1{background:#e0508f}.c2{background:#7a5be0}.c3{background:#36a3a8}.c4{background:#c98a1b}.c5{background:#8c9abf}
+.bars{display:grid;gap:14px}.bars .bl{display:flex;justify-content:space-between;gap:12px;line-height:1.35;margin-bottom:5px}.bars .bl b{font-weight:600;white-space:nowrap}
+.bt{position:relative;height:16px;border-radius:9px;background:#dfe7f5}.bt i{position:absolute;inset:0 auto 0 0;border-radius:9px}.bt u{position:absolute;top:-5px;bottom:-5px;width:2.5px;background:var(--ink)}
+.mark{font-size:14px;color:var(--soft);margin-top:12px}.mark::before{content:"";display:inline-block;width:2.5px;height:14px;background:var(--ink);margin-right:8px;vertical-align:-2px}
+.vs{display:grid;gap:12px}.vs .vh,.vs .vr>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vs .vh b{font-weight:600;text-align:center;padding:8px;border-radius:10px;background:#fff}.vs .vh b+b{background:#1f2c80;color:#fff}
+.vs .vr small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.vs .vr span{background:#fff;border-radius:10px;padding:9px 11px;font-size:15px;line-height:1.4}.vs .vr span+span{background:#e9ecfd}
+.tl{display:grid;gap:0}.tl>div{display:grid;grid-template-columns:92px 1fr;gap:16px;padding-bottom:16px;position:relative}.tl>div>b{text-align:right;font-weight:600;font-size:14.5px;color:var(--vio);line-height:1.5}.tl>div>div{padding-left:18px;border-left:2px solid #b9b0ec;position:relative;margin-bottom:-16px;padding-bottom:16px;line-height:1.45}.tl>div:last-child{padding-bottom:0}.tl>div:last-child>div{margin:0;padding-bottom:2px}.tl>div>div::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 3px #f2f4fe}.tl span{display:block;color:var(--soft);font-size:14.5px}
+.ln svg,.sv svg{display:block;width:100%;height:auto;overflow:visible}.ln text,.sv text{font:500 14px "Hanken Grotesk","Segoe UI",system-ui,sans-serif;fill:#4b587c}.sv text.w{fill:#fff}.sv text.b{font-weight:650;fill:#14204a}
+/* sims */
+.sim{background:linear-gradient(180deg,#f2f7fe,#fbf1f8);border-radius:20px;padding:20px 16px}
+.sim .ttl{font-weight:600;margin-bottom:6px}.sim label{display:block;margin:14px 0 2px;font-size:15px}
+.sim output{font-weight:600}.sim .res{background:#fff;border-radius:14px;padding:13px 15px;margin-top:14px;line-height:1.5}
+input[type=range]{width:100%;height:44px;accent-color:var(--vio);margin:0;background:none}
+select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid #9dbbe0;background:#fff;color:var(--ink);padding:8px 12px;width:100%}
+.cmpsel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}.cmpsel label{font-size:14.5px;color:var(--soft);display:block}.cmpsel>span{padding-bottom:12px}
+.dl{display:grid;gap:12px;margin-top:18px}.dl>div{border-radius:16px;padding:16px}.dl h5{margin:0 0 8px;font-size:17px;font-weight:600}.dl ul{padding-left:1.15em;display:grid;gap:7px}.dl .a{background:var(--ok2)}.dl .r{background:var(--bad2)}.dl .s{background:#eef3fa}.dl .c{background:var(--vio2)}
+@media(min-width:820px){.dl{grid-template-columns:1fr 1fr}}
+/* journey */
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:760px){.stops{grid-template-columns:repeat(8,1fr)}}
+.stop{border:0;background:#fff;border-radius:14px;padding:10px 6px;font-size:14px;font-weight:600;line-height:1.25;min-height:78px;display:grid;justify-items:center;align-content:start;gap:6px;color:#0d3a72;box-shadow:0 1px 3px rgba(20,40,90,.12);transition:background .2s,color .2s,transform .15s}
+.stop svg{width:26px;height:26px}.stop:active{transform:scale(.96)}.stop[aria-selected=true]{background:var(--blue);color:#fff}
+.nav2{display:flex;gap:12px;justify-content:space-between;margin-top:22px}
+/* sentiment */
+.think{display:grid;gap:12px}.think div{border-radius:16px;padding:14px 16px;background:#f3f7fd}.think div.f{background:var(--ok2)}.think div.a{background:var(--bad2)}.think small{display:block;font-weight:600;font-size:14px;margin-bottom:2px}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:4px 0 22px}.track div{text-align:center;font-size:13.5px;line-height:1.3;color:var(--soft);position:relative;padding:24px 2px 0}.track div::before{content:"";position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2.5px solid #b9c9e2;z-index:1}.track div+div::after{content:"";position:absolute;top:7px;right:50%;width:100%;height:2.5px;background:#cfdcee}.track .y{color:var(--ink);font-weight:600}.track .y::before{background:var(--blue);border-color:var(--blue)}.track .y+.y::after{background:var(--blue)}.track .n::before{background:var(--bad);border-color:var(--bad)}.track .n{color:var(--bad);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.box{border-radius:18px;background:#eef4fc;padding:18px;margin-top:22px}.box p{margin-bottom:12px}
+.fresh{text-align:center;font-size:14.5px;color:var(--soft);padding:26px 0 0}
+.fresh.warn{color:var(--amb)}
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14.5px;color:var(--soft);text-align:center}
+.load{text-align:center;color:var(--soft);padding:40px 0}
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0 entry 45%}
+@keyframes rise{from{opacity:.25;transform:translateY(26px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -56 112 112" role="img" aria-label="Governance Hub mark">
+<path d="M2.86 -40.90A41 41 0 1 1 -33.99 22.93" fill="none" stroke="#d6156c" stroke-width="15"/><path d="M-36.85 17.97A41 41 0 0 1 -30.47 -27.43" fill="none" stroke="#f3a6cb" stroke-width="15"/><path d="M-26.35 -31.41A41 41 0 0 1 -2.86 -40.90" fill="none" stroke="#1f2a44" stroke-width="15"/><path d="M-17 1L-5 13L18 -12" fill="none" stroke="#1f2a44" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+  <h1 id="hero-t">Uniswap DAO</h1>
+  <p id="hero-p">Follow every vote, see where the money goes, and understand what you're voting on.</p>
+  <div class="cta" id="hero-c"><a class="btn lt" href="#proposals">See the proposals</a><a class="btn ghost" href="#learn">Start learning</a></div>
+</div></header>
+<nav class="jump" aria-label="Main"><a href="#home" data-v="home">Home</a><a href="#proposals" data-v="proposals">Proposals</a><a href="#forum" data-v="forum">Forum</a><a href="#learn" data-v="learn">Learn</a></nav>
+<p id="fresh" class="fresh" role="status"></p>
+<main id="view"></main>
+<footer class="foot"><div class="wrap">This app only reads and explains. It never asks for a wallet and never votes for you. It's a personal project, not made by Uniswap Labs, the Uniswap Foundation or the Uniswap DAO.</div></footer>
+<script>
+{
+// Every technical word the app can explain. a = other spellings, d = the meaning, in plain words.
+const TERMS = {
+  "smart contract": { a: ["smart contracts", "contract", "contracts"], d: "A program that lives on a blockchain and runs exactly as written. Nobody has to operate it. Example: a pool contract that swaps tokens for anyone who sends it some." },
+  "blockchain": { a: ["blockchains", "chain", "chains", "network", "networks"], n: "Blockchain (chain)", d: "A shared record that many computers keep together, so no single company can edit it. Ethereum, Base and Unichain are separate chains." },
+  "Ethereum": { a: ["Ethereum mainnet", "mainnet"], d: "The main chain Uniswap started on. UNI, the treasury and the voting contracts all live there. People also call it mainnet." },
+  "on-chain": { a: ["onchain"], d: "Carried out by code on the blockchain itself. Example: an on-chain vote that passes can move treasury funds without a person pressing a button for each step." },
+  "off-chain": { a: ["offchain"], d: "Recorded outside the blockchain. Example: a Snapshot vote is a signed poll. It shows what holders want, but it cannot move money by itself." },
+  "Layer 2": { a: ["L2", "L2s", "layer-2", "second layer"], n: "Layer 2 (L2)", d: "A faster, cheaper chain that runs on top of Ethereum and stores its records there, so it leans on Ethereum's security. Examples: Base, Arbitrum and Unichain." },
+  "Layer 1": { a: ["L1", "L1s", "layer-1"], n: "Layer 1 (L1)", d: "A chain that stands on its own and does not lean on another chain for security. Examples: Ethereum and Arc." },
+  "rollup": { a: ["rollups", "optimistic rollup"], d: "A kind of L2 that runs transactions itself, then posts the data to Ethereum in bundles, so anyone can check its work." },
+  "OP Stack": { a: ["OP-stack", "Superchain"], d: "Free, shared software made by Optimism for building L2 chains. Unichain is built with it." },
+  "sequencer": { a: ["sequencers", "sequencing"], d: "The computer that receives transactions on an L2, puts them in order and packs them into blocks. Most L2s have one, run by one operator." },
+  "block": { a: ["blocks"], d: "A batch of transactions added to a chain together. Ethereum adds one about every 12 seconds. Unichain adds one every second." },
+  "Flashblocks": { a: ["Flashblock"], d: "Small partial blocks that Unichain shows every 200 milliseconds, so a swap looks confirmed almost at once instead of after a full block." },
+  "fault proof": { a: ["fault proofs"], d: "A way for anyone to prove that an L2 reported a wrong result to Ethereum, so the wrong result is thrown out." },
+  "bridge": { a: ["bridges", "bridged", "bridging"], d: "A way to move tokens between chains. Usually the token is locked on one chain and a matching one appears on the other. Example: UNI used in a burn on Base is bridged back to Ethereum." },
+  "Wormhole": { d: "A messaging service that carries instructions and tokens between chains that have no official link of their own." },
+  "LayerZero": { d: "Another messaging service between chains. Uniswap used its first version for some chains and has moved those to Wormhole." },
+  "wallet": { a: ["wallets"], d: "An app or device that holds the key to your tokens and signs what you approve. MetaMask is one. The tokens stay on the chain; the wallet only controls them." },
+  "multisig": { a: ["multi-sig", "Safe", "multisigs"], n: "Multisig", d: "A shared wallet that needs several people to sign before anything moves. Example: a 5-person wallet where any 3 must agree." },
+  "gas": { a: ["gas fee", "gas fees", "network fee"], n: "Gas", d: "The fee you pay the chain, not Uniswap, for processing a transaction. It is paid in the chain's own coin, such as ETH." },
+  "address": { a: ["addresses"], d: "An account number on a chain, such as 0x1a9C… It can belong to a person or to a contract." },
+  "token": { a: ["tokens"], d: "A unit of value recorded on a chain. Examples: UNI, USDC and ETH." },
+  "ERC-20": { d: "The standard format for tokens on Ethereum. Because they all follow it, one app can handle any of them." },
+  "NFT": { a: ["NFTs"], d: "A one-of-a-kind token. In Uniswap v3, each liquidity position is an NFT, because every position has its own price range." },
+  "stablecoin": { a: ["stablecoins"], d: "A token meant to stay at $1. Examples: USDC and USDT." },
+  "USDC": { d: "A stablecoin issued by Circle. One USDC is meant to be worth one dollar." },
+  "UNI": { d: "Uniswap's governance token. Holding it gives you a vote in the DAO. It does not give you a direct claim on fees or profits." },
+  "DAO": { d: "A decentralized autonomous organization: a group that makes decisions by token vote, with code carrying many of them out. Think of a company where shareholders vote on nearly everything and there is no board." },
+  "DUNI": { a: ["DUNA"], n: "DUNI", d: "The legal body for Uniswap's DAO, set up in Wyoming as a decentralized unincorporated nonprofit association (a DUNA). It can sign contracts, hire people and pay taxes, and it limits members' personal liability." },
+  "Uniswap Labs": { a: ["Labs"], d: "The company that builds the Uniswap app, wallet and most of the protocol's code. It is separate from the DAO." },
+  "Uniswap Foundation": { a: ["Foundation"], d: "A nonprofit funded by the DAO that supports governance, grants and developers." },
+  "governance": { d: "How the DAO decides things: discuss on the forum, poll on Snapshot, then vote on-chain." },
+  "delegate": { a: ["delegates"], n: "Delegate", d: "A person or address that votes with UNI other holders have pointed to them. They can vote with it, but they can never move or spend it." },
+  "delegation": { a: ["delegations", "delegated", "delegating", "undelegates", "undelegate"], d: "Pointing your voting power at an address, yours or someone else's. Your UNI never leaves your wallet. Until you delegate, your UNI does not count in on-chain votes." },
+  "voting power": { d: "How many votes an address can cast: one for each UNI delegated to it." },
+  "quorum": { d: "The least number of votes needed for a result to count. For on-chain votes at Uniswap it is 40 million UNI voting for. 39 million for and none against would still fail." },
+  "proposal threshold": { d: "The voting power an address needs to put a proposal on-chain. At Uniswap it is 1 million UNI." },
+  "Snapshot": { a: ["Snapshot vote"], d: "A website for free, off-chain voting. Uniswap uses it for the temperature check before an on-chain vote." },
+  "Cactus": { d: "The website that shows Uniswap's on-chain proposals and lets you vote on them. It took over that job from Tally in 2026." },
+  "Tally": { d: "The website Uniswap used for on-chain votes until it shut down in 2026. Cactus does that job now." },
+  "temperature check": { a: ["Temp Check", "temperature checks", "temp checks"], d: "A 5-day Snapshot poll that tests whether there is enough support to go on-chain. It needs 10 million UNI in favor." },
+  "RFC": { a: ["RFCs", "Request for Comment", "Requests for Comment"], n: "RFC", d: "A Request for Comment: a draft proposal posted on the forum for at least 7 days so people can pick it apart before any vote." },
+  "URC": { a: ["URCs", "Uniswap Request for Comment"], n: "URC", d: "A Uniswap Request for Comment: a technical standard that developers agree to follow, like a shared plug shape. It is not voted on by UNI holders." },
+  "last call": { d: "The final 14 days for objections before a URC is declared final." },
+  "expedited process": { a: ["expedited governance process", "expedited path", "fast-track"], n: "Expedited process", d: "A shortcut for routine fee changes: skip the forum RFC and go straight to a 5-day Snapshot, then the on-chain vote." },
+  "timelock": { a: ["Governance Timelock", "DUNI timelock"], n: "Timelock", d: "A contract that holds the treasury and makes every passed proposal wait 2 days before it can be carried out. The wait gives everyone time to react." },
+  "queued": { d: "Passed and sitting in the timelock, waiting out the 2 days." },
+  "executed": { a: ["execute", "executes", "execution"], d: "Actually carried out on the blockchain. A passed proposal does nothing until someone presses execute after the timelock wait." },
+  "calldata": { d: "The exact instruction sent to a contract: which function to run and with what numbers. Voters check it because it is what really happens." },
+  "treasury": { d: "The DAO's own funds, held by the timelock contract. Only a passed vote can spend them." },
+  "UNIfication": { d: "The large proposal passed in December 2025. It turned on protocol fees, tied them to burning UNI, and burned 100 million UNI from the treasury." },
+  "burn": { a: ["burned", "burning", "burns"], n: "Burn", d: "Sending tokens to an address nobody can open, so they are out of circulation for good. They still exist on the record, but no one can ever use them." },
+  "dead address": { a: ["burn address"], d: "The address 0x…dEaD. No one holds its key, so whatever is sent there is stuck forever." },
+  "circulating supply": { a: ["circulation"], d: "The tokens people can actually hold and trade. Burned tokens are taken off this number." },
+  "TokenJar": { a: ["TokenJars"], d: "The contract on each chain where Uniswap's share of fees piles up. It only opens for the releaser contract, so nobody can simply withdraw from it." },
+  "releaser": { a: ["Firepit", "Releasers"], n: "Releaser (Firepit)", d: "The contract that guards the TokenJar. Give it the set amount of UNI, and it sends that UNI to be burned and hands you what is in the jar. On Ethereum it is called Firepit." },
+  "fee adapter": { a: ["fee adapters"], d: "The contract that sets how much of each pool's fee goes to the protocol and sends it to the TokenJar." },
+  "protocol fee": { a: ["protocol fees"], d: "The small part of a swap that goes to Uniswap itself rather than to the people who supplied the pool. Today it pays for burning UNI." },
+  "searcher": { a: ["searchers", "bot", "bots"], n: "Searcher (bot)", d: "A person or program that watches the chain for small profits. Example: spotting that a TokenJar holds $15,000 when opening it costs $12,000 of UNI." },
+  "arbitrage": { a: ["arbitrageurs", "arbitrageur"], d: "Buying where something is cheap and selling where it costs more. Example: ETH is $1,990 in a pool and $2,000 elsewhere, so a trader buys from the pool until the prices match." },
+  "MEV": { d: "Money made by choosing the order of transactions. Example: a bot sees your big buy coming, buys just before you and sells just after." },
+  "liquidity": { d: "Tokens sitting ready to be traded. With more of them, a trade moves the price less." },
+  "liquidity pool": { a: ["pool", "pools", "liquidity pools"], n: "Liquidity pool", d: "A contract holding two tokens that anyone can swap between. You trade with the pool, not with another person." },
+  "liquidity provider": { a: ["liquidity providers", "LP", "LPs"], n: "Liquidity provider (LP)", d: "Someone who puts their tokens in a pool so others can trade, and earns part of each swap fee in return." },
+  "TVL": { a: ["total value locked"], n: "TVL", d: "Total value locked: what all the tokens sitting in a pool or protocol are worth right now. A pool with $200,000 of ETH and $200,000 of USDC has a TVL of $400,000." },
+  "swap": { a: ["swaps", "swapping"], d: "Trading one token for another in one step. Example: give 1 ETH, get USDC." },
+  "slippage": { a: ["price impact"], n: "Slippage", d: "The gap between the price you saw and the price you got, because your own trade moved the pool." },
+  "AMM": { a: ["automated market maker"], n: "AMM", d: "An automated market maker: a pool that sets its own price with a formula, so no broker or order book is needed." },
+  "order book": { a: ["orderbook"], d: "A list of buy and sell offers at set prices, the way a stock exchange works." },
+  "concentrated liquidity": { d: "Putting your tokens to work only inside a price range you choose, so they earn more while the price stays in it. It came in with v3." },
+  "tick": { a: ["ticks"], d: "The small price steps a v3 or v4 pool is divided into. A price range runs from one tick to another." },
+  "fee tier": { a: ["fee tiers"], d: "A fee level a v3 pool can have: 0.01%, 0.05%, 0.30% or 1%. Calm pairs use low ones and jumpy pairs use high ones." },
+  "impermanent loss": { d: "The amount by which an LP ends up behind someone who just held the two tokens, because the pool keeps selling the one that rises." },
+  "basis point": { a: ["basis points", "bp", "bps"], n: "Basis point (bp)", d: "One hundredth of one percent. 5 basis points is 0.05%, or $5 on a $10,000 trade." },
+  "hook": { a: ["hooks", "hooked"], n: "Hook", d: "A small add-on contract attached to a v4 pool that runs its own code at set moments, such as before each swap. Example: a hook that raises the fee when prices jump around." },
+  "hookless": { d: "A v4 pool with no add-on code. It works like a plain v3 pool." },
+  "aggregator hook": { a: ["aggregator hooks"], d: "A hook that lets a v4 pool pull in prices from other exchanges, so a trade can go through Uniswap even when the tokens sit elsewhere." },
+  "StablePair": { a: ["StablePair hook"], d: "A Uniswap Labs hook for pairs that should trade close to 1 to 1, such as USDC and USDT. It adjusts the fee to keep the price near its target." },
+  "VolatilePair": { a: ["VolatilePair hook"], d: "A Uniswap Labs hook for pairs whose price moves a lot, such as ETH and USDC. It changes the fee as the market moves." },
+  "PoolManager": { a: ["singleton"], d: "The one contract that holds every v4 pool. In earlier versions each pool was its own contract." },
+  "flash accounting": { d: "A v4 trick: during a trade with several steps, only the final amounts owed are settled, not every step in between. That saves gas." },
+  "native ETH": { d: "Plain ETH, used directly. v2 and v3 pools need it wrapped into a token called WETH first." },
+  "WETH": { a: ["wrapped ETH"], d: "ETH wrapped into the standard token format. One WETH is always worth one ETH." },
+  "dynamic fee": { a: ["dynamic fees"], d: "A fee that can change from swap to swap instead of staying fixed." },
+  "flash swap": { a: ["flash swaps"], d: "Taking tokens from a pool first and paying for them by the end of the same transaction. If you cannot pay, the whole thing is undone as if it never happened." },
+  "oracle": { a: ["oracles", "price oracle"], d: "A source that tells contracts what something is worth. A v2 pool can act as one by keeping a running average of its price." },
+  "UniswapX": { d: "A second way to trade on Uniswap. You sign an order, and professional traders compete to fill it, instead of your trade going straight into a pool." },
+  "filler": { a: ["fillers"], d: "A professional trader who completes UniswapX orders with their own tokens or from any exchange, and pays the gas." },
+  "Dutch auction": { d: "A sale where the price starts high and keeps dropping until someone takes it." },
+  "permissionless": { d: "Open to anyone, with no sign-up or approval needed." },
+  "immutable": { d: "Can never be changed after it is put on the chain, not even by its makers." },
+  "deploy": { a: ["deployed", "deployment", "deployments", "deploying"], d: "Putting a contract on a chain so people can use it." },
+  "audit": { a: ["audits", "audited"], d: "A check of a contract's code by outside security experts before it goes live. It is about bugs, not about accounts." },
+  "vault": { a: ["vaults"], d: "A contract that pools people's deposits and puts them to work by set rules, such as lending them out for interest." },
+  "Uniswap Earn": { d: "A feature in the Uniswap app where people deposit tokens into lending vaults to earn interest." },
+  "Morpho": { d: "A lending protocol. Uniswap Earn's vaults are built on it." },
+  "Gauntlet": { d: "A risk management company. It decides how the Uniswap Earn vaults lend out deposits." },
+  "Sentinel": { a: ["Sentinels"], d: "A safety role on a vault. It can only cut risk, such as pulling money back out of a market. It cannot take deposits for itself." },
+  "Franchiser": { d: "A contract that lets the treasury lend out voting power without giving away the UNI behind it. The DAO can call it back." },
+  "futarchy": { d: "Deciding by prediction market. People bet on which choice will do best on a chosen measure, and the choice the market favors wins." },
+  "prediction market": { a: ["prediction markets"], d: "A market where people buy and sell shares that pay out if something happens, so the price works like a forecast." },
+  "yield": { a: ["APY", "APR"], n: "Yield", d: "What a deposit earns over a year, as a percentage." },
+  "airdrop": { a: ["airdrops"], d: "Giving tokens to people for free, often as a reward for past use. Uniswap did one in 2020." },
+  "vesting": { a: ["vest", "vests", "unvested"], d: "Receiving something bit by bit over time instead of all at once, as with company stock that unlocks each year." },
+  "mint": { a: ["minted", "minting"], d: "Creating new tokens." },
+  "RWA": { a: ["RWAs", "real-world assets", "real-world asset"], n: "Real-world asset (RWA)", d: "A token that stands for something off the chain, such as a stock, a bond or gold." },
+  "stock token": { a: ["stock tokens", "tokenized stock", "tokenized stocks"], d: "A token that tracks the price of a company's share. Holding one is usually not the same as owning the share." },
+  "license": { a: ["BSL", "licence"], n: "License (BSL)", d: "The legal terms for using code. v4 uses a Business Source License, so others need the DAO's permission to run a commercial copy until a set date." },
+  "cross-chain": { a: ["crosschain"], d: "Between two chains. Example: a vote on Ethereum that changes a setting on Polygon." },
+  "CrossChainAccount": { d: "A contract on another chain that only obeys Uniswap's timelock on Ethereum. It lets one vote control settings elsewhere." },
+  "block explorer": { a: ["Etherscan", "explorer"], d: "A public website where anyone can look up any transaction or address on a chain." },
+  "transaction": { a: ["transactions"], d: "One action recorded on a chain, such as a swap or a vote." },
+  "front end": { a: ["frontend", "front-end", "interface"], d: "The website or app you see and tap. It sends your instructions to the contracts behind it." },
+  "Permit2": { d: "A contract that lets you approve a token once and then sign for each trade, instead of paying gas for a new approval every time." },
+  "whitelist": { a: ["whitelisted", "allowlist", "allowlisted"], d: "A list of approved names. Anything not on it is refused." },
+  "TWAP": { d: "A time-weighted average price: the average over a stretch of time, which is much harder to fake than a single moment's price." },
+};
+
+// "How it works": the loop behind each number. Text in {{braces}} is filled from the live facts, so it follows changes.
+const CHECKED = "2026-12-31";
+const BASE_FACTS = { burnEth: "4,000", burnOther: "2,000", uniUsd: "4.97", burnUsd: "19,880", burnUsdUp: "20,180", delegated: "164", quorum: "40 million", threshold: "1 million", circ: "about 892 million" };
+const D = "https://developers.uniswap.org/docs/";
+const GH = "https://github.com/Uniswap/";
+const HOW = {
+  voting: {
+    open: "A proposal has to survive four stages before anything changes. Each stage is harder to pass than the one before.",
+    parts: [
+      { h: "The path, stage by stage", fig: { type: "flow", title: "From idea to action", nodes: [
+        { t: "Forum post (RFC)", s: "At least 7 days of open discussion", k: "v" },
+        { a: "The author adjusts it", t: "Snapshot, the temperature check", s: "5 days. Needs 10 million UNI in favor", k: "v" },
+        { a: "Only if it passes", t: "On-chain vote", s: "2-day wait, then about 6 days of voting. Needs {{quorum}} UNI in favor", k: "p" },
+        { a: "Only if it passes", t: "Timelock", s: "2-day wait", k: "p" },
+        { a: "Anyone can press the button", t: "Executed", s: "The code runs and the change is real", k: "d" }] },
+        p: ["The first two stages are a conversation. They're off-chain, so they can stop a bad idea, but they can't move money or change a contract.", "The last three are binding. Once a proposal passes the on-chain vote, no person decides whether to honor it. The code carries it out."] },
+      { h: "Three numbers decide the on-chain vote", p: "They work like rules for a shareholder meeting: who may put an item on the ballot, how many votes make it valid, and which side has more.",
+        pk: "Each rule has its example right beside it, in the same order.", pairs: [
+        ["To put a proposal on-chain, an address needs {{threshold}} UNI of voting power behind it.", "An author holds 200,000 UNI and is delegated 900,000 more. That's 1.1 million, so they can submit."],
+        ["At least {{quorum}} UNI must vote for it. This is the quorum, and only votes in favor count toward it.", "38 million vote for and 0 against. It still fails, because 38 is under 40."],
+        ["More UNI must vote for it than against it.", "45 million for and 46 million against. It passes the quorum but fails, because more voted no."]] },
+      { h: "Some proposals skip a step", p: ["Routine changes to protocol fees use the expedited process: no RFC, straight to Snapshot, then the on-chain vote. UNI holders agreed to that shortcut in UNIfication.", "A proposal can also go straight on-chain without Snapshot. That's why the app watches both places."] },
+    ],
+    src: [["Governance process", D + "ecosystem/governance/governance-process"], ["Governance contracts", GH + "governance"], ["Cactus", "https://cactushq.xyz/gov/uniswap"]],
+  },
+  timelock: {
+    open: "Passing a vote doesn't change anything yet. The proposal goes into a contract called the timelock, which makes it wait two days in full view.",
+    parts: [
+      { h: "What happens after the vote", ol: ["Voting closes and the proposal has passed. Anyone can queue it, which starts the clock.", "For two days it sits in the timelock. The exact instructions are public and can't be edited.", "After two days, anyone can press execute. The timelock then carries out the instructions itself.", "If nobody executes it within 14 days after that, it expires and does nothing."],
+        fig: { type: "time", title: "Proposal #105, as it really happened", steps: [["Dec 15", "Voting closed, passed", "53.28 million for"], ["Dec 15", "Queued", "The two-day clock starts"], ["Dec 17", "Executed", "v4 fees switched on"]] } },
+      { h: "The wait is a safety exit", p: ["The same contract holds the treasury and controls the protocol's settings. So a harmful proposal that slipped through a vote would hit something large.", "Two days gives people time to notice and respond, for example by selling, pulling funds or warning others. Think of the gap between signing a merger and closing it."] },
+      { h: "It's the owner, not a guard", p: "The timelock isn't controlled by a person, a board or a multisig. It obeys only the voting contract. That's what makes a UNI vote binding.",
+        fig: { type: "flow", nodes: [{ t: "UNI holders", s: "vote", k: "v" }, { a: "A passed vote gives the order", t: "Voting contract", k: "p" }, { a: "Waits two days", t: "Timelock", s: "holds the treasury, owns the settings", k: "d" }, { a: "Then acts", t: "Treasury, fees and other contracts" }] } },
+    ],
+    src: [["Timelock code", GH + "governance/blob/master/contracts/Timelock.sol"], ["Governance process", D + "ecosystem/governance/governance-process"], ["Proposal #105", "https://cactushq.xyz/gov/uniswap/proposal/105"]],
+  },
+  treasury: {
+    open: "The treasury is one contract, and only a passed vote can open it. Nearly everything in it is UNI.",
+    parts: [
+      { h: "How money goes in and comes out", fig: { type: "flow", title: "The treasury's loop", nodes: [
+        { t: "2020 launch", s: "430 million UNI, 43% of all UNI, set aside for the DAO", k: "v" },
+        { a: "Released to the DAO over four years", t: "Treasury (the timelock contract)", s: "No person holds a key", k: "d" },
+        { a: "A proposal names an amount and a recipient", t: "UNI holders vote", k: "p" },
+        { a: "Passed, then two days' wait", t: "Paid out", s: "Grants, the Foundation, growth budgets, or a burn" }] },
+        p: ["Every payment is written into a proposal: this many UNI to this address. When it passes, the contract pays by itself.", "The value moves with UNI's price. If UNI falls by half, so does the treasury, because it holds almost nothing else."] },
+      { h: "Swap fees don't land here", p: ["This surprises people used to companies. Protocol fees aren't revenue that fills the treasury. They go to a separate jar and are used to burn UNI.", "So the treasury is closer to a founding endowment than to a company's cash account."] },
+      { h: "How it differs from Jupiter's", p: "Jupiter's DAO on Solana has leaned on multisig wallets, where a few named signers approve each move. Uniswap's main treasury has no signers at all.", fig: { type: "vs", cols: ["Multisig treasury", "Uniswap's treasury"], rows: [["Who can move funds", "Enough of the named signers", "Only a passed UNI vote"], ["What you're trusting", "The signers' honesty and care", "The contract code and the voters"], ["Speed", "Minutes", "Two to three weeks"]] }, after: "Uniswap does have two linked multisigs, one for the Uniswap Foundation and one for a small committee. They hold only what votes have given them, and they can't reach the treasury." },
+      { h: "Can new UNI be created?", p: ["Yes, but only through a vote. The UNI contract allows up to 2% of the supply to be minted, at most once a year. It has never been used.", "There's no yearly airdrop. Uniswap gave out 150 million UNI once, in 2020, to people who had already used it. Jupiter planned its Jupuary airdrop as a yearly event, and its DAO voted to postpone the 2026 round."] },
+    ],
+    src: [["Treasury on Cactus", "https://cactushq.xyz/gov/uniswap/treasury"], ["UNI token code", GH + "governance/blob/master/contracts/Uni.sol"], ["UNI launch", "https://blog.uniswap.org/uni"], ["Jupiter proposal", "https://discuss.jup.ag/t/proposal-net-zero-emissions/39948"]],
+  },
+  delegation: {
+    open: "Holding UNI isn't enough to vote. You first have to point your voting power at someone, and that someone can be you.",
+    parts: [
+      { h: "How it works, and what never happens", pairs: [
+        ["You send one transaction naming an address. It costs a little gas.", "You hold 500 UNI and name your own address."],
+        ["Your UNI stays in your wallet. Only the voting power is pointed elsewhere.", "Your wallet still shows 500 UNI, and you can sell them any time."],
+        ["That address can now vote with your UNI on every on-chain proposal.", "You open Cactus and vote with 500 votes."],
+        ["You can switch or take it back at any time.", "You get busy, so you name a delegate you trust. They now vote with your 500."]] },
+      { h: "The date that catches people out", p: ["The voting contract looks at who had which votes at the moment voting opens. Delegate before then, or your UNI doesn't count for that proposal.", "UNI sitting on an exchange isn't in your wallet, so you can't delegate it."],
+        fig: { type: "time", title: "When you need to be ready", steps: [["Day 0", "Proposal goes on-chain", "You still have about 2 days to delegate"], ["Day 2", "Voting opens", "Voting power is locked in for this vote"], ["Day 8", "Voting closes", "Votes are counted"]] } },
+      { h: "Why a few names matter so much", p: "Of the 1 billion UNI, about {{delegated}} million is delegated to anyone. A handful of large addresses can carry a vote most of the way to quorum.", fig: { type: "bars", title: "How far the delegated votes stretch, in millions of UNI", rows: [{ l: "All UNI ever created", v: 1000, t: "1,000M", c: 5 }, { l: "Delegated, so able to vote", v: 164, t: "{{delegated}}M", c: 0 }, { l: "Needed to pass", v: 40, t: "40M", c: 1 }] } },
+    ],
+    src: [["Delegation guide", D + "ecosystem/governance/overview"], ["Delegates on Cactus", "https://cactushq.xyz/gov/uniswap/delegates"], ["UNI token code", GH + "governance/blob/master/contracts/Uni.sol"]],
+  },
+  burn: {
+    open: "Every swap leaves a sliver of value in a jar. The only way to open the jar is to give up a set amount of UNI forever.",
+    parts: [
+      { h: "The loop, step by step", fig: { type: "flow", title: "From a swap to a burn", nodes: [
+        { t: "People swap", s: "A small part of the fee is Uniswap's share" },
+        { a: "Sent automatically", t: "TokenJar", s: "A mix of tokens piles up. Nobody can simply withdraw it", k: "v" },
+        { a: "Opens only for", t: "Firepit, the releaser", s: "Price of opening: {{burnEth}} UNI on Ethereum", k: "p" },
+        { a: "Someone pays the UNI and keeps the jar", t: "Dead address", s: "The UNI is stuck there forever", k: "d" }], loop: "Fewer UNI are left in circulation. New swaps refill the jar, and it starts again." },
+        ol: ["People swap on Uniswap, and a small part of the fee goes to the protocol.", "That money collects in a contract called TokenJar.", "To take the money out, someone has to give up a set amount of UNI through a second contract. On Ethereum it's called Firepit, and the price is {{burnEth}} UNI.", "They do it when the jar is worth more than that UNI, and they keep the difference. What they get is the mix of tokens in the jar, not more UNI.", "The UNI goes to a dead address that nobody can open. It isn't deleted. It still exists on the record, but it's locked away for good.", "Fewer UNI are left in circulation, and the next swaps start filling the jar again."] },
+      { h: "Why it isn't one for one", p: "The contract never checks what the jar is worth. It charges the same UNI every time, like a vending machine with a fixed price. Move the slider to see when somebody would pay it.", sim: "burn" },
+      { h: "The gap is there on purpose", pairs: [
+        ["The price to open the jar stays fixed.", "It costs {{burnEth}} UNI. At ${{uniUsd}} each, that's about ${{burnUsd}}."],
+        ["Fees keep piling up, so at some point the jar is worth more than the price.", "On Monday the jar holds $15,000. By Thursday it holds ${{burnUsdUp}}."],
+        ["A contract can't act by itself. The profit is what pays a stranger to come and do the burn.", "Someone gives up the UNI, takes the jar and is ahead by about $300."],
+        ["Bots race each other, so the gap usually stays small. Only one can win each round.", "A second bot tries a moment later. The jar is empty, so its attempt fails."]], after: ["The gap can still be large after a sudden big deposit or a price jump. Where a jar has built up far more than the price, Uniswap can start the price high and let it fall until someone takes it, so less is given away. It did this on X Layer in December 2026."],
+        fig: { type: "line", title: "Why someone always shows up", aria: "The jar's value rises until it passes the fixed price, then drops to zero when someone opens it, and starts rising again", pts: [[0, 2], [4, 13], [5, 20.6], [5.02, 0.4], [7, 7], [9.4, 20.5], [9.42, 0.4], [11, 6]], max: 27, flat: { v: 19.9, l: "Price to open the jar" }, x: ["Fees pile up", "Opened", "Opened again"], cap: "The line is the jar's value. It climbs with every swap and drops to zero each time someone opens it." } },
+      { h: "Each chain has its own jar and price", p: ["Opening the jar costs {{burnEth}} UNI on Ethereum and BNB Chain, and {{burnOther}} on most other chains. A vote can change it.", "On other chains the UNI still has to come home. It's bridged back to Ethereum first and burned there. From chains built on the OP Stack, that takes about a week."] },
+      { h: "What it means for you as a holder", p: ["A burn doesn't pay you anything. Your UNI stays the same, while the total gets smaller, so your share of the whole grows a little. It's closer to a share buyback than to a dividend.", "In numbers: with 1,000 UNI out of 892 million, you hold a tiny slice. Burn 20 million and the same 1,000 UNI is a slice about 2.3% bigger. The price can still go anywhere."] },
+    ],
+    src: [["Protocol fee docs", D + "protocols/protocol-fee/overview"], ["Fee contracts", GH + "protocol-fees"], ["Firepit contract", "https://etherscan.io/address/0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721"]],
+  },
+  fees: {
+    open: "Each swap pays a fee. Most of it goes to the people who supplied the pool, and a small part goes to the protocol. This is the full path of that small part, from the swap to the burn.",
+    parts: [
+      { h: "Who gets what from one swap", p: "Take a $10,000 swap in a pool that charges 0.30%. The fee is $30.", fig: { type: "split", title: "A $30 fee on a $10,000 swap, version 2 or 3", parts: [{ l: "Liquidity providers", s: "for supplying the tokens", v: 25, t: "$25" }, { l: "The protocol", s: "goes to the TokenJar", v: 5, t: "$5", c: 1 }] }, after: ["In v2 and v3 the protocol's part comes out of what the liquidity providers would have earned. The person swapping pays the same $30 either way.", "v4 works differently. The protocol's part is added on top, so the person swapping pays it. The same swap would cost $30 plus $5."] },
+      { h: "How the size of the cut is set", p: "In v3 the cut depends on the pool's fee level. In v4 it follows a curve and can never go above 0.1%.", wide: true, fig: { type: "bars", title: "The protocol's cut of a $10,000 swap", rows: [{ l: "v2, any pool (0.30%)", v: 5, t: "$5.00" }, { l: "v3, 0.01% pool", v: 0.25, t: "$0.25" }, { l: "v3, 0.05% pool", v: 1.25, t: "$1.25" }, { l: "v3, 0.30% pool", v: 5, t: "$5.00" }, { l: "v3, 1% pool", v: 16.66, t: "$16.66" }, { l: "v4, 0.05% pool, added on top", v: 1.25, t: "$1.25", c: 2 }, { l: "v4, 1% pool, added on top", v: 10, t: "$10.00", c: 2 }] } },
+      { h: "The whole pipeline", p: ["Fees come in from several places, and each has a fee adapter: a small contract that works out Uniswap's share and passes it on.", "Everything on one chain ends up in one TokenJar. It can't be changed after launch, and it opens only for the releaser."], fig: { type: "flow", title: "From swap to burn", nodes: [
+        { t: "v2, v3, v4, UniswapX and Unichain", s: "every place fees come from" },
+        { a: "Works out Uniswap's share", t: "Fee adapter", k: "v" },
+        { a: "One jar per chain", t: "TokenJar", s: "holds the mix of tokens", k: "v" },
+        { a: "Someone gives up the set amount of UNI", t: "Releaser", s: "{{burnEth}} UNI on Ethereum, {{burnOther}} on most chains", k: "p" },
+        { a: "On other chains the UNI is bridged home first", t: "Dead address on Ethereum", s: "out of circulation for good", k: "d" }] } },
+      { h: "Who controls the dials", p: "UNI holders do, by vote. They can turn fees on for a new chain, change the cut, or change the price of opening the jar. That's why so many recent proposals are called Protocol Fee Expansion.", fig: { type: "fan", title: "What a fee vote can change", from: { t: "A passed UNI vote", k: "d" }, to: [{ t: "Which chains", s: "charge a protocol fee" }, { t: "How big a cut", s: "for each kind of pool" }, { t: "The jar's price", s: "in UNI, chain by chain" }] } },
+      { h: "Where it started", p: "Fees were switched on at the end of 2025 by UNIfication. The same vote burned 100 million UNI from the treasury at once, to stand in for the years when no fees were collected. It also sent Unichain's sequencer fees into the burn, after costs and Optimism's 15%." },
+    ],
+    src: [["How the fees work", D + "protocols/protocol-fee/overview"], ["Fee levels", D + "protocols/protocol-fee/concepts/fees"], ["Fee contracts", GH + "protocol-fees"], ["UNIfication", GH + "protocol-fees/blob/main/proposals/unification.md"]],
+  },
+};
+
+// Learn Uniswap: one path, one sample pool (100 ETH and 200,000 USDC) used the whole way through.
+const LEARN = [
+  { id: "pools", name: "Pools", title: "What a liquidity pool is", lead: "Uniswap has no broker and no order book. It has pools, and this one will stay with you for the whole path.",
+    x: {
+      open: "A liquidity pool is a pot holding two tokens. You put one in and take the other out, and a formula sets the price.",
+      parts: [
+        { h: "Meet the sample pool", p: ["Say a pool holds 100 ETH and 200,000 USDC. Divide one by the other and you get its price: 2,000 USDC for 1 ETH.", "Everything in it adds up to $400,000. That total is its TVL, the total value locked."], fig: { type: "split", title: "The sample pool", parts: [{ l: "100 ETH", s: "at $2,000 each", v: 1, t: "$200,000", c: 2 }, { l: "200,000 USDC", s: "at $1 each", v: 1, t: "$200,000", c: 3 }], cap: "TVL: $400,000. The two sides are always worth the same." } },
+        { h: "How the price moves by itself", p: "The rule is that the two amounts multiplied together may not shrink. So the more ETH you add, the less USDC each one gets you. Try it.", sim: "pool", after: "Big trades in small pools get worse prices. That gap is called slippage, and it's why deeper pools matter." },
+        { h: "Where the tokens come from", p: "Ordinary people supply them. They're called liquidity providers. Here is one of them, Maya, from deposit to withdrawal.", pairs: [
+          ["A provider deposits both tokens in equal value and owns a share of the pool.", "Maya adds 10 ETH and 20,000 USDC, worth $40,000. The pool is now 110 ETH and 220,000 USDC, and she owns 1/11 of it, about 9%."],
+          ["Each swap pays a fee, 0.30% here, and it's split among the providers by share.", "People trade $110,000 in a day. The fees are $330, and Maya's share is $30."],
+          ["To leave, a provider takes out their share of whatever is in the pool at that moment.", "A month later she withdraws 9% of the pool. It's a different mix of ETH and USDC than she put in."]] },
+        { h: "The catch: impermanent loss", p: ["Say ETH doubles to $4,000. Traders keep buying the pool's cheaper ETH until its price catches up. The pool ends with less ETH and more USDC.", "So a provider sells the winner on the way up. Fees have to make up for that, or simply holding would have been better."], fig: { type: "bars", title: "Maya's $40,000 after ETH doubles, before fees", rows: [{ l: "If she had just held", v: 60000, t: "$60,000", c: 5 }, { l: "As a provider", v: 56569, t: "$56,569", c: 2 }], cap: "She's still up, but $3,431 behind holding. That gap is the impermanent loss." } },
+      ],
+      src: [["How Uniswap works", D + "get-started/concepts/how-uniswap-works"], ["Glossary", D + "get-started/concepts/glossary"]],
+    } },
+  { id: "versions", name: "v1 to v4", title: "Four versions, one idea", lead: "Each version kept the pool and fixed what bothered people about the last one. All four still run today." },
+  { id: "hooks", name: "Hooks", title: "Hooks: add-ons for a pool", lead: "This is the piece of v4 that most new proposals are about.",
+    x: {
+      open: "A hook is a small contract attached to a v4 pool. The pool calls it at set moments, and it can change what happens next.",
+      parts: [
+        { h: "Where a hook gets to act", p: ["Before v4, every pool followed the same steps. In v4, there are gaps between the steps, and a hook can step into them.", "Whoever creates the pool picks the hook, and it can't be swapped later. A pool can also have none."], fig: { type: "flow", title: "One swap in a pool with a hook", nodes: [
+          { t: "You ask to swap 1 ETH" }, { a: "The pool calls the hook first", t: "Before the swap", s: "The hook can change the fee or add a rule", k: "p" }, { a: "Then the normal pool math", t: "The swap", s: "Same formula as in v3", k: "v" }, { a: "The pool calls the hook again", t: "After the swap", s: "The hook can record a price or pay a reward", k: "p" }, { t: "You get your USDC", k: "d" }] } },
+        { h: "The sample pool with a hook", pairs: [
+          ["A pool is created with a hook that watches how wild the price is.", "Our ETH and USDC pool gets one that sets the fee."],
+          ["In calm hours the hook keeps the fee low, to win more trades.", "ETH moves 0.2% in an hour. The fee is 0.05%, so a $10,000 swap costs $5."],
+          ["When the price jumps, it raises the fee, to protect providers from losing to fast traders.", "ETH drops 6% in ten minutes. The fee goes to 0.60%, so the same swap costs $60."]] },
+        { h: "Other things hooks do", fig: { type: "fan", title: "Hooks you'll see named in proposals", from: { t: "A v4 pool", k: "v" }, to: [{ t: "StablePair", s: "Keeps pairs like USDC and USDT close to 1 to 1" }, { t: "VolatilePair", s: "Moves the fee with the market" }, { t: "Aggregator hooks", s: "Bring in prices from other exchanges" }, { t: "Permissioned pools", s: "Let only approved wallets trade, for regulated assets" }] } },
+        { h: "What to watch for as a voter", p: ["Anyone can write a hook, and a bad one can hurt the people using its pool. The DAO doesn't approve hooks one by one.", "What the DAO does vote on is how protocol fees apply to pools with hooks. That's harder than it sounds, because a hook can set any fee it likes. Several recent proposals exist to solve exactly that."] },
+      ],
+      src: [["Hooks", D + "get-started/concepts/hooks"], ["Uniswap Labs hooks", D + "protocols/uniswap-labs-hooks/overview"], ["v4 code", GH + "v4-core"]],
+    } },
+  { id: "uniswapx", name: "UniswapX", title: "UniswapX: traders compete for your order", lead: "A second way to swap inside the same app, and often you won't notice which one you got.",
+    x: {
+      open: "In a normal swap, your trade goes straight into a pool. With UniswapX, you sign an order and professional traders compete to fill it.",
+      parts: [
+        { h: "Following one order", fig: { type: "flow", title: "Selling 1 ETH through UniswapX", nodes: [
+          { t: "You sign an order", s: "\"I'll sell 1 ETH and accept at least 1,985 USDC.\" No gas", k: "v" }, { a: "Traders are asked for quotes", t: "The best quote gets a head start", s: "One filler gets a few seconds alone with it", k: "p" }, { a: "If they don't take it", t: "Dutch auction", s: "The price drops step by step, from 1,999 toward 1,985", k: "p" }, { a: "The first filler to accept wins", t: "The trade settles", s: "The filler pays the gas and you get your USDC", k: "d" }] },
+          ol: ["You sign an order that says what you're selling and the least you'll accept. Signing is free.", "Traders called fillers are asked for quotes. The best one gets a short head start.", "If that filler passes, the order becomes a Dutch auction. The price starts good for you and slides toward your minimum.", "The first filler who's happy with the price takes it, delivers your tokens and pays the gas.", "If nobody takes it, the order expires. You've lost nothing, not even gas."] },
+        { h: "Side by side with a normal swap", wide: true, fig: { type: "vs", cols: ["Normal swap", "UniswapX"], rows: [["Who you trade with", "A pool", "A filler, who can use any source"], ["Who pays the gas", "You", "The filler"], ["If it fails", "You still pay gas", "It costs nothing"], ["Bots trading around you", "Possible, because your trade is visible first", "Much harder, because the price is already agreed"]] } },
+        { h: "Why the DAO cares", p: "Trades filled this way may never touch a Uniswap pool, so the pool's protocol fee doesn't apply. UniswapX has its own way of paying the protocol, and that money goes to the same TokenJar." },
+      ],
+      src: [["UniswapX overview", D + "liquidity/uniswapx/overview"], ["Auction types", D + "liquidity/uniswapx/concepts/auction-types"], ["Protocol fee docs", D + "protocols/protocol-fee/overview"]],
+    } },
+  { id: "unichain", name: "Unichain", title: "Unichain, one swap at a time", lead: "Uniswap Labs built its own chain. The easiest way to understand it is to follow a single swap through it.",
+    x: { open: "Unichain is an L2: a second chain that runs on top of Ethereum. It opened to the public in February 2025, and it's made for trading.", parts: [], src: [["Unichain docs", D + "unichain"]] },
+    more: { parts: [
+      { h: "Unichain and Base, side by side", wide: true, p: "Both are L2s with one central sequencer. The differences are who runs it and where the money goes.", fig: { type: "vs", cols: ["Unichain", "Base"], rows: [["Who started it", "Uniswap Labs", "Coinbase"], ["Who runs the sequencer", "Optimism, for Uniswap Labs. The move was set for October 29, 2026", "Coinbase's Base team"], ["Is it one central operator?", "Yes", "Yes"], ["If the sequencer ignores you", "Send it through Ethereum instead. It can take up to 12 hours", "The same"], ["Speed", "A block each second, with updates every 0.2 seconds", "A block every 0.2 seconds"], ["Software", "OP Stack, shared with other chains", "Its own, after leaving the OP Stack in 2026"], ["Where sequencer fees go", "Costs and 15% to Optimism first. The rest goes to burning UNI", "Coinbase earns them as revenue"]] }, after: "One operator can't steal your tokens or change past transactions. What it can do is go offline or make you wait. That's the real cost of a central sequencer today." },
+      { h: "What lives on Unichain", fig: { type: "fan", title: "The ecosystem", from: { t: "Unichain", k: "d" }, to: [{ t: "Trading", s: "Uniswap v2, v3, v4 and UniswapX" }, { t: "Lending", s: "Morpho, Euler, Venus and Compound" }, { t: "Bridges", s: "Superbridge, Across, Relay and others" }, { t: "Tools", s: "Uniscan, its block explorer" }] }, p: "The DAO has paid to grow it. In 2025 it ran a prediction market to choose which lending protocol should get $100,000, and Morpho won. You can read about it in the forum's [Conditional Funding Markets](#forum-cfm) section." },
+      { h: "How it fits into Uniswap", p: ["On other chains, Uniswap earns only from its own pools. On Unichain it also earns from the chain itself, because every transaction pays a small fee to the sequencer.", "Both streams end in the same place: the TokenJar, and then the burn."] },
+    ], src: [["Unichain docs", D + "unichain"], ["Move to OP Enterprise", "https://blog.uniswap.org/unichain-is-upgrading-to-op-enterprise"], ["UNIfication", GH + "protocol-fees/blob/main/proposals/unification.md"], ["Coinbase annual report", "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"]] } },
+  { id: "tokens", name: "Tokens and stocks", title: "Tokens on Explore, and stock tokens", lead: "Explore is the app's market page. Not everything on it is what it looks like.",
+    x: {
+      open: "Explore lists tokens and pools with live prices. Anyone can create a token and a pool for it, so being listed there doesn't mean anyone approved it.",
+      parts: [
+        { h: "Three kinds of tokens you'll see", fig: { type: "fan", from: { t: "Tokens on Explore", k: "v" }, to: [{ t: "Crypto's own", s: "ETH and UNI. They don't stand for anything else" }, { t: "Stablecoins", s: "USDC and USDT. A company holds dollars behind them" }, { t: "Stock tokens", s: "Apple, Tesla and others. An issuer promises they track the share" }] }, p: "The first kind is just itself. The other two are promises, so the question is always who made the promise and what happens if they break it." },
+        { h: "How a stock token works", p: "Uniswap added stock tokens to its app in June 2026. Robinhood's are a good example, because its terms are public.", pairs: [
+          ["A company issues a token that follows a share's price.", "Robinhood's Jersey company issues an Apple token."],
+          ["Legally it's a debt of the issuer, not a share. You have a claim on the issuer, not on the company.", "You hold the token. Apple has never heard of you, and you're a creditor of the issuer."],
+          ["Dividends and splits show up as a change in how many shares each token stands for.", "Apple pays a dividend. Your token now stands for 1.004 shares instead of 1."],
+          ["It trades in a pool at any hour, even when the stock market is closed.", "You sell on a Sunday. The price is whatever the pool says."]] },
+        { h: "Why the weekend matters", p: ["When the stock exchange is closed, nobody can check the token against the real share. Prices can drift a long way in a thin pool.", "A forum post in 2026 showed one token at $132 while the share had last closed at $28."], fig: { type: "bars", title: "One token over a closed market", rows: [{ l: "The share's last close", v: 28, t: "$28", c: 3 }, { l: "The token in its pool", v: 132, t: "$132", c: 1 }] } },
+        { h: "Shares and stock tokens compared", wide: true, fig: { type: "vs", cols: ["A real share", "Robinhood's stock token"], rows: [["What it is", "Part ownership of the company", "A debt security from the issuer"], ["Rights in the company", "Yes, including a vote", "None. It gives no legal or beneficial rights in the share"], ["Dividends", "Paid in cash", "Added through the share count"], ["Trading hours", "Exchange hours", "Any time"], ["In the US", "Open to everyone", "Not offered to US persons"]] }, after: "If you live in the US, the last row applies to you. Robinhood's terms say these tokens may not be offered or sold in the US or to US persons." },
+      ],
+      src: [["Robinhood's stock token terms", "https://docs.robinhood.com/chain/stock-tokens/"], ["Uniswap's announcement", "https://blog.uniswap.org/tokenized-securities-are-live"], ["The weekend example", "https://gov.uniswap.org/t/26297"]],
+    } },
+];
+
+const VSRC = { v1: [["v1 docs", GH + "v1-contracts"]], v2: [["v2 docs", D + "protocols/v2/overview"]], v3: [["v3 docs", D + "protocols/v3/overview"], ["Concentrated liquidity", D + "get-started/concepts/liquidity-providers/concentrated-liquidity"]], v4: [["v4 docs", D + "protocols/v4/overview"], ["v4 compared with v3", D + "protocols/v4/concepts/v4-vs-v3"]] };
+const VERSIONS = {
+  v1: { open: "November 2018. The first version proved that a pool and a formula could replace a whole exchange.", src: VSRC.v1, parts: [
+    { h: "Every pool had ETH on one side", p: ["Each token got one pool, always paired with ETH. That kept things simple, and it meant any token could reach any other through ETH.", "It had a price, though. Swapping one token for another meant two trades and two fees."], fig: { type: "flow", title: "USDC to DAI in v1", nodes: [{ t: "1,000 USDC" }, { a: "Fee: $3.00", t: "USDC and ETH pool", k: "v" }, { a: "About 0.5 ETH, then a second fee: $2.99", t: "ETH and DAI pool", k: "v" }, { t: "About 994 DAI", k: "d" }] } },
+    { h: "Our sample pool in v1", pairs: [["The pool holds ETH and one token, in equal value.", "100 ETH and 200,000 USDC. This pair works, because one side is ETH."], ["Every swap pays 0.30%, and it all goes to the providers.", "You swap $10,000. The fee is $30, and the providers get all $30."], ["Providers hold a token that stands for their share.", "Maya owns 1/11, so $2.73 of that $30 is hers."]] },
+    { h: "What bothered people", p: "Two fees for most trades, and every provider had to hold ETH even if they wanted nothing to do with it. That's what v2 fixed." }] },
+  v2: { open: "May 2020. Any two tokens could share a pool, and ETH was no longer needed in the middle.", src: VSRC.v2, parts: [
+    { h: "Any token with any token", p: "A USDC and DAI pool could now exist on its own. One trade, one fee, and providers could stay out of ETH entirely.", fig: { type: "flow", title: "USDC to DAI in v2", nodes: [{ t: "1,000 USDC" }, { a: "One fee: $3.00", t: "USDC and DAI pool", k: "v" }, { t: "About 997 DAI", k: "d" }] } },
+    { h: "Money is spread from zero to infinity", p: ["This is the same in v1 and v2. The pool keeps some tokens ready for every possible price, from ETH at $1 to ETH at $1,000,000.", "Nearly all of it sits at prices that never happen. It's safe and simple, but lazy."], fig: { type: "svg", name: "flat", cap: "The shaded money is spread over every price. Only the small part near $2,000 is working today." } },
+    { h: "Our sample pool in v2", pairs: [["The pool can hold any two tokens. ETH is wrapped into WETH first.", "100 WETH and 200,000 USDC."], ["The fee is still 0.30%. UNI holders can send a sixth of it to the protocol, and since 2025 they do.", "You swap $10,000 and pay $30. Providers get $25, and the TokenJar gets $5."], ["Fees stay in the pool, so each share grows by itself.", "Maya's 1/11 earns $2.27 from that swap, without her doing anything."]] },
+    { h: "Two extras for builders", p: "A v2 pool keeps a running average of its own price, which other contracts can use as an oracle. It also allows flash swaps: take tokens first, and pay by the end of the same transaction." }] },
+  v3: { open: "May 2021. Providers could choose the prices where their money works, so the same dollars did far more.", src: VSRC.v3, parts: [
+    { h: "Concentrated liquidity", p: ["Instead of covering every price, you pick a range. Inside it, your money is packed tightly. Outside it, your money sits idle and earns nothing.", "Pick your own range and see how much harder the money works."], sim: "range" },
+    { h: "The same money, in one place", p: "In v2, a pool of two stablecoins used only about half a percent of its money near $1, where nearly all trades happen. Concentrating it was the point of v3.", fig: { type: "svg", name: "tight", cap: "The same amount of money as in v2, stacked between $1,800 and $2,222." } },
+    { h: "Our sample pool in v3", pairs: [["Each provider picks a range, and each position is an NFT, because no two are alike.", "Maya puts her $40,000 between $1,800 and $2,222."], ["Inside the range, her money works like a much larger deposit.", "It has the effect of about $780,000 spread across every price."], ["Pools come in four fee levels, and fees are set aside for you to collect.", "She picks the 0.05% pool. A $10,000 swap pays $5: $3.75 to providers and $1.25 to the protocol."], ["If the price leaves the range, the position stops earning and is all in one token.", "ETH falls to $1,700. Maya now holds only ETH and earns nothing until it comes back."]] },
+    { h: "What it cost", p: "Being a provider turned from something you leave alone into something you manage. Professionals do well at it, and casual providers often don't. And every pool still worked by the same fixed rules." }] },
+  v4: { open: "January 2025. Pools became customizable. The math from v3 stayed, and hooks let anyone add new behavior on top.", src: VSRC.v4, parts: [
+    { h: "One contract holds every pool", p: "Before, each pool was its own contract, so a trade through three pools moved tokens between three contracts. In v4 they all live in the PoolManager, which only settles what's owed at the end.", fig: { type: "vs", cols: ["v3", "v4"], rows: [["Opening a new pool", "A whole new contract", "One new entry in a list"], ["A trade through 3 pools", "Tokens move at every step", "Only the first and last amounts move"], ["Plain ETH", "Must be wrapped", "Used directly"]] } },
+    { h: "Our sample pool in v4", pairs: [["You choose a range, exactly as in v3.", "Maya again puts $40,000 between $1,800 and $2,222."], ["The pool can have any fee, and a hook can change it from swap to swap.", "This pool has a hook that charges 0.05% on calm days and 0.60% in a crash."], ["The protocol's cut is added on top, so providers keep their whole fee.", "On a calm day, a $10,000 swap pays $5 to providers plus $1.25 to the protocol."]] },
+    { h: "Hooks are the big change", p: "They turn a pool from a finished product into something to build on. They have a page of their own, and it's the next step.", go: ["#learn-hooks", "See how hooks work"] }] },
+};
+const FEATURES = [
+  { n: "Pairs", v: ["ETH with one other token.", "Any two tokens.", "Any two tokens.", "Any two tokens."] },
+  { n: "Swapping one token for another", v: ["Two trades through ETH, with two fees.", "One trade, when a pool for that pair exists.", "One trade, when a pool for that pair exists.", "One trade, when a pool for that pair exists."] },
+  { n: "Plain ETH", v: ["Used directly.", "Has to be wrapped first.", "Has to be wrapped first.", "Used directly."] },
+  { n: "Where the money sits", v: ["Spread over every price, from zero to infinity.", "Spread over every price, from zero to infinity.", "Inside a price range you choose.", "Inside a price range you choose."] },
+  { n: "Your position", v: ["A share token, the same for everyone.", "A share token, the same for everyone.", "An NFT, because each range is different.", "An NFT, because each range is different."] },
+  { n: "Swap fee", v: ["Fixed at 0.30%.", "Fixed at 0.30%.", "Four fixed levels: 0.01%, 0.05%, 0.30% and 1%.", "Any level, and it can change from swap to swap."] },
+  { n: "Providers' fees", v: ["Stay in the pool and grow your share.", "Stay in the pool and grow your share.", "Set aside for you to collect.", "Set aside for you to collect."] },
+  { n: "Protocol fee", v: ["", "One sixth of the fee, out of the providers' part.", "One quarter or one sixth of the fee, out of the providers' part.", "Added on top for the person swapping, never above 0.1%."] },
+  { n: "Contracts", v: ["Each pool is its own contract.", "Each pool is its own contract.", "Each pool is its own contract.", "One contract, the PoolManager, holds every pool."] },
+  { n: "Built-in price oracle", v: ["", "The pool keeps a running average of its price.", "The pool keeps a history of its price.", ""] },
+  { n: "Flash trading", v: ["", "Take tokens first, pay by the end of the transaction.", "Take tokens first, pay by the end of the transaction.", "Steps inside one trade are settled once, at the end."] },
+  { n: "Hooks", v: ["", "", "", "Add-on contracts that can change fees or add rules."] },
+  { n: "The price formula", v: ["The two amounts multiplied together may not shrink.", "The two amounts multiplied together may not shrink.", "The same formula, applied inside each range.", "The same formula, applied inside each range."] },
+  { n: "Open to all", v: ["Anyone can open a pool, supply it or trade.", "Anyone can open a pool, supply it or trade.", "Anyone can open a pool, supply it or trade.", "Anyone can open a pool, supply it or trade."] },
+  { n: "No take-backs", v: ["The core code can't be changed or paused.", "The core code can't be changed or paused.", "The core code can't be changed or paused.", "The core code can't be changed or paused."] },
+];
+
+const U = D + "unichain";
+const TRIP = [
+  { name: "You tap swap", icon: "tap", open: "You're in the Uniswap app, selling 1 ETH for USDC on Unichain.", parts: [{ p: ["Your wallet signs the trade and sends it off. It goes to Unichain, not to Ethereum.", "To be here at all, your ETH had to cross over first, by bridge. From then on, everything on Unichain costs far less gas than on Ethereum."], fig: { type: "flow", nodes: [{ t: "Your ETH on Ethereum" }, { a: "A bridge locks it there and hands you the same amount here", t: "Your ETH on Unichain", k: "v" }, { t: "Ready to swap", k: "p" }] } }], src: [["Unichain docs", U], ["Bridges", U + "/tools/bridges"]] },
+  { name: "Sequencer", icon: "line", open: "The first stop is the sequencer, the computer that puts everyone's transactions in order.", parts: [{ h: "Is it central? Yes", p: ["There's one sequencer, in Ohio, run by one operator. Uniswap Labs ran it at first. In October 2026 it announced that Optimism would take over the job, with the switch set for October 29. We found no official post saying it's finished.", "It decides the order, but it can't fake your signature or spend your tokens. If it ignores you, you can send your transaction through Ethereum instead. That can take up to 12 hours."], fig: { type: "flow", title: "What the sequencer does", nodes: [{ t: "Swaps arrive from everyone" }, { a: "Sorted by what each one pays, not by who sent it", t: "Sequencer", k: "p" }, { a: "Every second", t: "A block", k: "d" }] } }], src: [["Network details", U + "/technical-information/network-information"], ["Move to OP Enterprise", "https://blog.uniswap.org/unichain-is-upgrading-to-op-enterprise"]] },
+  { name: "Confirmed", icon: "bolt", open: "In a fifth of a second, your app shows the swap as done.", parts: [{ p: ["Full blocks come every second. In between, the sequencer sends out partial ones every 200 milliseconds, called Flashblocks. Your app reads those.", "It's a strong promise, not the final record. The final record comes a few stops later."], fig: { type: "bars", title: "Time until you see it", rows: [{ l: "Unichain, partial block", v: 0.2, t: "0.2 seconds", c: 3 }, { l: "Unichain, full block", v: 1, t: "1 second", c: 0 }, { l: "Ethereum block", v: 12, t: "about 12 seconds", c: 5 }] } }], src: [["Flashblocks", U + "/technical-information/flashblocks"]] },
+  { name: "The pool", icon: "pool", open: "Now the swap itself. It's the same Uniswap pool you already know, just living on this chain.", parts: [{ p: ["Take the sample pool again, 100 ETH and 200,000 USDC with a 0.30% fee. You put in 1 ETH and get about 1,974 USDC.", "Uniswap v2, v3 and v4 all run here. Nothing about the pool's math changes because of the chain."], fig: { type: "flow", nodes: [{ t: "1 ETH in" }, { a: "0.30% fee, about $6", t: "ETH and USDC pool", k: "v" }, { t: "About 1,974 USDC out", k: "d" }] } }], src: [["How Uniswap works", D + "get-started/concepts/how-uniswap-works"]] },
+  { name: "Two fees", icon: "coin", open: "You've now paid two different fees, and they go to two different places.", parts: [{ p: ["The pool's fee goes mostly to the providers, with a small part for the protocol.", "The other fee pays the chain for processing your transaction. It goes to the sequencer, and it's usually well under a dollar."], fig: { type: "fan", title: "Where your money went", from: { t: "Your swap", k: "v" }, to: [{ t: "Pool fee", s: "Providers, and a small part to the protocol", k: "p" }, { t: "Chain fee", s: "The sequencer, for running the network", k: "g" }] } }], src: [["How the fees work", D + "protocols/protocol-fee/concepts/fees"]] },
+  { name: "To Ethereum", icon: "down", open: "Unichain now reports back. It packs up its transactions and posts the data on Ethereum.", parts: [{ h: "This is what makes it an L2", p: ["With the data on Ethereum, anyone can replay every transaction and check the results. Unichain can't quietly rewrite its history.", "That's the trade: Unichain does the fast work, and Ethereum keeps the record."], fig: { type: "flow", nodes: [{ t: "Many swaps on Unichain", k: "v" }, { a: "Packed together and posted", t: "Ethereum keeps the data", k: "d" }, { a: "Anyone can replay it", t: "The results can be checked" }] } }], src: [["Unichain docs", U]] },
+  { name: "The wait", icon: "clock", open: "Going back to Ethereum takes about a week, so that anyone can object first.", parts: [{ p: ["If Unichain reported a wrong result, someone can prove it during this time, and the result is thrown out. Anyone may do this, without permission.", "Bridges like Across can pay you out right away on Ethereum and wait out the week themselves, for a fee."], fig: { type: "time", steps: [["Day 0", "You ask to withdraw"], ["Days 0 to 7", "The checking window", "A fault proof can cancel a wrong result"], ["Day 7", "Your ETH is released on Ethereum"]] } }], src: [["Unichain docs", U], ["Bridges", U + "/tools/bridges"]] },
+  { name: "The burn", icon: "fire", open: "The last stop is where Unichain and UNI meet. Both of your fees feed the same burn.", parts: [{ p: ["The protocol's part of the pool fee goes to the TokenJar. So does the sequencer's income, after it has paid Ethereum for storing the data and given Optimism 15%.", "Someone then gives up {{burnOther}} UNI to open the jar. That UNI is bridged to Ethereum and burned. By the end of 2026, 32,000 UNI had been burned this way from Unichain."], fig: { type: "flow", nodes: [{ t: "Protocol fee and sequencer income", s: "after costs and Optimism's 15%" }, { t: "Unichain's TokenJar", k: "v" }, { a: "{{burnOther}} UNI given up", t: "Bridged back to Ethereum", k: "p" }, { t: "Burned", k: "d" }] } }], src: [["UNIfication", GH + "protocol-fees/blob/main/proposals/unification.md"], ["Protocol fee docs", D + "protocols/protocol-fee/overview"]] },
+];
+
+// What each part of the forum is for. The posts themselves come from the database.
+const F = "https://gov.uniswap.org/c/";
+const FORUM = [
+  { id: "rfc", name: "RFC", full: "Request for Comment", url: F + "proposal-discussion/5", latest: "Latest 8 posts",
+    lead: "A draft proposal, posted so people can pick it apart before anyone votes.",
+    about: { open: "An RFC is where a proposal starts. The author posts a draft and leaves it up for at least 7 days, while delegates question it and the author fixes it.", parts: [
+      { h: "An RFC isn't a URC", wide: true, p: "The names look alike, but they do different jobs. One asks the DAO to do something. The other asks developers to build something the same way.", fig: { type: "vs", cols: ["RFC", "URC"], rows: [["What it is", "A draft proposal", "A technical standard"], ["Who decides", "UNI holders, by vote", "Developers, by reaching agreement"], ["Where it ends", "Snapshot, then an on-chain vote", "Marked Final after a 14-day last call"], ["Example", "Turn on fees on a new chain", "How a hook should report its trades"]] } }],
+      src: [["Governance process", D + "ecosystem/governance/governance-process"], ["The forum section", F + "proposal-discussion/5"]] } },
+  { id: "urc", name: "URC", full: "Uniswap Request for Comment", url: GH + "URCs", latest: "Every URC so far",
+    lead: "Shared technical standards, so that every app, wallet and hook speaks the same language.",
+    about: { open: "A URC is a written standard, like the agreed shape of a power plug. Nobody is forced to follow it, but everything fits together when they do. It borrows its idea from Ethereum's own standards, such as ERC-20.", parts: [
+      { h: "How one becomes final", fig: { type: "flow", nodes: [{ t: "Draft", s: "The author writes it up on GitHub", k: "v" }, { a: "Posted on the forum", t: "Discussion", s: "Developers argue over the details", k: "v" }, { a: "It seems settled", t: "Last call", s: "14 days for any final objections", k: "p" }, { t: "Final", s: "It stops changing, so people can build on it", k: "d" }] }, p: ["UNI holders don't vote on a URC, and it can't move any money.", "It still matters to you as a voter. When a proposal says a hook follows URC-2, you know its trades can be tracked in a standard way."] }],
+      src: [["URC-1, the process itself", GH + "URCs/blob/main/URCs/urc-1.md"], ["All URCs", GH + "URCs"]] } },
+  { id: "temp", name: "Temperature Check", url: F + "temperature-check/9", none: true, go: ["#proposals", "See it on the proposals"],
+    lead: "The discussion that runs alongside each Snapshot vote.",
+    about: { open: "A temperature check asks one question: is there enough support to bother with a real vote? It runs on Snapshot for 5 days and needs 10 million UNI in favor.", parts: [
+      { h: "Where you'll find these discussions", p: ["Each one belongs to a proposal, so this app puts it there. Open any proposal and tap **What people think** to see the main ideas from its thread.", "Passing doesn't make anything happen. It only earns the proposal a place in the on-chain vote."], fig: { type: "bars", title: "The two bars a proposal must clear, in millions of UNI", rows: [{ l: "Temperature check", v: 10, t: "10M", c: 2 }, { l: "On-chain vote", v: 40, t: "40M", c: 1 }] } }],
+      src: [["Governance process", D + "ecosystem/governance/governance-process"]] } },
+  { id: "fees", name: "Protocol Fees", url: F + "protocol-fees/20", latest: "Latest 3 posts", lead: "Turning fees on, taking them to new chains, and deciding how big they should be.", about: HOW.fees },
+  { id: "foundation", name: "Uniswap Foundation", url: F + "uniswap-foundation/21", latest: "Latest 3 posts", lead: "Where the Foundation shows the DAO what it did with the money.",
+    about: { open: "The Uniswap Foundation is a nonprofit the DAO created and pays for. This section holds its financial reports, and the votes that set it up and funded it.", parts: [{ h: "Why it reports to you", p: "It works like a company reporting to its shareholders. The DAO gives it UNI by vote, and the reports show where that went.", fig: { type: "flow", nodes: [{ t: "UNI holders", s: "vote to fund it", k: "v" }, { a: "UNI from the treasury", t: "Uniswap Foundation", s: "grants, governance support, developers", k: "p" }, { a: "Reports every quarter", t: "This forum section", k: "d" }] } }], src: [["The forum section", F + "uniswap-foundation/21"]] } },
+  { id: "service", name: "Service Providers", url: F + "service-providers/14", latest: "Latest 3 posts", lead: "Companies offering their work to the DAO, or reporting on it.",
+    about: { open: "This is where outside teams pitch services, such as security, data or governance tools, and where the ones already working show results.", parts: [{ p: "A post here isn't a proposal. To be paid from the treasury, a provider still needs a vote, or a contract with the Foundation or DUNI.", fig: { type: "flow", nodes: [{ t: "A team posts an offer", k: "v" }, { a: "Delegates ask questions", t: "Interest, or silence", s: "Most offers end here" }, { a: "If there's support", t: "RFC and votes", s: "Only this can release treasury funds", k: "d" }] } }], src: [["The forum section", F + "service-providers/14"]] } },
+  { id: "delegation", name: "Delegation Pitch", url: F + "delegation-pitch/6", latest: "Latest 3 posts", lead: "People asking you to point your voting power at them.",
+    about: { open: "Each thread belongs to one would-be delegate. They say who they are, what they believe and what conflicts of interest they have. Many keep posting how they voted and why.", parts: [{ h: "Reading one like a voter", p: ["Look for three things: a clear view on fees and spending, a record of actually voting, and an honest list of who else pays them.", "Pointing your votes at someone never moves your UNI, and you can take it back at any time."], fig: { type: "flow", nodes: [{ t: "A delegate posts a pitch", k: "v" }, { a: "You like it", t: "You point your votes at them", s: "Your UNI stays with you", k: "p" }, { a: "They vote and explain", t: "You keep them or switch", k: "d" }] } }], src: [["The forum section", F + "delegation-pitch/6"], ["Delegation guide", D + "ecosystem/governance/overview"]] } },
+  { id: "meta", name: "Governance-Meta", url: F + "governance-meta/8", latest: "Latest 3 posts", lead: "Talking about how the talking and voting should work.",
+    about: { open: "Posts here are about the rules themselves: how the DAO decides, who holds power, and how responsibility is shared. They're not about any one proposal.", parts: [{ p: "Think of it as debate over the bylaws rather than over the business. Nothing here changes a rule by itself. To do that, someone has to turn the idea into a proposal.", fig: { type: "fan", title: "What counts as meta", from: { t: "The rules of the DAO", k: "d" }, to: [{ t: "How votes work", s: "quorum, timing, tools" }, { t: "Who has power", s: "delegates, Labs, the Foundation" }, { t: "Who is responsible", s: "roles and accountability" }] } }], src: [["The forum section", F + "governance-meta/8"]] } },
+  { id: "site", name: "Site Feedback", url: F + "site-feedback/2", latest: "Latest 3 posts", lead: "Comments about the forum website itself.",
+    about: { open: "This is meant for bugs and ideas about the forum: how it's laid out, how it works and how to improve it. It's quiet, and off-topic posts land here too.", parts: [{ p: "You can skip it as a voter. Nothing decided here touches UNI, the treasury or the protocol.", fig: { type: "vs", cols: ["Belongs here", "Belongs elsewhere"], rows: [["Example", "A button on the forum doesn't work", "A swap failed in the app"], ["Who can fix it", "The forum's managers", "Uniswap's support page"]] } }], src: [["The forum section", F + "site-feedback/2"]] } },
+  { id: "v4", name: "v4 Launch", url: F + "v4-launch/12", latest: "Latest 3 posts", lead: "Everything about bringing v4 to people and to new chains.",
+    about: { open: "This section was opened for v4's launch in January 2025. It covers rollouts, programs that reward people for using v4, and requests to put it on more chains.", parts: [{ h: "Why a new chain needs a vote", p: "v4's code is under a license. Until it runs out, nobody else may run a commercial copy without the DAO's permission. So a team that wants v4 on its chain has to ask.", fig: { type: "flow", nodes: [{ t: "A chain wants v4", k: "v" }, { a: "It needs a license exception", t: "Forum post and vote", k: "p" }, { a: "If it passes", t: "v4 runs on the new chain", k: "d" }] } }], src: [["The forum section", F + "v4-launch/12"], ["v4 code and license", GH + "v4-core"]] } },
+  { id: "cfm", name: "Conditional Funding Markets", url: F + "butter-cfms/15", latest: "Latest 3 posts", lead: "An experiment from 2025: letting a market, not a vote, choose who gets a grant.",
+    about: { open: "In July 2025 the DAO let traders pick which lending protocol should get $100,000 to grow on Unichain. The method is called futarchy, and Morpho won.", parts: [
+      { h: "How a market makes a choice", pairs: [["Everyone agrees on one measure of success.", "The measure was how much money, or TVL, the winner would bring to Unichain."], ["Each candidate gets its own market. People buy if they think that candidate would do well.", "There were markets for Venus, Euler, Morpho and Compound."], ["The candidate with the highest forecast gets the grant.", "Traders expected the most from Morpho, so it got the $100,000."], ["Later, the real result decides who gets paid in the market.", "On August 10 the actual TVL was checked. Traders who judged well made money."]] },
+      { h: "Why try it", p: "A vote asks people what they like. A market asks what they'd bet on, and being wrong costs them. The hope is less politics and better forecasts." }], src: [["The forum section", F + "butter-cfms/15"], ["The result", "https://gov.uniswap.org/t/25676"]] } },
+  { id: "consensus", name: "Consensus Check", url: F + "proposal-discussion/5", none: true, lead: "A step that no longer exists.",
+    about: { open: "Uniswap used to run two Snapshot polls before an on-chain vote. The second one was the consensus check. It was dropped, so today there's just the temperature check.", parts: [{ p: "You'll still see the name on proposals from 2022 and earlier, including the one that created the Uniswap Foundation. The forum keeps those old threads with the Requests for Comment.", fig: { type: "vs", cols: ["Then", "Now"], rows: [["Step 1", "Temperature check", "RFC on the forum"], ["Step 2", "Consensus check", "Temperature check"], ["Step 3", "On-chain vote", "On-chain vote"]] } }], src: [["Governance process", D + "ecosystem/governance/governance-process"]] } },
+  { id: "uncat", name: "Uncategorized", url: F + "uncategorized/1", latest: "Latest 3 posts", lead: "Posts that don't fit anywhere else, or that nobody filed.",
+    about: { open: "This is the forum's leftover drawer. It holds questions, announcements and a few serious posts that never got a proper home.", parts: [{ p: "Check who wrote a post before you give it weight. Some come from researchers and builders, and others are one-time visitors promoting something.", fig: { type: "fan", from: { t: "No section fits", k: "v" }, to: [{ t: "Serious work", s: "research or legal thinking" }, { t: "Questions", s: "from newcomers" }, { t: "Promotion", s: "products and services" }] } }], src: [["The forum section", F + "uncategorized/1"]] } },
+];
+
+// Small helpers shared by every screen: escaping, a safe Markdown reader, tap-to-open terms and the diagram kit.
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+// Links that open from inside someone else's text are limited to the official sites below. Anything else stays as plain text.
+const OK_HOSTS = ["uniswap.org", "uniswapfoundation.org", "github.com", "snapshot.box", "snapshot.org", "cactushq.xyz", "etherscan.io", "unichain.org", "robinhood.com"];
+function safeUrl(u) {
+  try {
+    const x = new URL(u);
+    return x.protocol === "https:" && !x.username ? x : null;
+  } catch { return null; }
+}
+const okHost = (u) => { const x = safeUrl(u); return !!x && OK_HOSTS.some((h) => x.hostname === h || x.hostname.endsWith("." + h)); };
+const link = (u, text) => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${text}</a>` : text);
+
+// ---------- Markdown ----------
+function mdInline(src) {
+  const keep = [];
+  const hold = (html) => `\u0001${keep.push(html) - 1}\u0002`;
+  let s = String(src);
+  s = s.replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (_, __, c) => hold(`<code>${esc(c.trim())}</code>`));
+  s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|<>~&$])/g, (_, c) => hold(esc(c)));
+  s = s.replace(/\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]+(?:\([^)\s]*\)[^)\s>]*)?)>?(?:\s+"[^"]*")?\s*\)/g, (_, t, u) => hold(okHost(u) ? link(u, mdInline(t)) : mdInline(t)));
+  s = s.replace(/<(https?:\/\/[^\s>]+)>/g, (_, u) => hold(okHost(u) ? link(u, esc(u)) : esc(u)));
+  s = s.replace(/https?:\/\/[^\s<>()\[\]"'\u0001]+[^\s<>()\[\]"'.,;:!?*_\u0001]/g, (u) => hold(okHost(u) ? link(u, esc(u)) : esc(u)));
+  s = esc(s);
+  s = s.replace(/\*\*\*(?=\S)([\s\S]*?\S)\*\*\*/g, "<b><i>$1</i></b>");
+  s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<b>$1</b>").replace(/(^|[^\w])__(?=\S)([\s\S]*?\S)__(?!\w)/g, "$1<b>$2</b>");
+  s = s.replace(/\*(?=[^\s*])([^*]*?[^\s*])\*/g, "<i>$1</i>").replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, "$1<i>$2</i>");
+  s = s.replace(/~~(.+?)~~/g, "<s>$1</s>");
+  while (/\u0001\d+\u0002/.test(s)) s = s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[i]);
+  return s;
+}
+const reItem = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+function mdBlocks(src) {
+  const L = String(src).replace(/\r/g, "").replace(/\t/g, "    ").split("\n");
+  const out = [];
+  let i = 0;
+  const isTable = (n) => /\|/.test(L[n] || "") && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(L[n + 1] || "") && /-/.test(L[n + 1]);
+  const starts = (n) => /^\s*(#{1,6}\s|>|```|~~~)/.test(L[n]) || reItem.test(L[n]) || /^\s*([-*_])(\s*\1){2,}\s*$/.test(L[n]) || isTable(n);
+  while (i < L.length) {
+    const l = L[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^\s*(```|~~~)/))) {
+      const b = [];
+      i++;
+      while (i < L.length && !L[i].trim().startsWith(m[1])) b.push(L[i++]);
+      i++;
+      out.push({ k: "pre", h: `<pre><code>${esc(b.join("\n"))}</code></pre>`, t: b.join(" ") });
+      continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { out.push({ k: "hr", h: "<hr>", t: "" }); i++; continue; }
+    if ((m = l.match(/^\s*(#{1,6})\s+(.*?)\s*#*\s*$/))) { const n = Math.min(m[1].length, 4); out.push({ k: "h", h: `<h${n} data-md>${mdInline(m[2])}</h${n}>`, t: m[2] }); i++; continue; }
+    if (/^\s*>/.test(l)) {
+      const b = [];
+      while (i < L.length && L[i].trim() && (/^\s*>/.test(L[i]) || !starts(i))) b.push(L[i++].replace(/^\s*>\s?/, ""));
+      out.push({ k: "quote", h: `<blockquote>${mdBlocks(b.join("\n")).map((x) => x.h).join("")}</blockquote>`, t: b.join(" ") });
+      continue;
+    }
+    if (isTable(i)) {
+      const cells = (r) => r.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => mdInline(c.trim().replace(/\\\|/g, "|")));
+      const hd = cells(L[i]);
+      i += 2;
+      const rows = [];
+      while (i < L.length && /\|/.test(L[i])) rows.push(cells(L[i++]));
+      const lab = hd.map((h) => esc(h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")));
+      out.push({ k: "table", h: `<table class="stack"><thead><tr>${hd.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => `<td data-l="${lab[n] || ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`, t: "" });
+      continue;
+    }
+    if ((m = l.match(reItem))) {
+      const base = m[1].length;
+      const ord = /\d/.test(m[2]);
+      const start = parseInt(m[2], 10);
+      const items = [];
+      while (i < L.length) {
+        const q = L[i].match(reItem);
+        if (q && q[1].length <= base + 1 && /\d/.test(q[2]) === ord) { items.push([q[3]]); i++; continue; }
+        if (q && q[1].length <= base + 1) break;
+        if (!L[i].trim()) {
+          const nx = L.slice(i + 1).find((z) => z.trim());
+          const ni = nx && nx.match(reItem);
+          if (nx && ((ni && (ni[1].length > base + 1 || /\d/.test(ni[2]) === ord)) || /^\s{2,}\S/.test(nx) && nx.search(/\S/) > base + 1)) { items[items.length - 1].push(""); i++; continue; }
+          break;
+        }
+        if (L[i].search(/\S/) <= base && starts(i)) break;
+        items[items.length - 1].push(L[i].replace(new RegExp(`^\\s{0,${base + (ord ? 3 : 2)}}`), ""));
+        i++;
+      }
+      const inner = (a) => { const b = mdBlocks(a.join("\n")); return b.length && b[0].k === "p" ? b[0].in + b.slice(1).map((x) => x.h).join("") : b.map((x) => x.h).join(""); };
+      const tag = ord ? "ol" : "ul";
+      out.push({ k: "list", h: `<${tag}${ord && start > 1 ? ` start="${start}"` : ""}>${items.map((a) => `<li>${inner(a)}</li>`).join("")}</${tag}>`, t: "" });
+      continue;
+    }
+    const b = [];
+    while (i < L.length && L[i].trim() && (!b.length || !starts(i))) b.push(L[i++].trim());
+    const h = b.map(mdInline).join("<br>");
+    out.push({ k: "p", in: h, h: `<p>${h}</p>`, t: b.join(" ") });
+  }
+  return out;
+}
+const md = (s) => mdBlocks(s).map((b) => b.h).join("");
+function firstPara(s) {
+  const b = mdBlocks(s);
+  return b.find((x) => x.k === "p" && x.t.replace(/[*_`]/g, "").length > 60 && !/^(\*|_)*(discussion|snapshot|author|executed onchain)/i.test(x.t)) || b.find((x) => x.k === "p") || b[0] || { h: "" };
+}
+
+// ---------- Live facts used inside explainers: {{name}} ----------
+let FACTS = {};
+const fill = (s) => String(s).replace(/\{\{(\w+)\}\}/g, (_, k) => FACTS[k] ?? BASE_FACTS[k] ?? "?");
+// Our own text allows **bold** and [words](https://...) only.
+const own = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_, t, u) => link(u.replace(/&amp;/g, "&"), t)).replace(/\[([^\]]+)\]\((#[a-z0-9-]+)\)/g, '<a href="$2">$1</a>');
+
+// ---------- Terms: tap a word, only that word's meaning opens, right there ----------
+const TERM_LIST = [];
+for (const [key, t] of Object.entries(TERMS)) for (const w of [key, ...(t.a || [])]) TERM_LIST.push([w, key]);
+TERM_LIST.sort((a, b) => b[0].length - a[0].length);
+const termKey = new Map(TERM_LIST.map(([w, k]) => [w.toLowerCase(), k]));
+const reTerm = new RegExp(`(?<![\\w$@./#-])(${TERM_LIST.map(([w]) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w@]|\\.\\w|-\\w)`, "gi");
+const caps = (w) => /^[A-Z0-9-]{2,}s?$/.test(w);
+function markTerms(root) {
+  const skip = "a,code,pre,button,.t,.def,h1,h2,h3,h5,select,option,svg,.nt,[data-md],output,.chip,label";
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const list = [];
+  while (w.nextNode()) if (w.currentNode.nodeValue.trim().length > 1 && !w.currentNode.parentElement.closest(skip)) list.push(w.currentNode);
+  for (const n of list) {
+    const s = n.nodeValue;
+    reTerm.lastIndex = 0;
+    let m, at = 0, f = null;
+    while ((m = reTerm.exec(s))) {
+      const key = termKey.get(m[1].toLowerCase());
+      const spelled = TERM_LIST.find((x) => x[0].toLowerCase() === m[1].toLowerCase())[0];
+      if (caps(spelled) && spelled !== m[1]) continue; // acronyms only match in capitals
+      f ??= document.createDocumentFragment();
+      f.append(s.slice(at, m.index));
+      const b = document.createElement("span");
+      b.className = "t"; b.tabIndex = 0; b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+      b.dataset.t = key; b.textContent = m[1];
+      f.append(b);
+      at = m.index + m[1].length;
+    }
+    if (f) { f.append(s.slice(at)); n.replaceWith(f); }
+  }
+}
+let openTerm = null;
+function closeTerm() {
+  if (!openTerm) return;
+  openTerm.b.classList.remove("on"); openTerm.b.setAttribute("aria-expanded", "false"); openTerm.d.remove(); openTerm = null;
+}
+function tapTerm(b) {
+  const same = openTerm && openTerm.b === b;
+  const y = b.getBoundingClientRect().top;
+  closeTerm();
+  if (!same) {
+    const t = TERMS[b.dataset.t];
+    const d = document.createElement("span");
+    d.className = "def"; d.setAttribute("role", "note");
+    d.innerHTML = `<b>${esc(t.n || b.dataset.t[0].toUpperCase() + b.dataset.t.slice(1))}:</b> ${own(t.d)}`;
+    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div,.bl,.tl>div>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
+    if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back")) host.after(d); else host.append(d);
+    b.classList.add("on"); b.setAttribute("aria-expanded", "true");
+    openTerm = { b, d };
+  }
+  const dy = b.getBoundingClientRect().top - y;
+  if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: "instant" });
+}
+
+// ---------- Diagram kit. Every figure is plain data, so a new explainer can carry one without touching the design ----------
+const ARROW = '<svg viewBox="0 0 20 38" aria-hidden="true"><path d="M10 1V33M4 27l6 7 6-7"/><circle class="dot" cx="10" cy="3" r="3.2"/></svg>';
+const LOOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4h-4"/></svg>';
+const nd = (n) => `<div class="nd ${esc(n.k || "")}"><b>${own(n.t)}</b>${n.s ? `<span>${own(n.s)}</span>` : ""}</div>`;
+const FIG = {
+  flow: (f) => `<div class="flow">${f.nodes.map((n, i) => (i ? `<div class="ar">${ARROW}<div>${own(n.a || "")}</div></div>` : "") + nd(n)).join("")}</div>${f.loop ? `<div class="back">${LOOP}<div>${own(f.loop)}</div></div>` : ""}`,
+  fan: (f) => `${nd(f.from)}<div class="stem"></div><div class="fan">${f.to.map(nd).join("")}</div>`,
+  split: (f) => { const sum = f.parts.reduce((a, p) => a + p.v, 0); return `<div class="split" aria-hidden="true">${f.parts.map((p, i) => `<i class="c${p.c ?? i}" style="flex:${(p.v / sum) * 100} 0 0"></i>`).join("")}</div><div class="key">${f.parts.map((p, i) => `<div><i class="c${p.c ?? i}"></i><div>${own(p.l)}${p.s ? `<span>${own(p.s)}</span>` : ""}</div><b>${own(p.t ?? p.v)}</b></div>`).join("")}</div>`; },
+  bars: (f) => { const mx = f.max || Math.max(...f.rows.map((r) => r.v), f.mark ? f.mark.v : 0) * 1.02; return `<div class="bars">${f.rows.map((r, i) => `<div><div class="bl"><span>${own(r.l)}</span><b>${own(r.t ?? r.v)}</b></div><div class="bt"><i class="c${r.c ?? 0}" style="width:${Math.max(r.v > 0 ? 0.8 : 0, (r.v / mx) * 100)}%"></i>${f.mark ? `<u style="left:${(f.mark.v / mx) * 100}%"></u>` : ""}</div></div>`).join("")}</div>${f.mark ? `<p class="mark">${own(f.mark.l)}</p>` : ""}`; },
+  vs: (f) => `<div class="vs"><div class="vh"><b>${own(f.cols[0])}</b><b>${own(f.cols[1])}</b></div>${f.rows.map((r) => `<div class="vr"><small>${own(r[0])}</small><div><span>${own(r[1])}</span><span>${own(r[2])}</span></div></div>`).join("")}</div>`,
+  time: (f) => `<div class="tl">${f.steps.map((s) => `<div><b>${own(s[0])}</b><div>${own(s[1])}${s[2] ? `<span>${own(s[2])}</span>` : ""}</div></div>`).join("")}</div>`,
+  line: (f) => {
+    const W = 340, H = 190, L = 8, R = 8, T = 26, B = 30;
+    const xs = f.pts.map((p) => p[0]), ys = f.pts.map((p) => p[1]).concat(f.flat ? [f.flat.v] : []);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = f.max || Math.max(...ys) * 1.08;
+    const X = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R), Y = (v) => H - B - (v / y1) * (H - T - B);
+    const d = f.pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("");
+    return `<div class="ln"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(fill(f.aria || f.title || ""))}"><path d="${d}L${X(x1)} ${H - B}L${X(x0)} ${H - B}Z" fill="#7a53d8" opacity=".12"/><path d="${d}" fill="none" stroke="#5b45c9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${f.flat ? `<path d="M${L} ${Y(f.flat.v)}H${W - R}" stroke="#e0508f" stroke-width="2.5" stroke-dasharray="6 5"/><text x="${f.flat.end ? W - R : L}" y="${Y(f.flat.v) - 8}" text-anchor="${f.flat.end ? "end" : "start"}" style="fill:#a81f60">${esc(fill(f.flat.l))}</text>` : ""}<path d="M${L} ${H - B}H${W - R}" stroke="#b9c5e6"/>${(f.marks || []).map((m) => `<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="5" fill="#5b45c9" stroke="#fff" stroke-width="2"/><text class="b" x="${X(m[0]) + (m[3] || 0)}" y="${Y(m[1]) + (m[4] ?? -12)}" text-anchor="${m[5] || "middle"}">${esc(fill(m[2]))}</text>`).join("")}<text x="${L}" y="${H - 9}">${esc(fill(f.x[0]))}</text>${f.x[2] ? `<text x="${W / 2}" y="${H - 9}" text-anchor="middle">${esc(fill(f.x[1]))}</text>` : ""}<text x="${W - R}" y="${H - 9}" text-anchor="end">${esc(fill(f.x.at(-1)))}</text></svg></div>`;
+  },
+  svg: (f) => `<div class="sv">${(ART[f.name] || (() => ""))()}</div>`,
+};
+const figure = (f) => (f && FIG[f.type] ? `<figure>${f.title ? `<div class="ttl">${own(f.title)}</div>` : ""}${FIG[f.type](f)}${f.cap ? `<figcaption>${own(f.cap)}</figcaption>` : ""}</figure>` : "");
+
+// ---------- Explainer: one shape for proposals, forum posts, How it works and Learn ----------
+function explainer(x, key) {
+  if (!x) return "";
+  const chk = (CHECKS[key] || {});
+  let side = 0;
+  const parts = (x.parts || []).map((p) => {
+    const vis = !!(p.fig || p.sim);
+    const cls = !vis ? "" : p.wide || (p.fig && ["vs", "fan"].includes(p.fig.type)) || p.pairs ? "wide" : `side ${side++ % 2 ? "flip" : ""}`;
+    const paras = [].concat(p.p || []).map((t) => `<p>${own(t)}</p>`).join("");
+    const after = [].concat(p.after || []).map((t) => `<p>${own(t)}</p>`).join("");
+    return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs"><p class="pk">${own(p.pk || "Each step has its example right beside it, in the same order.")}</p>${p.pairs.map(([a, b]) => `<div class="pair"><div><small>How it works</small>${own(a)}</div><div><small>Example</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
+  }).join("");
+  const src = (x.src || []).map(([t, u]) => link(u, esc(t))).join(", ");
+  return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`;
+}
+
+// ---------- Dates and numbers ----------
+const day = (d) => { const t = /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + "T12:00:00") : new Date(d); return isNaN(t) ? "" : t.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+const when = (d) => { const t = new Date(d); return isNaN(t) ? "" : t.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+const num = (n) => { n = +n; if (!isFinite(n)) return "0"; return n >= 1e9 ? (n / 1e9).toFixed(2) + "B" : n >= 1e6 ? (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : n >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : n >= 1 ? Math.round(n).toLocaleString("en-US") : n > 0 ? "under 1" : "0"; };
+const left = (t) => { let s = Math.max(0, (new Date(t) - Date.now()) / 1000); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60); const p = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`; return d ? `${p(d, "day")} ${p(h, "hour")}` : h ? `${p(h, "hour")} ${p(m, "minute")}` : p(Math.max(1, m), "minute"); };
+
+// Interactive pieces and the two hand-drawn charts.
+const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const SIMS = {
+  // Sliding the value in the jar shows when opening it pays.
+  burn(el) {
+    const n = (k) => +String(FACTS[k] ?? BASE_FACTS[k]).replace(/[^\d.]/g, "");
+    const uni = n("burnEth"), price = n("uniUsd"), cost = uni * price;
+    el.innerHTML = `<div class="ttl nt">Would you open the jar?</div><div class="figwrap"></div><label for="s-jar">Value of the tokens in the jar: <output></output></label><input id="s-jar" type="range" min="0" max="${Math.round(cost * 2)}" step="100" value="${Math.round(cost * 0.6)}"><div class="res nt" role="status"></div><p class="sm mut nt" style="margin-top:10px">Uses the current price on Ethereum, ${uni.toLocaleString("en-US")} UNI, and UNI at $${price}.</p>`;
+    const r = $("input", el);
+    const draw = () => {
+      const v = +r.value, d = v - cost;
+      $("output", el).textContent = usd(v);
+      $(".figwrap", el).innerHTML = FIG.bars({ max: cost * 2, rows: [{ l: "In the jar", v, t: usd(v), c: 2 }, { l: "Price to open it, fixed", v: cost, t: usd(cost), c: 1 }] });
+      $(".res", el).innerHTML = d <= 0 ? `<b>Nobody does.</b> You'd give up ${usd(cost)} of UNI to get ${usd(v)}, a loss of ${usd(-d)}. The jar keeps filling.` : d < cost * 0.04 ? `<b>Barely worth it.</b> You'd be ahead by ${usd(d)}, before gas. This is about where the fastest bot steps in.` : `<b>Yes, at once.</b> You'd be ahead by ${usd(d)}. In practice a bot would've opened it long before it got this full.`;
+    };
+    r.addEventListener("input", draw); draw();
+  },
+  // The sample pool: x times y may not shrink.
+  pool(el) {
+    el.innerHTML = `<div class="ttl nt">Sell ETH into the sample pool</div><label for="s-eth">You put in: <output></output></label><input id="s-eth" type="range" min="1" max="50" step="1" value="1"><div class="figwrap"></div><div class="res nt" role="status"></div>`;
+    const r = $("input", el);
+    const draw = () => {
+      const d = +r.value, inn = d * 0.997, out = (200000 * inn) / (100 + inn), E = 100 + d, S = 200000 - out, p = S / E;
+      $("output", el).textContent = `${d} ETH`;
+      $(".figwrap", el).innerHTML = FIG.bars({ rows: [{ l: "ETH now in the pool", v: E / 150, t: E.toLocaleString("en-US"), c: 2 }, { l: "USDC now in the pool", v: S / 300000, t: Math.round(S).toLocaleString("en-US"), c: 3 }], max: 1 });
+      $(".res", el).innerHTML = `You get <b>${Math.round(out).toLocaleString("en-US")} USDC</b>, which is ${usd(out / d)} for each ETH. ETH now costs <b>${usd(p)}</b> in this pool.${d > 9 ? " That's a poor deal, because your own trade pushed the price down." : ""}`;
+    };
+    r.addEventListener("input", draw); draw();
+  },
+  // Narrower range, harder-working money.
+  range(el) {
+    el.innerHTML = `<div class="ttl nt">Choose Maya's price range</div><div class="sv"></div><label for="s-rng">How wide: <output></output></label><input id="s-rng" type="range" min="2" max="100" step="1" value="11"><div class="res nt" role="status"></div>`;
+    const r = $("input", el);
+    const draw = () => {
+      const k = 1 + +r.value / 100, lo = 2000 / k, hi = 2000 * k, m = 1 / (1 - 1 / Math.sqrt(k));
+      $("output", el).textContent = `${usd(lo)} to ${usd(hi)}`;
+      const X = (p) => 20 + ((p - 800) / (4200 - 800)) * 300, h = Math.min(104, 9 + m * 1.9);
+      $(".sv", el).innerHTML = `<svg viewBox="0 0 340 160" role="img" aria-label="Maya's money sits between ${usd(lo)} and ${usd(hi)}"><rect x="20" y="126" width="300" height="4" fill="#b9c5e6"/><rect x="${X(lo)}" y="${126 - h}" width="${X(hi) - X(lo)}" height="${h}" rx="4" fill="#7a5be0"/><path d="M${X(2000)} 14V130" stroke="#e0508f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${X(2000) + 8}" y="22" style="fill:#a81f60">$2,000 now</text><text x="20" y="150">$800</text><text x="320" y="150" text-anchor="end">$4,200</text></svg>`;
+      $(".res", el).innerHTML = `Her $40,000 works like <b>${usd(Math.round((40000 * m) / 1000) * 1000)}</b> spread over every price, about ${m.toFixed(m < 10 ? 1 : 0)} times as hard. ${+r.value < 6 ? "But a small move in ETH would push the price out of her range, and she'd earn nothing." : +r.value > 60 ? "It's safe from most price moves, but it earns less from each trade." : "If ETH leaves the range, she stops earning until it comes back."}`;
+    };
+    r.addEventListener("input", draw); draw();
+  },
+};
+const ART = {
+  flat: () => `<svg viewBox="0 0 340 150" role="img" aria-label="A low, flat band of money across every price from zero to infinity, with only the part near 2,000 dollars in use"><rect x="14" y="84" width="312" height="30" rx="4" fill="#cfc8f5"/><rect x="126" y="84" width="22" height="30" fill="#7a5be0"/><path d="M137 30V118" stroke="#e0508f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="137" y="22" text-anchor="middle" style="fill:#a81f60">Price now: $2,000</text><text x="14" y="138">$0</text><text x="326" y="138" text-anchor="end">Any price above</text></svg>`,
+  tight: () => `<svg viewBox="0 0 340 150" role="img" aria-label="The same money stacked in a tall narrow block between 1,800 and 2,222 dollars"><rect x="14" y="112" width="312" height="3" fill="#b9c5e6"/><rect x="118" y="38" width="42" height="74" rx="4" fill="#7a5be0"/><path d="M137 30V118" stroke="#e0508f" stroke-width="2.5" stroke-dasharray="5 4"/><text x="137" y="22" text-anchor="middle" style="fill:#a81f60">Price now: $2,000</text><text x="110" y="136" text-anchor="end">$1,800</text><text x="168" y="136">$2,222</text></svg>`,
+};
+const ic = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON = {
+  tap: ic('<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4M9 8h6M13 6l2 2-2 2"/>'),
+  line: ic('<path d="M4 6h10M4 12h10M4 18h10M19 4v15M16.5 16.5 19 19l2.5-2.5"/>'),
+  bolt: ic('<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>'),
+  pool: ic('<ellipse cx="12" cy="7" rx="8" ry="3.5"/><path d="M4 7v9c0 2 3.6 3.5 8 3.5s8-1.500 8-3.500V7M4 11.500c0 2 3.600 3.500 8 3.500s8-1.500 8-3.500"/>'),
+  coin: ic('<circle cx="8.500" cy="12" r="5.500"/><circle cx="16.500" cy="12" r="5"/>'),
+  down: ic('<rect x="4" y="3" width="16" height="6" rx="2"/><path d="M12 9v11M8 16.500l4 4 4-4"/>'),
+  clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'),
+  fire: ic('<path d="M12 21c4 0 6.500-2.700 6.500-6.200 0-4.300-4-6-4.300-10.300-2.700 1.200-4.300 3.700-4 6.400C9 10.400 8.400 9.300 8.300 8 6.500 9.800 5.500 12 5.500 14.600 5.500 18.300 8 21 12 21z"/>'),
+};
+
+// The four screens. Everything shown is read from the page's own database, which the twice-a-day check keeps up to date.
+const S = { home: null, proposals: null, forum: {}, status: null, state: "loading" };
+let CHECKS = {};
+let db = null;
+const store = { get(k) { try { return JSON.parse(localStorage.getItem("udh." + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("udh." + k, JSON.stringify(v)); } catch { /* storage may be off */ } } };
+const I = {
+  down: '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 4.5 7 9.5l5-5"/></svg>',
+};
+const chev = `<span class="chev">${I.down}</span>`;
+
+// ---------- Loading ----------
+async function load() {
+  const cached = store.get("home");
+  if (cached) { S.home = cached; S.proposals = store.get("proposals"); S.status = store.get("status"); CHECKS = store.get("checks") || {}; FACTS = store.get("facts") || {}; S.state = "saved"; render(); }
+  let timer = setTimeout(() => { if (S.state === "loading") { S.state = "late"; render(); } }, 10000);
+  try {
+    db = await claude.use("db");
+    if (!db) throw new Error("no database");
+    const rows = async (c) => (await db.collection(c).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+    const [home, props, meta] = await Promise.all([rows("home"), rows("proposals"), rows("meta")]);
+    const by = (l, id) => l.find((x) => x.id === id) || null;
+    S.home = Object.fromEntries(home.map((h) => [h.id, h]));
+    S.proposals = props.sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
+    S.status = by(meta, "status"); CHECKS = by(meta, "checks") || {}; FACTS = by(meta, "facts") || {};
+    S.state = "ok";
+    store.set("home", S.home); store.set("proposals", S.proposals); store.set("status", S.status); store.set("checks", CHECKS); store.set("facts", FACTS);
+  } catch (e) {
+    S.state = S.home ? "saved" : "none";
+  }
+  clearTimeout(timer);
+  if (!$("[data-card][aria-expanded=true],.fold.open,.t.on")) render(); else pendingRender = true;
+}
+let pendingRender = false;
+async function loadForum(sec) {
+  if (S.forum[sec] && S.forum[sec].fresh) return;
+  const old = store.get("forum." + sec);
+  if (old && !S.forum[sec]) S.forum[sec] = { posts: old };
+  try {
+    if (!db) db = await claude.use("db");
+    const r = await db.collection("forum").where("section", "==", sec).get();
+    const posts = r.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+    S.forum[sec] = { posts, fresh: true };
+    store.set("forum." + sec, posts);
+  } catch {
+    S.forum[sec] ??= { posts: null };
+    S.forum[sec].fresh = false;
+  }
+  if (route().view === "forum" && route().sub === sec) paintPosts(sec);
+}
+
+// ---------- Routes: #home, #proposals, #proposal-105, #forum-rfc, #learn-pools ----------
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith("proposal-")) return { view: "proposals", open: h.slice(9) };
+  const [v, ...rest] = h.split("-");
+  if (["home", "proposals", "forum", "learn"].includes(v)) return { view: v, sub: rest.join("-") };
+  return { view: "home", sub: "" };
+}
+const HERO = {
+  home: ["Uniswap DAO", "Follow every vote, see where the money goes, and understand what you're voting on."],
+  proposals: ["Proposals", "Each vote from first post to final result, with a plain explainer inside."],
+  forum: ["Forum", "Where ideas start, months before anyone votes on them."],
+  learn: ["Learn Uniswap", "From your first liquidity pool to hooks and Unichain, one step at a time."],
+};
+let lastView = "", lastHash = null;
+function render() {
+  pendingRender = false; openTerm = null;
+  const r = route();
+  const [h, p] = HERO[r.view];
+  $("#hero-t").textContent = h; $("#hero-p").textContent = p;
+  $("#hero-c").hidden = r.view !== "home";
+  document.title = r.view === "home" ? "Uniswap DAO" : `${h} · Uniswap DAO`;
+  $$(".jump a").forEach((a) => (a.dataset.v === r.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  $("#view").innerHTML = { home: vHome, proposals: vProposals, forum: vForum, learn: vLearn }[r.view](r);
+  $("#fresh").outerHTML = freshLine();
+  after($("#view"));
+  if (r.view === "forum") { paintPosts(r.sub || "rfc"); loadForum(r.sub || "rfc"); }
+  if (r.open) { const b = $(`[data-card="p-${CSS.escape(r.open)}"]`); if (b) { if (b.getAttribute("aria-expanded") !== "true") toggleCard(b); b.scrollIntoView({ block: "start" }); } }
+  else if (lastHash !== null && lastHash !== location.hash) {
+    const pills = $("#view .pills");
+    if (lastView === r.view && pills) scrollTo({ top: pills.getBoundingClientRect().top + scrollY - 90, behavior: "instant" });
+    else if (lastView !== r.view) scrollTo({ top: 0, behavior: "instant" });
+  }
+  lastView = r.view; lastHash = location.hash;
+  $$("#view > .pills [aria-current=true]").forEach((x) => centerPill(x));
+}
+function centerPill(x) { const p = x.parentElement; p.scrollLeft = x.offsetLeft - p.offsetLeft - (p.clientWidth - x.offsetWidth) / 2; }
+function after(root) {
+  $$(".mk", root).forEach(markTerms);
+  $$("[data-sim]", root).forEach((e) => { if (!e.dataset.on) { e.dataset.on = 1; SIMS[e.dataset.sim]?.(e); } });
+}
+function freshLine() {
+  const st = S.status;
+  let t = "", warn = false;
+  if (S.state === "loading") t = "Loading the saved data…";
+  else if (S.state === "late") { t = "Still loading. The Learn screen works in the meantime."; warn = true; }
+  else if (S.state === "none") { t = "The saved data can't be reached right now. The Learn screen and every How it works still open. Try again in a moment."; warn = true; }
+  else {
+    const down = st && st.sources ? Object.values(st.sources).filter((s) => !s.ok) : [];
+    t = `${S.state === "saved" ? "Showing the copy saved on this device. " : ""}${st ? `Last checked ${when(st.checked)}.` : ""}`;
+    if (down.length) { warn = true; t += ` ${down.map((s) => `${s.name} couldn't be reached, so its numbers are from ${when(s.last_ok)}`).join(". ")}.`; }
+  }
+  return `<p id="fresh" class="fresh ${warn ? "warn" : ""}" role="status">${esc(t)}</p>`;
+}
+
+// ---------- Shared pieces ----------
+const how = (key, label = "How it works", cls = "out") => `<button class="btn ${cls}" data-how="${key}" aria-expanded="false" aria-controls="how-${key}">${label}</button>`;
+const howBox = (key) => `<div class="fold" id="how-${key}"><div></div></div>`;
+function toggleHow(b) {
+  const box = document.getElementById("how-" + b.dataset.how), inner = box.firstElementChild;
+  const on = !box.classList.contains("open");
+  if (on && !inner.innerHTML) { inner.innerHTML = `<div class="how mk">${explainer(HOW[b.dataset.how], "how-" + b.dataset.how)}<div class="nav2"><span></span><button class="btn lt" data-shut="${b.dataset.how}">Close</button></div></div>`; after(inner); }
+  box.classList.toggle("open", on);
+  b.setAttribute("aria-expanded", on); b.classList.toggle("on", on);
+}
+
+// ---------- Home ----------
+const isOpen = (p) => { const v = votes(p); return v.some((x) => Date.now() >= +new Date(x.start) && Date.now() < +new Date(x.end)) && !["Cancelled"].includes(p.stage); };
+const votes = (p) => [p.snap && { site: "Snapshot", ...p.snap }, p.cactus && { site: "Cactus", ...p.cactus }].filter((x) => x && x.start && x.end);
+const openVote = (p) => votes(p).find((x) => Date.now() >= +new Date(x.start) && Date.now() < +new Date(x.end));
+const nextVote = (p) => votes(p).find((x) => Date.now() < +new Date(x.start));
+function vHome() {
+  const h = S.home;
+  const P = S.proposals || [];
+  const live = P.filter(isOpen), soon = P.filter((p) => !isOpen(p) && nextVote(p));
+  const last = P[0];
+  const liveCard = `<div class="card dark"><div class="row"><h2>Live now</h2>${how("voting", "How voting works", "lt")}</div>
+    ${live.length ? live.map((p) => { const v = openVote(p); return `<div style="margin-top:22px"><p class="big" data-left="${esc(v.end)}">${left(v.end)}</p><p class="mut">left to vote on ${esc(v.site)}</p><p style="font-size:20px;margin:12px 0 16px">${esc(p.title)}</p><a class="btn lt" href="#proposal-${esc(p.key)}">Open this vote</a></div>`; }).join("")
+      : `<p style="font-size:24px;font-weight:300;line-height:1.35;margin-top:18px">${S.proposals ? "No vote is open right now." : "Checking for open votes…"}</p>${soon.length ? soon.map((p) => `<p style="margin-top:12px">Next: <a href="#proposal-${esc(p.key)}" style="color:#fff">${esc(p.title)}</a> opens in <span data-left="${esc(nextVote(p).start)}">${left(nextVote(p).start)}</span>.</p>`).join("") : last ? `<p class="mut" style="margin-top:10px">The latest was <a href="#proposal-${esc(last.key)}" style="color:#fff">${esc(last.title)}</a>, ${esc(last.stage.toLowerCase())} ${esc(day(last.done || last.sort))}.</p>` : ""}`}
+    ${howBox("voting")}</div>`;
+  if (!h || !h.treasury) return `<section class="sec wrap mk">${liveCard}<div class="card"><p class="load">${S.state === "none" ? "The treasury, burn and delegate numbers need the saved data." : "Loading the numbers…"}</p></div></section>`;
+  const t = h.treasury, b = h.burn, d = h.delegates;
+  const mx = Math.max(...d.top.map((x) => x.v));
+  return `<section class="sec wrap mk">${liveCard}</section>
+  <section class="sec wrap mk"><div class="head rise"><h2>What the DAO owns, burns and answers to</h2></div>
+  <div class="card rise"><div class="row"><h3>Treasury</h3>${how("treasury")}</div>
+    <p class="big" style="margin-top:16px">${esc(t.total)}</p><p class="mut">${esc(t.note)}</p>
+    <div style="margin-top:20px">${t.assets.slice(0, 1).map(asset).join("")}</div>
+    <div class="fold" id="more-assets"><div>${t.assets.slice(1).map(asset).join("")}<p class="sm mut" style="padding-top:12px">${esc(t.small)}</p></div></div>
+    <button class="btn out" data-more="more-assets" data-a="Show the other ${t.assets.length - 1} assets" data-b="Show less" aria-expanded="false">Show the other ${t.assets.length - 1} assets</button>
+    <p class="sm mut" style="margin-top:14px">Read ${esc(when(t.read))} from ${link(t.url, "Cactus")}.</p>
+    ${howBox("treasury")}</div>
+  <div class="card rise"><div class="row"><h3>UNI burned</h3><div class="links">${how("burn", "How the burn works")}${how("fees", "Where the fees come from")}</div></div>
+    <div class="grid2" style="margin-top:16px;align-items:center"><div><p class="big">${esc(b.total)}</p><p class="mut">UNI burned from fees since ${esc(day(b.since))}, ${esc(b.extra)}</p>
+      <p style="font-size:24px;font-weight:300;margin-top:16px">${esc(b.rate)} UNI a year</p><p class="mut">at the current pace, which is ${esc(b.pct)} of the supply</p></div>
+      ${figure({ type: "line", title: "UNI burned so far, in millions", aria: `UNI burned rose from 0 to ${b.total}`, pts: b.points.map((p) => [+new Date(p.d), p.v]), marks: [[+new Date(b.points.at(-1).d), b.points.at(-1).v, `${b.points.at(-1).v}M`, 0, -12, "end"]], x: [day(b.points[0].d), day(b.points.at(-1).d)] })}</div>
+    <div class="fold" id="more-burn"><div><div style="padding-top:18px">${FIG.bars({ rows: b.chains.map((c) => ({ l: c.n, v: c.v, t: c.v.toLocaleString("en-US") + " UNI", c: 1 })) })}</div></div></div>
+    <button class="btn out" style="margin-top:18px" data-more="more-burn" data-a="Show it chain by chain" data-b="Show less" aria-expanded="false">Show it chain by chain</button>
+    <p class="sm mut" style="margin-top:14px">Read ${esc(when(b.read))} from ${link(b.url, esc(b.site))}.</p>
+    ${howBox("burn")}${howBox("fees")}</div>
+  <div class="card rise"><div class="row"><h3>Biggest delegates</h3>${how("delegation")}</div>
+    <p class="mut" style="margin-top:8px">${esc(d.note)}</p>
+    <div style="margin-top:12px">${d.top.slice(0, 5).map((x) => dele(x, mx)).join("")}</div>
+    <div class="fold" id="more-del"><div>${d.top.slice(5).map((x) => dele(x, mx)).join("")}</div></div>
+    ${d.top.length > 5 ? `<button class="btn out" data-more="more-del" data-a="Show ${d.top.length - 5} more" data-b="Show less" aria-expanded="false">Show ${d.top.length - 5} more</button>` : ""}
+    <p class="sm mut" style="margin-top:14px">Read ${esc(when(d.read))} from ${link(d.url, "Cactus")}.</p>
+    ${howBox("delegation")}</div></section>`;
+}
+const asset = (a) => `<div class="asset"><b>${esc(a[0])}</b><span>${esc(a[3])}</span><span class="mut sm">${esc(a[1])}</span><span class="mut sm">${esc(a[2])} held</span></div>`;
+const dele = (x, mx) => `<div class="asset"><b class="nt">${link(x.url, esc(x.name))}</b><span>${esc(x.power)} votes</span><div class="bar"><i style="width:${(x.v / mx) * 100}%"></i></div><span class="mut sm">${esc(x.pct)} of delegated UNI</span><span class="mut sm">${esc(x.from)}</span></div>`;
+
+// ---------- Proposals ----------
+const STAGE = { Executed: "ok", Passed: "ok", Queued: "amb", Open: "live", Posted: "amb", Failed: "bad", Cancelled: "bad" };
+const stageOf = (p) => (isOpen(p) ? "Open" : p.stage === "Open" ? "Counting" : p.stage);
+let pFilter = "All";
+function vProposals() {
+  const P = S.proposals;
+  const top = `<div class="head rise"><h2>${P ? `The latest ${P.length}, newest first` : "The latest proposals"}</h2><p>One card per proposal, even when it was voted on in two places. Tap one to open it.</p></div>`;
+  if (!P) return `<section class="sec wrap">${top}<p class="load">${S.state === "none" ? "The proposals need the saved data, which can't be reached right now." : "Loading proposals…"}</p></section>`;
+  const f = { All: () => true, Open: isOpen, Executed: (p) => p.stage === "Executed", "Did not pass": (p) => ["Failed", "Cancelled"].includes(p.stage) };
+  const list = P.filter(f[pFilter]);
+  return `<section class="sec"><div class="wrap">${top}</div><div class="pills" role="tablist" aria-label="Filter proposals">${Object.keys(f).map((k) => `<button class="pill" role="tab" data-filter="${k}" aria-selected="${k === pFilter}">${k}</button>`).join("")}</div>
+  <div class="wrap mk" style="padding-top:22px">${list.map(pCard).join("") || `<div class="card"><p class="load">${pFilter === "Open" ? "No vote is open right now." : "None in the latest set."}</p></div>`}
+  <div class="card rise" style="margin-top:34px"><div class="row"><h3>From passed to carried out</h3>${how("timelock", "How the timelock works")}</div><p class="mut" style="margin-top:8px">A proposal that passes waits two days before anything changes.</p>${howBox("timelock")}</div></div></section>`;
+}
+function pCard(p) {
+  const st = stageOf(p), v = openVote(p);
+  const c = p.cactus || p.snap;
+  return `<article class="card pc rise" id="card-${esc(p.key)}"><button data-card="p-${esc(p.key)}" aria-expanded="false"><h3>${p.n ? `<span class="mut">#${esc(p.n)}</span> ` : ""}${esc(p.title)}</h3>${chev}<span class="meta"><span class="chip ${STAGE[st] || ""}">${esc(st)}</span>${v ? `<span><span data-left="${esc(v.end)}">${left(v.end)}</span> left</span>` : `<span>${esc(day(p.done || p.sort))}</span>`}<span>${num(c.for)} for</span></span></button><div class="fold"><div></div></div></article>`;
+}
+const PT = { overview: "Overview", explain: "Explainer", votes: "Timeline and votes", think: "What people think" };
+function pBody(p) {
+  const st = stageOf(p);
+  return `<div class="in">${track(p)}<div class="facts"><div><small>Where</small>${esc(p.where)}</div><div><small>How it's carried out</small>${esc(p.kind)}</div><div class="nt"><small>Proposed by</small>${link(`https://etherscan.io/address/${p.by.addr}`, esc(p.by.name))}</div></div>
+  <div class="pills" role="tablist" aria-label="Parts of this proposal">${Object.entries(PT).map(([k, t], i) => `<button class="pill" role="tab" data-ptab="${k}" data-key="${esc(p.key)}" aria-selected="${!i}">${t}</button>`).join("")}</div>
+  <div class="pane mk" data-pane="p">${pPane(p, "overview")}</div>${voteBox(p)}</div>`;
+}
+function voteBox(p) {
+  const v = openVote(p) || votes(p).at(-1) || p.cactus || p.snap;
+  const open = !!openVote(p);
+  return `<div class="box"><p><b>${open ? `Vote on ${esc(v.site)}` : "Official page"}</b><br><span class="mut">${open ? "Tapping the link may open Safari, where your wallet isn't connected. Copy it and paste it into your wallet's own browser instead." : "Voting has ended. The page still shows every vote."}</span></p><div class="links"><a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open ${esc(v.site)}</a><button class="btn out" data-copy="${esc(v.url)}">Copy the link</button></div></div>`;
+}
+function track(p) {
+  const s = p.stage, failed = ["Failed", "Cancelled"].includes(s);
+  const c = p.cactus, sn = p.snap;
+  const steps = [["Forum", !!p.thread], ["Snapshot", sn ? (sn.passed === false ? "n" : sn.passed || +new Date(sn.start) < Date.now()) : false], ["On-chain vote", c ? (failed ? "n" : +new Date(c.start) < Date.now()) : false], ["Timelock", !!(c && c.queued)], ["Executed", !!(c && c.executed)]];
+  return `<div class="track nt" role="img" aria-label="Progress: ${steps.filter((x) => x[1] && x[1] !== "n").map((x) => x[0]).join(", ") || "not started"}${failed ? ". Stopped: " + s : ""}">${steps.map(([t, y]) => `<div class="${y === "n" ? "n" : y ? "y" : ""}">${t}</div>`).join("")}</div>`;
+}
+function pPane(p, tab) {
+  if (tab === "overview") return `<p class="mut sm" style="margin-bottom:10px">Word for word, from the ${esc(p.overview.from)}.</p><div class="orig">${md(p.overview.text)}</div>${p.thread ? `<p class="sm" style="margin-top:14px">${link(p.thread.url, "Read the full proposal and discussion on the forum")}</p>` : ""}`;
+  if (tab === "explain") return `${explainer(p.explain, "p-" + p.key)}${p.v4 ? `<div class="box"><p>This one changes Uniswap v4, which is built around hooks.</p><a class="btn out" href="#learn-hooks">See how hooks work</a></div>` : ""}`;
+  if (tab === "think") return !p.think || !p.think.points?.length ? `<p class="mut">${esc(p.think?.none || "The forum thread has no real discussion yet.")}</p>${p.thread ? `<p style="margin-top:12px">${link(p.thread.url, "Open the thread")}</p>` : ""}` : `<p class="mut" style="margin-bottom:14px">${esc(p.think.lead || "The main ideas from the forum thread, in our words.")}</p><div class="think">${p.think.points.map((x) => `<div class="${x.s === "for" ? "f" : x.s === "against" ? "a" : ""}"><small>${{ for: "In favor", against: "Against or doubtful", note: "Worth knowing" }[x.s]}</small>${own(x.t)}</div>`).join("")}</div><p class="sm" style="margin-top:14px">${link(p.thread.url, "Read the whole thread")}<span class="mut">, last read ${esc(day(p.think.checked))}.</span></p>`;
+  const tl = [];
+  if (p.snap) { tl.push([p.snap.start, "Snapshot vote opened"]); tl.push([p.snap.end, `Snapshot vote ${+new Date(p.snap.end) > Date.now() ? "closes" : "closed"}`, p.snap.result]); }
+  if (p.cactus) { const c = p.cactus; if (c.published) tl.push([c.published, "Put on-chain"]); tl.push([c.start, "On-chain voting opened"]); tl.push([c.end, `On-chain voting ${+new Date(c.end) > Date.now() ? "closes" : "closed"}`, c.result]); if (c.cancelled) tl.push([c.cancelled, "Cancelled"]); if (c.queued) tl.push([c.queued, "Queued in the timelock", "The two-day wait starts"]); if (c.executed) tl.push([c.executed, "Executed"]); }
+  tl.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+  const box = (v, need) => figure({ type: "bars", title: `${v.site}: ${v.result}`, rows: [{ l: "For", v: +v.for, t: num(v.for), c: 3 }, { l: "Against", v: +v.against, t: num(v.against), c: 1 }, { l: "Abstain", v: +v.abstain, t: num(v.abstain), c: 5 }], mark: { v: v.need, l: `Needs ${num(v.need)} UNI voting for. ${v.for >= v.need ? "Reached." : "Not reached."}` }, cap: `${(+v.voters).toLocaleString("en-US")} addresses voted.` });
+  return `<div class="grid2" style="align-items:start"><div>${p.cactus ? box({ site: "On-chain vote", ...p.cactus }) : ""}${p.snap ? `<div style="${p.cactus ? "margin-top:16px" : ""}">${box({ site: "Snapshot", ...p.snap })}</div>` : ""}</div><div>${FIG.time({ steps: tl.map((x) => [when(x[0]), x[1], x[2]]) })}
+  <div class="links" style="margin-top:20px">${p.cactus?.tx ? `<a class="btn out" href="https://etherscan.io/tx/${esc(p.cactus.tx)}" target="_blank" rel="noopener noreferrer">See the execution on Etherscan</a>` : p.stage === "Executed" || p.stage === "Passed" ? `<span class="mut">${esc(p.record || "No official execution record was found.")}</span>` : ""}${p.cactus && p.snap ? `<a class="btn out" href="${esc(p.snap.url)}" target="_blank" rel="noopener noreferrer">Open the Snapshot vote</a>` : ""}</div></div></div>`;
+}
+function toggleCard(b) {
+  const f = b.nextElementSibling, inner = f.firstElementChild, on = b.getAttribute("aria-expanded") !== "true";
+  if (on && !inner.innerHTML) {
+    const id = b.dataset.card;
+    if (id[0] === "p") { const p = S.proposals.find((x) => x.key === id.slice(2)); inner.innerHTML = pBody(p); }
+    else { const [, sec, pid] = id.split("|"); inner.innerHTML = fBody(S.forum[sec].posts.find((x) => x.id === pid)); }
+    after(inner);
+  }
+  b.setAttribute("aria-expanded", on); f.classList.toggle("open", on);
+  if (!on && pendingRender) setTimeout(() => { if (!$("[data-card][aria-expanded=true],.fold.open")) { const y = scrollY; render(); scrollTo({ top: y, behavior: "instant" }); } }, 420);
+}
+
+// ---------- Forum ----------
+function vForum(r) {
+  const cur = FORUM.find((f) => f.id === r.sub) || FORUM[0];
+  return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
+  <section class="wrap" style="padding-top:34px"><div class="head"><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
+  ${cur.about ? `<div class="card mk rise">${explainer(cur.about, "forum-" + cur.id)}</div>` : ""}
+  ${cur.none ? "" : `<div class="head" style="margin:44px auto 20px"><h2 style="font-size:32px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
+  ${cur.go ? `<p style="text-align:center;margin-top:24px"><a class="btn" href="${cur.go[0]}">${esc(cur.go[1])}</a></p>` : ""}
+  <p style="text-align:center;padding:24px 0 72px"><a href="${esc(cur.url)}" target="_blank" rel="noopener noreferrer">Open this section on the forum</a></p></section>`;
+}
+function paintPosts(sec) {
+  const el = $("#posts");
+  if (!el || $("[data-card][aria-expanded=true]", el)) return;
+  const f = S.forum[sec];
+  if (!f || (!f.posts && f.fresh === undefined)) { el.innerHTML = '<p class="load">Loading posts…</p>'; return; }
+  if (!f.posts) { el.innerHTML = '<div class="card"><p class="load">The saved posts can\'t be reached right now.</p></div>'; return; }
+  el.innerHTML = f.posts.map((p) => `<article class="card pc"><button data-card="f|${sec}|${esc(p.id)}" aria-expanded="false"><h3>${esc(p.title)}</h3>${chev}<span class="meta">${p.status ? `<span class="chip ${p.status === "Final" ? "ok" : "amb"}">${esc(p.status)}</span>` : ""}<span>${esc(p.author)}</span><span>${esc(day(p.date))}</span></span></button><div class="fold"><div></div></div></article>`).join("");
+}
+const FT = { post: "Original post", back: "Background", explain: "Explainer" };
+function fBody(p) {
+  const tabs = Object.entries(FT).filter(([k]) => k !== "back" || p.back);
+  return `<div class="in"><div class="pills" role="tablist" aria-label="Parts of this post">${tabs.map(([k, t], i) => `<button class="pill" role="tab" data-ftab="${k}" data-sec="${esc(p.section)}" data-key="${esc(p.id)}" aria-selected="${!i}">${t}</button>`).join("")}</div><div class="pane mk" data-pane="f">${fPane(p, "post")}</div></div>`;
+}
+function fPane(p, tab) {
+  if (tab === "back") return explainer(p.back, "f-" + p.id);
+  if (tab === "explain") return explainer(p.explain, "f-" + p.id);
+  const fp = firstPara(p.body);
+  return `<div class="orig" data-full="0">${fp.h}</div>${p.left ? `<p class="sm mut" style="margin-top:10px">${esc(p.left)}</p>` : ""}<div class="links" style="margin-top:16px"><button class="btn" data-fullpost="${esc(p.id)}" data-sec="${esc(p.section)}" aria-expanded="false">Show the full post</button><a class="btn out" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${p.section === "urc" ? "Open the official copy" : "Open on the forum"}</a></div>`;
+}
+
+// ---------- Learn ----------
+let vNow = "v1", cmp = ["v2", "v4"], stop = 0;
+function vLearn(r) {
+  const i = Math.max(0, LEARN.findIndex((x) => x.id === r.sub)), c = LEARN[i], n = LEARN[i + 1];
+  let body = "";
+  if (c.id === "versions") body = `<div class="card mk"><div class="pills" role="tablist" aria-label="Uniswap versions">${["v1", "v2", "v3", "v4"].map((v) => `<button class="pill" role="tab" data-ver="${v}" aria-selected="${v === vNow}">Version ${v[1]}</button>`).join("")}</div><div class="pane mk" data-pane="v">${explainer(VERSIONS[vNow], "learn-versions")}</div></div><div class="card mk rise" id="compare">${cmpView()}</div>`;
+  else if (c.id === "unichain") body = `<div class="card mk">${explainer(c.x, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain")}</div>` : ""}`;
+  else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
+  return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
+  <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="sm">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
+  <div class="nav2" style="margin-top:28px">${i ? `<a class="btn out" href="#learn-${LEARN[i - 1].id}">Back</a>` : "<span></span>"}${n ? `<a class="btn" href="#learn-${n.id}">Next: ${esc(n.name)}</a>` : `<a class="btn" href="#proposals">Now read a proposal</a>`}</div></section>`;
+}
+function compare(a, b) {
+  const V = ["v1", "v2", "v3", "v4"], [x, y] = [a, b].map((v) => V.indexOf(v)).sort((p, q) => p - q);
+  const o = { from: V[x], to: V[y], added: [], removed: [], changed: [], same: [] };
+  for (const f of FEATURES) {
+    const p = f.v[x], q = f.v[y];
+    if (!p && !q) continue;
+    const via = y - x > 1 && p !== q ? V.slice(x + 1, y + 1).find((_, k) => f.v[x + 1 + k] !== f.v[x + k]) : null;
+    const tail = via && via !== V[y] ? ` (first came in with ${via})` : "";
+    if (!p) o.added.push(`**${f.n}:** ${q}${tail}`);
+    else if (!q) o.removed.push(`**${f.n}:** ${p}`);
+    else if (p !== q) o.changed.push({ n: f.n + tail, p, q });
+    else o.same.push(`**${f.n}:** ${p}`);
+  }
+  return o;
+}
+function cmpView() {
+  const o = compare(...cmp), same = cmp[0] === cmp[1];
+  const opt = (sel) => ["v1", "v2", "v3", "v4"].map((v) => `<option value="${v}" ${v === sel ? "selected" : ""}>Version ${v[1]}</option>`).join("");
+  const blk = (cls, h, l) => (l.length ? `<div class="${cls}"><h5>${h}</h5><ul>${l.map((t) => (t.n ? `<li>${own(`**${t.n}**`)}<br>Before: ${own(t.p)}<br>Now: ${own(t.q)}</li>` : `<li>${own(t)}</li>`)).join("")}</ul></div>` : "");
+  return `<div class="row"><h3>Compare any two versions</h3></div><p class="mut" style="margin:8px 0 18px">Pick them in either order. The change is always shown from the older one to the newer one.</p>
+  <div class="cmpsel"><label for="cmp-a">First<select id="cmp-a">${opt(cmp[0])}</select></label><span>and</span><label for="cmp-b">Second<select id="cmp-b">${opt(cmp[1])}</select></label></div>
+  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p style="font-size:20px;font-weight:300;margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}</div>`}</div>`;
+}
+function tripView() {
+  const s = TRIP[stop];
+  return `<h4 style="font-size:23px;font-weight:400;margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain")}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
+}
+
+// ---------- Taps ----------
+const selTab = (b) => $$(".pill", b.parentElement).forEach((x) => x.setAttribute("aria-selected", x === b));
+function pane(b, name, html) { const p = b.closest(".in,.card").querySelector(`[data-pane="${name}"]`); openTerm = null; p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; p.innerHTML = html; if (p.classList.contains("mk")) markTerms(p); after(p); centerPill(b); }
+document.addEventListener("click", (e) => {
+  const q = (s) => e.target.closest(s);
+  let b;
+  if ((b = q(".t"))) { e.preventDefault(); e.stopPropagation(); return tapTerm(b); }
+  if ((b = q("[data-card]"))) return toggleCard(b);
+  if ((b = q("[data-how]"))) return toggleHow(b);
+  if ((b = q("[data-shut]"))) { const o = $(`[data-how="${b.dataset.shut}"]`); toggleHow(o); o.scrollIntoView({ block: "center" }); return; }
+  if ((b = q("[data-more]"))) { const on = !$("#" + b.dataset.more).classList.contains("open"); $("#" + b.dataset.more).classList.toggle("open", on); b.textContent = on ? b.dataset.b : b.dataset.a; b.setAttribute("aria-expanded", on); return; }
+  if ((b = q("[data-filter]"))) { pFilter = b.dataset.filter; const y = scrollY; render(); scrollTo({ top: y, behavior: "instant" }); return; }
+  if ((b = q("[data-ptab]"))) { selTab(b); return pane(b, "p", pPane(S.proposals.find((p) => p.key === b.dataset.key), b.dataset.ptab)); }
+  if ((b = q("[data-ftab]"))) { selTab(b); return pane(b, "f", fPane(S.forum[b.dataset.sec].posts.find((p) => p.id === b.dataset.key), b.dataset.ftab)); }
+  if ((b = q("[data-fullpost]"))) {
+    const p = S.forum[b.dataset.sec].posts.find((x) => x.id === b.dataset.fullpost), box = b.closest(".pane").querySelector(".orig"), on = box.dataset.full === "0";
+    openTerm = null; box.dataset.full = on ? "1" : "0"; box.innerHTML = on ? md(p.body) : firstPara(p.body).h; markTerms(box);
+    b.textContent = on ? "Show only the first paragraph" : "Show the full post"; b.setAttribute("aria-expanded", on);
+    if (!on) box.scrollIntoView({ block: "center" });
+    return;
+  }
+  if ((b = q("[data-copy]"))) { const done = (t) => { b.textContent = t; setTimeout(() => (b.textContent = "Copy the link"), 2200); }; try { navigator.clipboard.writeText(b.dataset.copy).then(() => done("Copied"), () => showCopy(b)); } catch { showCopy(b); } return; }
+  if ((b = q("[data-ver]"))) { vNow = b.dataset.ver; selTab(b); return pane(b, "v", explainer(VERSIONS[vNow], "learn-versions")); }
+  if ((b = q("[data-stop]"))) { stop = +b.dataset.stop; openTerm = null; const t = $("#trip"); const y = t.getBoundingClientRect().top; t.innerHTML = tripView(); markTerms($("#stop-out")); after(t); if (y < 0) t.scrollIntoView({ block: "start" }); }
+});
+function showCopy(b) { if (b.nextElementSibling?.matches("input")) return; const i = document.createElement("input"); i.readOnly = true; i.value = b.dataset.copy; i.setAttribute("aria-label", "Link to copy"); i.style.cssText = "width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid #9dbbe0"; b.after(i); i.select(); }
+document.addEventListener("change", (e) => { if (/^cmp-[ab]$/.test(e.target.id)) { cmp[e.target.id === "cmp-a" ? 0 : 1] = e.target.value; openTerm = null; const id = e.target.id; $("#compare").innerHTML = cmpView(); markTerms($("#cmp-out")); $("#" + id).focus(); } });
+document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".t")) { e.preventDefault(); tapTerm(e.target); } if (e.key === "Escape") closeTerm(); });
+addEventListener("hashchange", render);
+setInterval(() => $$("[data-left]").forEach((x) => (x.textContent = left(x.dataset.left))), 30000);
+let seen = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - seen > 15 * 60000) { seen = Date.now(); Object.values(S.forum).forEach((f) => (f.fresh = false)); load(); } });
+render();
+load();
+}
+</script>
+</body>
+</html>
