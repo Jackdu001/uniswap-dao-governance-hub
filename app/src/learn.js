@@ -28,7 +28,7 @@ const LEARN = [
         { h: "Other things hooks do", fig: { type: "fan", title: "Hooks you'll see named in proposals", from: { t: "A v4 pool", k: "v" }, to: [{ t: "StablePair", s: "Keeps pairs like USDC and USDT close to 1 to 1" }, { t: "VolatilePair", s: "Moves the fee with the market" }, { t: "Aggregator hooks", s: "Bring in prices from other exchanges" }, { t: "Permissioned pools", s: "Let only approved wallets trade, for regulated assets" }] } },
         { h: "What to watch for as a voter", p: ["Anyone can write a hook, and a bad one can hurt the people using its pool. The DAO doesn't approve hooks one by one.", "What the DAO does vote on is how protocol fees apply to pools with hooks. That's harder than it sounds, because a hook can set any fee it likes. Several recent proposals exist to solve exactly that."] },
       ],
-      src: [["Hooks", D + "get-started/concepts/hooks"], ["Uniswap Labs hooks", D + "protocols/uniswap-labs-hooks/overview"], ["v4 code", GH + "v4-core"]],
+      src: [["Hooks", D + "get-started/concepts/hooks"], ["Uniswap Labs hooks", D + "protocols/uniswap-labs-hooks"], ["v4 code", GH + "v4-core"]],
     } },
   { id: "uniswapx", name: "UniswapX", title: "UniswapX: traders compete for your order", lead: "A second way to swap inside the same app, and often you won't notice which one you got.",
     x: {
@@ -66,7 +66,7 @@ const LEARN = [
     } },
 ];
 
-const VSRC = { v1: [["v1 docs", GH + "v1-contracts"]], v2: [["v2 docs", D + "protocols/v2/overview"]], v3: [["v3 docs", D + "protocols/v3/overview"], ["Concentrated liquidity", D + "get-started/concepts/liquidity-providers/concentrated-liquidity"]], v4: [["v4 docs", D + "protocols/v4/overview"], ["v4 compared with v3", D + "protocols/v4/concepts/v4-vs-v3"]] };
+const VSRC = { v1: [["v1 code", GH + "v1-contracts"]], v2: [["v2 docs", D + "protocols/v2/overview"]], v3: [["v3 docs", D + "protocols/v3/overview"], ["Concentrated liquidity", D + "get-started/concepts/liquidity-providers/concentrated-liquidity"]], v4: [["v4 docs", D + "protocols/v4/overview"], ["v4 compared with v3", D + "protocols/v4/concepts/v4-vs-v3"]] };
 const VERSIONS = {
   v1: { open: "November 2018. The first version proved that a pool and a formula could replace a whole exchange.", src: VSRC.v1, parts: [
     { h: "Every pool had ETH on one side", p: ["Each token got one pool, always paired with ETH. That kept things simple, and it meant any token could reach any other through ETH.", "It had a price, though. Swapping one token for another meant two trades and two fees."], fig: { type: "flow", title: "USDC to DAI in v1", nodes: [{ t: "1,000 USDC" }, { a: "Fee: $3.00", t: "USDC and ETH pool", k: "v" }, { a: "About 0.5 ETH, then a second fee: $2.99", t: "ETH and DAI pool", k: "v" }, { t: "About 994 DAI", k: "d" }] } },
