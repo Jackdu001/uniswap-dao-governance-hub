@@ -11,8 +11,8 @@ What is done, and what comes next. Updated with every step.
 | Proposals: original text, explainer, votes, what people think | Done, waiting for the full test |
 | Forum: every section, with background and explainers | Done, waiting for the full test |
 | Learn Uniswap and every "How it works" | Done, waiting for the full test |
-| Twice-a-day check and alerts | Rules pass a replay of 21 real votes and 34 rare cases. First real run is next |
-| Full test of the finished app | After that |
+| Twice-a-day check and alerts | Rules pass a replay of 21 real votes and 34 rare cases. First real run is under way |
+| Full test of the finished app | Under way. Passed so far: layout at four widths, word-for-word overviews, version comparison, source links on the docs, and a side-by-side with the design |
 
 ## How the app is put together
 
