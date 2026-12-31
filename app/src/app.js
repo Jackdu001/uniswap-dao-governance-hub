@@ -228,7 +228,7 @@ function vForum(r) {
   return `<div class="pills" style="padding-top:30px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px"><div class="head"><p class="eye">Forum section</p><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
   ${cur.about ? `<div class="card mk rise">${explainer(cur.about, "forum-" + cur.id)}</div>` : ""}
-  ${cur.none ? "" : `<div class="head" style="margin:36px auto 16px"><h2 style="font-size:24px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
+  ${cur.none ? "" : `<div class="head" style="margin:30px auto 14px"><h2 style="font-size:20.4px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
   ${cur.go ? `<p style="text-align:center;margin-top:24px"><a class="btn" href="${cur.go[0]}">${esc(cur.go[1])}</a></p>` : ""}
   <p style="text-align:center;padding:24px 0 72px"><a href="${esc(cur.url)}" target="_blank" rel="noopener noreferrer">Open this section on the forum</a></p></section>`;
 }
