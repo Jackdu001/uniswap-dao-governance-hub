@@ -14,7 +14,7 @@ button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;-webkit-
 :focus-visible{outline:2px solid #8fd3fb;outline-offset:2px;border-radius:4px}
 .wrap{width:min(1120px,100%);margin-inline:auto;padding-inline:max(16px,3vw)}
 /* banner */
-.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;text-align:center;padding-bottom:58px;background:radial-gradient(95% 46% at 0 108%,rgba(132,118,236,.85),transparent 66%),radial-gradient(90% 70% at 104% 100%,#170a4e,transparent 72%),radial-gradient(70% 60% at 22% 38%,#3032b8,transparent 78%),linear-gradient(155deg,#241a8f,#2b2aa8 42%,#29198a 74%,#1c0d5e)}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;text-align:center;padding-bottom:58px;background:radial-gradient(95% 46% at 0 108%,rgba(98,80,208,.92),transparent 68%),radial-gradient(90% 70% at 104% 100%,#170a4e,transparent 72%),radial-gradient(70% 60% at 22% 38%,#3032b8,transparent 78%),linear-gradient(155deg,#241a8f,#2b2aa8 42%,#29198a 74%,#1c0d5e)}
 .hero i{position:absolute;z-index:-1;background:center/contain no-repeat;pointer-events:none}
 .hero .g1{width:190px;height:190px;right:-84px;top:16px;background-image:url(art/coin.webp)}
 .hero .g2{width:220px;height:220px;left:-142px;top:250px;background-image:url(art/ring.webp);opacity:.9}

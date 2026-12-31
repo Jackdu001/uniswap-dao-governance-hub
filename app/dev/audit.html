@@ -14,7 +14,7 @@ function look(w, r, win) {
   for (const e of d.querySelectorAll("#view *, .hero *, .jump *, footer *")) {
     const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue; looked++;
     const st = win.getComputedStyle(e); if (st.visibility === "hidden" || e.closest("svg") && e.tagName !== "text") continue;
-    if (!e.closest(".pills") && (b.right > iw + 1.5 || b.left < -1.5) && !e.closest(".sr")) say(w, r, `sticks out ${name(e)}`);
+    if (!e.closest(".pills") && !e.matches(".hero i") && (b.right > iw + 1.5 || b.left < -1.5) && !e.closest(".sr")) say(w, r, `sticks out ${name(e)}`);
     if (!e.closest("svg") && e.childElementCount === 0 && e.textContent.trim() && e.scrollWidth > e.clientWidth + 2 && st.display !== "inline" && !e.closest(".pills")) say(w, r, `text wider than its box ${name(e)}`);
     if (st.overflow === "hidden" && !e.closest(".fold") && e.scrollWidth > e.clientWidth + 2) say(w, r, `cut off ${name(e)}`);
     if (e.matches("button,a.btn,a.pill,select,.jump a") && b.height < 43) say(w, r, `small to tap (${Math.round(b.height)}px) ${name(e)}`);
@@ -40,7 +40,8 @@ function contrast(w, r, win) {
   const d = win.document, memo = new Map();
   const behind = (e) => { if (!e) return [[11, 12, 17, 1]]; if (memo.has(e)) return memo.get(e); const st = win.getComputedStyle(e); let b = behind(e.parentElement);
     const c = rgb(st.backgroundColor); if (c && c[3]) b = b.map((x) => over(c, x));
-    if (/gradient/.test(st.backgroundImage)) { const cs = (st.backgroundImage.match(/(rgba?|color)\([^)]*\)/g) || []).map(rgb).filter((x) => x && x[3] > .3); const solid = cs.filter((x) => x[3] === 1); if (cs.length) b = (solid.length ? solid : b).flatMap((x) => [x, ...cs.filter((y) => y[3] < 1).map((y) => over(y, x))]); }
+    if (/gradient/.test(st.backgroundImage)) { const clip = st.backgroundClip.split(", "), layers = st.backgroundImage.split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient)/).filter((_, i) => !(clip.includes("padding-box") && clip[i % clip.length] === "border-box")); // a border's own colours aren't behind the text
+      const cs = (layers.join(" ").match(/(rgba?|color)\([^)]*\)/g) || []).map(rgb).filter((x) => x && x[3] > .3); const solid = cs.filter((x) => x[3] === 1); if (cs.length) b = (solid.length ? solid : b).flatMap((x) => [x, ...cs.filter((y) => y[3] < 1).map((y) => over(y, x))]); }
     memo.set(e, b); return b; };
   const walk = d.createTreeWalker(d.body, 4);
   for (let n; (n = walk.nextNode()); ) { const e = n.parentElement; if (!n.data.trim() || e.closest("script,style,.sr") || !e.getBoundingClientRect().width) continue; const st = win.getComputedStyle(e); if (st.visibility === "hidden") continue; const svg = e.closest("svg"), f = rgb(svg ? st.fill : st.color); if (!f) continue;
