@@ -5,7 +5,7 @@ const D = "https://developers.uniswap.org/docs/";
 const GH = "https://github.com/Uniswap/";
 const HOW = {
   voting: {
-    open: "A proposal has to survive four stages before anything changes. Each stage is harder to pass than the one before.",
+    open: "A proposal goes through five stages: two rounds of discussion, one binding vote, a two-day wait, and then the change itself.",
     parts: [
       { h: "The path, stage by stage", fig: { type: "flow", title: "From idea to action", nodes: [
         { t: "Forum post (RFC)", s: "At least 7 days of open discussion", k: "v" },

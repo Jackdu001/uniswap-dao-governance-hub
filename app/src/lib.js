@@ -142,6 +142,16 @@ function markTerms(root) {
     }
     if (f) { f.append(s.slice(at)); n.replaceWith(f); }
   }
+  // Every mention can be tapped. Only the first one in each part is colored, so the text stays calm to read.
+  for (const part of new Set([...root.querySelectorAll(".t")].map((b) => b.closest(".part,.orig,.think,.vpane,.card") || root))) {
+    const seen = new Set();
+    for (const b of part.querySelectorAll(".t")) {
+      if ((b.closest(".part,.orig,.think,.vpane,.card") || root) !== part) continue;
+      const quiet = b.closest("h4,.ttl") || seen.has(b.dataset.t);
+      b.classList.toggle("q", !!quiet);
+      if (!quiet) seen.add(b.dataset.t);
+    }
+  }
 }
 let openTerm = null;
 function closeTerm() {
@@ -157,7 +167,7 @@ function tapTerm(b) {
     const d = document.createElement("span");
     d.className = "def"; d.setAttribute("role", "note");
     d.innerHTML = `<b>${esc(t.n || b.dataset.t[0].toUpperCase() + b.dataset.t.slice(1))}:</b> ${own(t.d)}`;
-    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div,.bl,.tl>div>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
+    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div>div,.bl,.tl>div>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
     if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back")) host.after(d); else host.append(d);
     b.classList.add("on"); b.setAttribute("aria-expanded", "true");
     openTerm = { b, d };
@@ -202,7 +212,7 @@ function explainer(x, key) {
     return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs"><p class="pk">${own(p.pk || "Each step has its example right beside it, in the same order.")}</p>${p.pairs.map(([a, b]) => `<div class="pair"><div><small>How it works</small>${own(a)}</div><div><small>Example</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
   }).join("");
   const src = (x.src || []).map(([t, u]) => link(u, esc(t))).join(", ");
-  return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`;
+  return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}${x.quiet ? "</div>" : `<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`}`;
 }
 
 // ---------- Dates and numbers ----------

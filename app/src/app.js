@@ -28,7 +28,7 @@ async function load() {
     S.state = S.home ? "saved" : "none";
   }
   clearTimeout(timer);
-  if (!$("[data-card][aria-expanded=true],.fold.open,.t.on")) render(); else pendingRender = true;
+  if (!$("[data-card][aria-expanded=true],.fold.open,.t.on")) render(); else { pendingRender = true; $("#fresh").outerHTML = freshLine(); }
 }
 let pendingRender = false;
 async function loadForum(sec) {
@@ -256,7 +256,7 @@ function vLearn(r) {
   const i = Math.max(0, LEARN.findIndex((x) => x.id === r.sub)), c = LEARN[i], n = LEARN[i + 1];
   let body = "";
   if (c.id === "versions") body = `<div class="card mk"><div class="pills" role="tablist" aria-label="Uniswap versions">${["v1", "v2", "v3", "v4"].map((v) => `<button class="pill" role="tab" data-ver="${v}" aria-selected="${v === vNow}">Version ${v[1]}</button>`).join("")}</div><div class="pane mk" data-pane="v">${explainer(VERSIONS[vNow], "learn-versions")}</div></div><div class="card mk rise" id="compare">${cmpView()}</div>`;
-  else if (c.id === "unichain") body = `<div class="card mk">${explainer(c.x, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain")}</div>` : ""}`;
+  else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain")}</div>` : ""}`;
   else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="sm">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
@@ -264,26 +264,28 @@ function vLearn(r) {
 }
 function compare(a, b) {
   const V = ["v1", "v2", "v3", "v4"], [x, y] = [a, b].map((v) => V.indexOf(v)).sort((p, q) => p - q);
-  const o = { from: V[x], to: V[y], added: [], removed: [], changed: [], same: [] };
+  const o = { from: V[x], to: V[y], added: [], removed: [], changed: [], same: [], gone: [] };
   for (const f of FEATURES) {
     const p = f.v[x], q = f.v[y];
-    if (!p && !q) continue;
-    const via = y - x > 1 && p !== q ? V.slice(x + 1, y + 1).find((_, k) => f.v[x + 1 + k] !== f.v[x + k]) : null;
-    const tail = via && via !== V[y] ? ` (first came in with ${via})` : "";
+    const between = V.slice(x + 1, y).map((v, k) => [v, f.v[x + 1 + k]]);
+    if (!p && !q) { const had = between.filter(([, t]) => t); if (had.length) o.gone.push(`**${f.n}:** only in ${had.map(([v]) => v).join(" and ")}. ${had[0][1]}`); continue; }
+    const mid = between.filter(([, t], k, l) => t && t !== p && t !== q && (!k || l[k - 1][1] !== t));
+    const since = V.slice(x + 1, y).find((v, k) => f.v.slice(x + 1 + k, y + 1).every((t) => t === q));
+    const tail = since ? ` (since ${since})` : "";
     if (!p) o.added.push(`**${f.n}:** ${q}${tail}`);
     else if (!q) o.removed.push(`**${f.n}:** ${p}`);
-    else if (p !== q) o.changed.push({ n: f.n + tail, p, q });
-    else o.same.push(`**${f.n}:** ${p}`);
+    else if (p !== q) o.changed.push({ n: f.n, p, q, mid, tail });
+    else { const d = between.filter(([, t]) => t !== p); o.same.push(`**${f.n}:** ${p}${d.length ? ` Not so in ${d.map(([v]) => v).join(" and ")}: ${d[0][1].charAt(0).toLowerCase()}${d[0][1].slice(1)}` : ""}`); }
   }
   return o;
 }
 function cmpView() {
   const o = compare(...cmp), same = cmp[0] === cmp[1];
   const opt = (sel) => ["v1", "v2", "v3", "v4"].map((v) => `<option value="${v}" ${v === sel ? "selected" : ""}>Version ${v[1]}</option>`).join("");
-  const blk = (cls, h, l) => (l.length ? `<div class="${cls}"><h5>${h}</h5><ul>${l.map((t) => (t.n ? `<li>${own(`**${t.n}**`)}<br>Before: ${own(t.p)}<br>Now: ${own(t.q)}</li>` : `<li>${own(t)}</li>`)).join("")}</ul></div>` : "");
+  const blk = (cls, h, l) => (l.length ? `<div class="${cls}"><h5>${h}</h5><ul>${l.map((t) => (t.n ? `<li>${own(`**${t.n}**`)}<br>${o.from}: ${own(t.p)}${t.mid.map(([v, x]) => `<br>${v}: ${own(x)}`).join("")}<br>${o.to}${esc(t.tail)}: ${own(t.q)}</li>` : `<li>${own(t)}</li>`)).join("")}</ul></div>` : "");
   return `<div class="row"><h3>Compare any two versions</h3></div><p class="mut" style="margin:8px 0 18px">Pick them in either order. The change is always shown from the older one to the newer one.</p>
   <div class="cmpsel"><label for="cmp-a">First<select id="cmp-a">${opt(cmp[0])}</select></label><span>and</span><label for="cmp-b">Second<select id="cmp-b">${opt(cmp[1])}</select></label></div>
-  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p style="font-size:20px;font-weight:300;margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}</div>`}</div>`;
+  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p style="font-size:20px;font-weight:300;margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}${blk("s", "Came and went in between", o.gone)}</div>`}</div>`;
 }
 function tripView() {
   const s = TRIP[stop];

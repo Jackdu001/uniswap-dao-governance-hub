@@ -15,7 +15,7 @@ const LEARN = [
       src: [["How Uniswap works", D + "get-started/concepts/how-uniswap-works"], ["Glossary", D + "get-started/concepts/glossary"]],
     } },
   { id: "versions", name: "v1 to v4", title: "Four versions, one idea", lead: "Each version kept the pool and fixed what bothered people about the last one. All four still run today." },
-  { id: "hooks", name: "Hooks", title: "Hooks: add-ons for a pool", lead: "This is the piece of v4 that most new proposals are about.",
+  { id: "hooks", name: "Hooks", title: "Hooks, the extras a pool can have", lead: "This is the piece of v4 that most new proposals are about.",
     x: {
       open: "A hook is a small contract attached to a v4 pool. The pool calls it at set moments, and it can change what happens next.",
       parts: [

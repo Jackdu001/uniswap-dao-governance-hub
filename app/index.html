@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 /* pills */
 .pills{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px max(18px,calc((100vw - 1120px)/2 + 3vw));margin-inline:0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .pills::-webkit-scrollbar{display:none}
+@media(min-width:820px){.pills{justify-content:safe center}.card .pills{justify-content:start}}
 .pill{flex:none;scroll-snap-align:center;min-height:44px;padding:9px 20px;border-radius:999px;border:0;background:var(--pale);color:#0d3a72;font-weight:600;font-size:15.5px;transition:background .2s,color .2s,transform .15s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
 .pill:hover{background:#d0e0f2}.pill:active{transform:scale(.96)}
 .pill[aria-selected=true],.pill[aria-current=true]{background:var(--blue);color:#fff}
@@ -48,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .sec:last-child{padding-bottom:72px}
 .head{text-align:center;max-width:42em;margin:0 auto 28px}
 .head h2{font-size:clamp(32px,4.6vw,46px);line-height:1.12}
-.head p{margin-top:12px;color:var(--soft);font-size:18px}
+.head p,.hero p{text-wrap:balance}.x p,.mut{text-wrap:pretty}.head p{margin-top:12px;color:var(--soft);font-size:18px}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:26px 22px}
 .card+.card{margin-top:18px}
 .row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
@@ -106,6 +107,7 @@ ol.st>li{counter-increment:s;position:relative;padding-left:46px;min-height:32px
 ol.st>li::before{content:counter(s);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:var(--vio2);color:var(--vio);display:grid;place-items:center;font-weight:600;font-size:15px}
 ol.st>li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:35px;bottom:-12px;width:1px;background:#cfc8f5}
 .t{border-bottom:1.5px dotted #5b8fd0;color:#0b4f97;cursor:pointer;padding:3px 0 1px;-webkit-tap-highlight-color:transparent}
+.t.q{color:inherit;border-bottom:1px dotted #9db4d8}.nd.d .t,.vs .vh b+b .t{color:#fff;border-color:#b9c6ff}
 .dark .t{color:#fff;border-color:#b9c6ff}.dark .how .t{color:#0b4f97;border-color:#5b8fd0}.t:hover{background:#e8f1fc;color:#0b4f97}.t.on{background:#d9e8fb;border-bottom-style:solid;border-radius:4px 4px 0 0}
 .def{display:block;margin:10px 0 12px!important;background:#e8f1fc;border-radius:14px;padding:13px 16px;font-size:15.5px;line-height:1.55;color:#1a2c5a;font-weight:400;animation:fade .25s;letter-spacing:0;text-align:left}
 .def b{font-weight:650}
@@ -124,8 +126,8 @@ figure figcaption{margin-top:14px;font-size:14.5px;color:var(--soft);line-height
 figure .ttl{font-weight:600;font-size:15.5px;margin-bottom:14px;line-height:1.35}
 .flow{display:grid;gap:0}
 .nd{background:#fff;border-radius:14px;padding:12px 15px;box-shadow:0 1px 3px rgba(20,40,90,.12);line-height:1.4}
-.nd b{font-weight:600;display:block}.nd span{font-size:14.5px;color:var(--soft)}
-.nd.p{background:var(--pink2)}.nd.v{background:var(--vio2)}.nd.d{background:#1f2c80;color:#fff}.nd.d span{color:#cfd8ff}.nd.g{background:var(--ok2)}.nd.r{background:var(--bad2)}
+.nd>b{font-weight:600;display:block}.nd>span{font-size:14.5px;color:var(--soft)}
+.nd.p{background:var(--pink2)}.nd.v{background:var(--vio2)}.nd.d{background:#1f2c80;color:#fff}.nd.d>span{color:#cfd8ff}.nd.g{background:var(--ok2)}.nd.r{background:var(--bad2)}
 .ar{display:grid;grid-template-columns:28px 1fr;align-items:center;gap:8px;min-height:38px;padding-left:12px;font-size:14px;color:var(--soft);line-height:1.35}
 .ar svg{width:20px;height:38px;overflow:visible}.ar path{stroke:#7d8fc0;stroke-width:2;fill:none}
 .ar .dot{fill:var(--vio);animation:dn 2.4s linear infinite}
@@ -134,14 +136,14 @@ figure .ttl{font-weight:600;font-size:15.5px;margin-bottom:14px;line-height:1.35
 .fan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:2px solid #b9c5e6;padding-top:14px;margin-top:0}
 .stem{width:2px;height:18px;background:#b9c5e6;margin:0 auto}
 .split{display:flex;gap:3px;height:46px;border-radius:12px;overflow:hidden}
-.split i{display:block;min-width:7px}.key{display:grid;gap:8px;margin-top:14px}.key div{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:baseline;line-height:1.4}.key i{width:14px;height:14px;border-radius:4px;transform:translateY(2px)}.key span{color:var(--soft);font-size:14.5px;display:block}.key b{font-weight:600;white-space:nowrap}
+.split i{display:block;min-width:7px}.key{display:grid;gap:8px;margin-top:14px}.key>div{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:baseline;line-height:1.4}.key i{width:14px;height:14px;border-radius:4px;transform:translateY(2px)}.key>div>div>span:not(.t,.def){color:var(--soft);font-size:14.5px;display:block}.key>div>b{font-weight:600;white-space:nowrap}
 .c0{background:#2a5bd0}.c1{background:#e0508f}.c2{background:#7a5be0}.c3{background:#36a3a8}.c4{background:#c98a1b}.c5{background:#8c9abf}
 .bars{display:grid;gap:14px}.bars .bl{display:flex;justify-content:space-between;gap:12px;line-height:1.35;margin-bottom:5px}.bars .bl b{font-weight:600;white-space:nowrap}
 .bt{position:relative;height:16px;border-radius:9px;background:#dfe7f5}.bt i{position:absolute;inset:0 auto 0 0;border-radius:9px}.bt u{position:absolute;top:-5px;bottom:-5px;width:2.5px;background:var(--ink)}
 .mark{font-size:14px;color:var(--soft);margin-top:12px}.mark::before{content:"";display:inline-block;width:2.5px;height:14px;background:var(--ink);margin-right:8px;vertical-align:-2px}
 .vs{display:grid;gap:12px}.vs .vh,.vs .vr>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vs .vh b{font-weight:600;text-align:center;padding:8px;border-radius:10px;background:#fff}.vs .vh b+b{background:#1f2c80;color:#fff}
-.vs .vr small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.vs .vr span{background:#fff;border-radius:10px;padding:9px 11px;font-size:15px;line-height:1.4}.vs .vr span+span{background:#e9ecfd}
-.tl{display:grid;gap:0}.tl>div{display:grid;grid-template-columns:92px 1fr;gap:16px;padding-bottom:16px;position:relative}.tl>div>b{text-align:right;font-weight:600;font-size:14.5px;color:var(--vio);line-height:1.5}.tl>div>div{padding-left:18px;border-left:2px solid #b9b0ec;position:relative;margin-bottom:-16px;padding-bottom:16px;line-height:1.45}.tl>div:last-child{padding-bottom:0}.tl>div:last-child>div{margin:0;padding-bottom:2px}.tl>div>div::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 3px #f2f4fe}.tl span{display:block;color:var(--soft);font-size:14.5px}
+.vs .vr small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}.vs .vr>div>span{background:#fff;border-radius:10px;padding:9px 11px;font-size:15px;line-height:1.4}.vs .vr>div>span+span{background:#e9ecfd}
+.tl{display:grid;gap:0}.tl>div{display:grid;grid-template-columns:92px 1fr;gap:16px;padding-bottom:16px;position:relative}.tl>div>b{text-align:right;font-weight:600;font-size:14.5px;color:var(--vio);line-height:1.5}.tl>div>div{padding-left:18px;border-left:2px solid #b9b0ec;position:relative;margin-bottom:-16px;padding-bottom:16px;line-height:1.45}.tl>div:last-child{padding-bottom:0}.tl>div:last-child>div{margin:0;padding-bottom:2px}.tl>div>div::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 3px #f2f4fe}.tl>div>div>span:not(.t,.def){display:block;color:var(--soft);font-size:14.5px}
 .ln svg,.sv svg{display:block;width:100%;height:auto;overflow:visible}.ln text,.sv text{font:500 14px "Hanken Grotesk","Segoe UI",system-ui,sans-serif;fill:#4b587c}.sv text.w{fill:#fff}.sv text.b{font-weight:650;fill:#14204a}
 /* sims */
 .sim{background:linear-gradient(180deg,#f2f7fe,#fbf1f8);border-radius:20px;padding:20px 16px}
@@ -151,11 +153,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vio);margin:0;backgr
 select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid #9dbbe0;background:#fff;color:var(--ink);padding:8px 12px;width:100%}
 .cmpsel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}.cmpsel label{font-size:14.5px;color:var(--soft);display:block}.cmpsel>span{padding-bottom:12px}
 .dl{display:grid;gap:12px;margin-top:18px}.dl>div{border-radius:16px;padding:16px}.dl h5{margin:0 0 8px;font-size:17px;font-weight:600}.dl ul{padding-left:1.15em;display:grid;gap:7px}.dl .a{background:var(--ok2)}.dl .r{background:var(--bad2)}.dl .s{background:#eef3fa}.dl .c{background:var(--vio2)}
-@media(min-width:820px){.dl{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.dl{grid-template-columns:1fr 1.25fr;grid-template-rows:repeat(4,auto) 1fr;align-items:start}.dl>div{grid-column:1}.dl>.c{grid-column:2;grid-row:1/-1}}
 /* journey */
 .stops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media(min-width:760px){.stops{grid-template-columns:repeat(8,1fr)}}
-.stop{border:0;background:#fff;border-radius:14px;padding:10px 6px;font-size:14px;font-weight:600;line-height:1.25;min-height:78px;display:grid;justify-items:center;align-content:start;gap:6px;color:#0d3a72;box-shadow:0 1px 3px rgba(20,40,90,.12);transition:background .2s,color .2s,transform .15s}
+.stop{border:0;background:#fff;border-radius:14px;padding:10px 3px;font-size:13.5px;letter-spacing:-.01em;font-weight:600;line-height:1.25;min-height:78px;display:grid;justify-items:center;align-content:start;gap:6px;color:#0d3a72;box-shadow:0 1px 3px rgba(20,40,90,.12);transition:background .2s,color .2s,transform .15s}
 .stop svg{width:26px;height:26px}.stop:active{transform:scale(.96)}.stop[aria-selected=true]{background:var(--blue);color:#fff}
 .nav2{display:flex;gap:12px;justify-content:space-between;margin-top:22px}
 /* sentiment */
@@ -315,7 +317,7 @@ const D = "https://developers.uniswap.org/docs/";
 const GH = "https://github.com/Uniswap/";
 const HOW = {
   voting: {
-    open: "A proposal has to survive four stages before anything changes. Each stage is harder to pass than the one before.",
+    open: "A proposal goes through five stages: two rounds of discussion, one binding vote, a two-day wait, and then the change itself.",
     parts: [
       { h: "The path, stage by stage", fig: { type: "flow", title: "From idea to action", nodes: [
         { t: "Forum post (RFC)", s: "At least 7 days of open discussion", k: "v" },
@@ -429,7 +431,7 @@ const LEARN = [
       src: [["How Uniswap works", D + "get-started/concepts/how-uniswap-works"], ["Glossary", D + "get-started/concepts/glossary"]],
     } },
   { id: "versions", name: "v1 to v4", title: "Four versions, one idea", lead: "Each version kept the pool and fixed what bothered people about the last one. All four still run today." },
-  { id: "hooks", name: "Hooks", title: "Hooks: add-ons for a pool", lead: "This is the piece of v4 that most new proposals are about.",
+  { id: "hooks", name: "Hooks", title: "Hooks, the extras a pool can have", lead: "This is the piece of v4 that most new proposals are about.",
     x: {
       open: "A hook is a small contract attached to a v4 pool. The pool calls it at set moments, and it can change what happens next.",
       parts: [
@@ -716,6 +718,16 @@ function markTerms(root) {
     }
     if (f) { f.append(s.slice(at)); n.replaceWith(f); }
   }
+  // Every mention can be tapped. Only the first one in each part is colored, so the text stays calm to read.
+  for (const part of new Set([...root.querySelectorAll(".t")].map((b) => b.closest(".part,.orig,.think,.vpane,.card") || root))) {
+    const seen = new Set();
+    for (const b of part.querySelectorAll(".t")) {
+      if ((b.closest(".part,.orig,.think,.vpane,.card") || root) !== part) continue;
+      const quiet = b.closest("h4,.ttl") || seen.has(b.dataset.t);
+      b.classList.toggle("q", !!quiet);
+      if (!quiet) seen.add(b.dataset.t);
+    }
+  }
 }
 let openTerm = null;
 function closeTerm() {
@@ -731,7 +743,7 @@ function tapTerm(b) {
     const d = document.createElement("span");
     d.className = "def"; d.setAttribute("role", "note");
     d.innerHTML = `<b>${esc(t.n || b.dataset.t[0].toUpperCase() + b.dataset.t.slice(1))}:</b> ${own(t.d)}`;
-    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div,.bl,.tl>div>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
+    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div>div,.bl,.tl>div>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
     if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back")) host.after(d); else host.append(d);
     b.classList.add("on"); b.setAttribute("aria-expanded", "true");
     openTerm = { b, d };
@@ -776,7 +788,7 @@ function explainer(x, key) {
     return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs"><p class="pk">${own(p.pk || "Each step has its example right beside it, in the same order.")}</p>${p.pairs.map(([a, b]) => `<div class="pair"><div><small>How it works</small>${own(a)}</div><div><small>Example</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
   }).join("");
   const src = (x.src || []).map(([t, u]) => link(u, esc(t))).join(", ");
-  return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`;
+  return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}${x.quiet ? "</div>" : `<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`}`;
 }
 
 // ---------- Dates and numbers ----------
@@ -874,7 +886,7 @@ async function load() {
     S.state = S.home ? "saved" : "none";
   }
   clearTimeout(timer);
-  if (!$("[data-card][aria-expanded=true],.fold.open,.t.on")) render(); else pendingRender = true;
+  if (!$("[data-card][aria-expanded=true],.fold.open,.t.on")) render(); else { pendingRender = true; $("#fresh").outerHTML = freshLine(); }
 }
 let pendingRender = false;
 async function loadForum(sec) {
@@ -1102,7 +1114,7 @@ function vLearn(r) {
   const i = Math.max(0, LEARN.findIndex((x) => x.id === r.sub)), c = LEARN[i], n = LEARN[i + 1];
   let body = "";
   if (c.id === "versions") body = `<div class="card mk"><div class="pills" role="tablist" aria-label="Uniswap versions">${["v1", "v2", "v3", "v4"].map((v) => `<button class="pill" role="tab" data-ver="${v}" aria-selected="${v === vNow}">Version ${v[1]}</button>`).join("")}</div><div class="pane mk" data-pane="v">${explainer(VERSIONS[vNow], "learn-versions")}</div></div><div class="card mk rise" id="compare">${cmpView()}</div>`;
-  else if (c.id === "unichain") body = `<div class="card mk">${explainer(c.x, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain")}</div>` : ""}`;
+  else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain")}</div>` : ""}`;
   else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="sm">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
@@ -1110,26 +1122,28 @@ function vLearn(r) {
 }
 function compare(a, b) {
   const V = ["v1", "v2", "v3", "v4"], [x, y] = [a, b].map((v) => V.indexOf(v)).sort((p, q) => p - q);
-  const o = { from: V[x], to: V[y], added: [], removed: [], changed: [], same: [] };
+  const o = { from: V[x], to: V[y], added: [], removed: [], changed: [], same: [], gone: [] };
   for (const f of FEATURES) {
     const p = f.v[x], q = f.v[y];
-    if (!p && !q) continue;
-    const via = y - x > 1 && p !== q ? V.slice(x + 1, y + 1).find((_, k) => f.v[x + 1 + k] !== f.v[x + k]) : null;
-    const tail = via && via !== V[y] ? ` (first came in with ${via})` : "";
+    const between = V.slice(x + 1, y).map((v, k) => [v, f.v[x + 1 + k]]);
+    if (!p && !q) { const had = between.filter(([, t]) => t); if (had.length) o.gone.push(`**${f.n}:** only in ${had.map(([v]) => v).join(" and ")}. ${had[0][1]}`); continue; }
+    const mid = between.filter(([, t], k, l) => t && t !== p && t !== q && (!k || l[k - 1][1] !== t));
+    const since = V.slice(x + 1, y).find((v, k) => f.v.slice(x + 1 + k, y + 1).every((t) => t === q));
+    const tail = since ? ` (since ${since})` : "";
     if (!p) o.added.push(`**${f.n}:** ${q}${tail}`);
     else if (!q) o.removed.push(`**${f.n}:** ${p}`);
-    else if (p !== q) o.changed.push({ n: f.n + tail, p, q });
-    else o.same.push(`**${f.n}:** ${p}`);
+    else if (p !== q) o.changed.push({ n: f.n, p, q, mid, tail });
+    else { const d = between.filter(([, t]) => t !== p); o.same.push(`**${f.n}:** ${p}${d.length ? ` Not so in ${d.map(([v]) => v).join(" and ")}: ${d[0][1].charAt(0).toLowerCase()}${d[0][1].slice(1)}` : ""}`); }
   }
   return o;
 }
 function cmpView() {
   const o = compare(...cmp), same = cmp[0] === cmp[1];
   const opt = (sel) => ["v1", "v2", "v3", "v4"].map((v) => `<option value="${v}" ${v === sel ? "selected" : ""}>Version ${v[1]}</option>`).join("");
-  const blk = (cls, h, l) => (l.length ? `<div class="${cls}"><h5>${h}</h5><ul>${l.map((t) => (t.n ? `<li>${own(`**${t.n}**`)}<br>Before: ${own(t.p)}<br>Now: ${own(t.q)}</li>` : `<li>${own(t)}</li>`)).join("")}</ul></div>` : "");
+  const blk = (cls, h, l) => (l.length ? `<div class="${cls}"><h5>${h}</h5><ul>${l.map((t) => (t.n ? `<li>${own(`**${t.n}**`)}<br>${o.from}: ${own(t.p)}${t.mid.map(([v, x]) => `<br>${v}: ${own(x)}`).join("")}<br>${o.to}${esc(t.tail)}: ${own(t.q)}</li>` : `<li>${own(t)}</li>`)).join("")}</ul></div>` : "");
   return `<div class="row"><h3>Compare any two versions</h3></div><p class="mut" style="margin:8px 0 18px">Pick them in either order. The change is always shown from the older one to the newer one.</p>
   <div class="cmpsel"><label for="cmp-a">First<select id="cmp-a">${opt(cmp[0])}</select></label><span>and</span><label for="cmp-b">Second<select id="cmp-b">${opt(cmp[1])}</select></label></div>
-  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p style="font-size:20px;font-weight:300;margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}</div>`}</div>`;
+  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p style="font-size:20px;font-weight:300;margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}${blk("s", "Came and went in between", o.gone)}</div>`}</div>`;
 }
 function tripView() {
   const s = TRIP[stop];
