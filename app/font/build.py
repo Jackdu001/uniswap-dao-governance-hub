@@ -2,7 +2,7 @@
 
 Uniswap's app uses Basel Grotesk, which is sold by its maker, so no part of it is in here. Inter is under the
 SIL Open Font License 1.1 (OFL.txt), which allows changed versions. "Hub Sans" is Inter's large-size drawing in
-two fixed weights, the two that Uniswap uses, with only Latin letters, so that it is small enough to be stored inside the page.
+two fixed weights, with only Latin letters, so that it is small enough to be stored inside the page.
 
     python3 build.py <inter-latin-standard-normal.woff2 from the npm package @fontsource-variable/inter>
 """

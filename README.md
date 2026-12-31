@@ -7,7 +7,7 @@
 </h3>
 
 <p align="center">
-  <a href="#status"><img src="https://img.shields.io/badge/Status-new%20look%20in%20progress-C08A16" alt="Status: new look in progress"></a>
+  <a href="#status"><img src="https://img.shields.io/badge/Status-done-4D9440" alt="Status: done"></a>
   <a href="https://snapshot.box/#/s:uniswapgovernance.eth"><img src="https://img.shields.io/badge/Snapshot-test%20votes-C08A16" alt="Snapshot: test votes"></a>
   <a href="https://cactushq.xyz/gov/uniswap"><img src="https://img.shields.io/badge/Cactus-real%20votes-2F66B3" alt="Cactus: real votes"></a>
   <a href="https://gov.uniswap.org"><img src="https://img.shields.io/badge/Forum-gov.uniswap.org-D6156C" alt="Forum: gov.uniswap.org"></a>
@@ -21,7 +21,7 @@ explains each one in plain words, and sends an alert when there is something to 
 It only reads and explains. It never asks for a wallet, and it never votes for you.
 
 <p align="center">
-  <img src="assets/app.jpg" width="100%" alt="Three screens of the app side by side on a phone: a proposal's explainer with a diagram of how fees turn into burned UNI, the Learn page on Unichain, and the Learn page on how a version 1 pool works.">
+  <img src="assets/app.jpg" width="100%" alt="Three screens of the app side by side on a phone, in its dark look: a proposal's explainer with a chart of how many chains charge a fee before and after the vote, the Home page, and the Learn page that follows one swap through Unichain.">
 </p>
 
 This is a personal project. It is not made by, approved by or connected to Uniswap Labs, the
@@ -77,8 +77,8 @@ technical word opens its own short explanation when you tap it.
 
 ## Status
 
-The app runs, and its look is being redesigned. It checks Snapshot, Cactus and the forum twice a day, at 10:17 AM and
-8:17 PM New York time.
+The app is done and running. It checks Snapshot, Cactus and the forum twice a day, at 10:17 AM
+and 8:17 PM New York time.
 
 The app itself is private, so there is no public link to it. This repository holds all of its code.
 To look around with made-up numbers, run `node app/build.mjs`, start any local web server in this
