@@ -102,7 +102,7 @@ ol.st>li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:35
 .t.q{color:inherit;border-bottom:1px dotted #9db4d8}.nd.d .t,.vs .vh b+b .t{color:#fff;border-color:#b9c6ff}
 .dark .t{color:#fff;border-color:#b9c6ff}.dark .how .t{color:#0b4f97;border-color:#5b8fd0}.t:hover{background:#e8f1fc;color:#0b4f97}.t.on{background:#d9e8fb;border-bottom-style:solid;border-radius:4px 4px 0 0}
 .def{display:block;margin:10px 0 12px!important;background:#e8f1fc;border-radius:14px;padding:13px 16px;font-size:15.5px;line-height:1.55;color:#1a2c5a;font-weight:400;animation:fade .25s;letter-spacing:0;text-align:left}
-.def b{font-weight:650}.tl>.def{margin:0 0 16px!important}
+.def b{font-weight:650}.tl>.def{margin:0 0 16px!important}.key>.def{margin:0!important}
 .dark>.def,.hero .def{color:#1a2c5a}
 .pairs{display:grid;gap:12px}
 .pairs .pk{font-size:14.5px;color:var(--soft)}

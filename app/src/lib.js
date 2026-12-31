@@ -167,8 +167,8 @@ function tapTerm(b) {
     const d = document.createElement("span");
     d.className = "def"; d.setAttribute("role", "note");
     d.innerHTML = `<b>${esc(t.n || b.dataset.t[0].toUpperCase() + b.dataset.t.slice(1))}:</b> ${own(t.d)}`;
-    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div>div,.bl,.tl>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
-    if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back,.tl>div")) host.after(d); else host.append(d);
+    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div,.bl,.tl>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
+    if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back,.tl>div,.key>div")) host.after(d); else host.append(d);
     b.classList.add("on"); b.setAttribute("aria-expanded", "true");
     openTerm = { b, d };
   }
@@ -212,7 +212,7 @@ function explainer(x, key) {
     const cls = !vis ? "" : p.wide || (p.fig && ["vs", "fan"].includes(p.fig.type)) || p.pairs ? "wide" : `side ${side++ % 2 ? "flip" : ""}`;
     const paras = [].concat(p.p || []).map((t) => `<p>${own(t)}</p>`).join("");
     const after = [].concat(p.after || []).map((t) => `<p>${own(t)}</p>`).join("");
-    return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs"><p class="pk">${own(p.pk || "Each step has its example right beside it, in the same order.")}</p>${p.pairs.map(([a, b]) => `<div class="pair"><div><small>How it works</small>${own(a)}</div><div><small>Example</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
+    return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs"><p class="pk">${own(p.pk || "Each step comes with its own example, in the same order.")}</p>${p.pairs.map(([a, b]) => `<div class="pair"><div><small>How it works</small>${own(a)}</div><div><small>Example</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
   }).join("");
   const src = (x.src || []).map(([t, u]) => link(u, esc(t))).join(", ");
   return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}${x.quiet ? "</div>" : `<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`}`;

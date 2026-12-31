@@ -15,7 +15,7 @@ const HOW = {
         { a: "Anyone can press the button", t: "Executed", s: "The code runs and the change is real", k: "d" }] },
         p: ["The first two stages are a conversation. They're off-chain, so they can stop a bad idea, but they can't move money or change a contract.", "The last three are binding. Once a proposal passes the on-chain vote, no person decides whether to honor it. The code carries it out."] },
       { h: "Three numbers decide the on-chain vote", p: "They work like rules for a shareholder meeting: who may put an item on the ballot, how many votes make it valid, and which side has more.",
-        pk: "Each rule has its example right beside it, in the same order.", pairs: [
+        pk: "Each rule comes with its own example, in the same order.", pairs: [
         ["To put a proposal on-chain, an address needs {{threshold}} UNI of voting power behind it.", "An author holds 200,000 UNI and is delegated 900,000 more. That's 1.1 million, so they can submit."],
         ["At least {{quorum}} UNI must vote for it. This is the quorum, and only votes in favor count toward it.", "38 million vote for and 0 against. It still fails, because 38 is under 40."],
         ["More UNI must vote for it than against it.", "45 million for and 46 million against. It passes the quorum but fails, because more voted no."]] },
