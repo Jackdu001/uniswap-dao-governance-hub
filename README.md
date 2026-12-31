@@ -1,44 +1,76 @@
-<p align="center">
+<h3 align="center">
   <picture>
-    <source media="(max-width: 640px)" srcset="assets/banner-phone.svg">
-    <img src="assets/banner.svg" width="100%" alt="Uniswap DAO Governance Hub. Know what you're voting on.">
-  </picture>
-</p>
-
-**The people who hold UNI, Uniswap's token, get to vote on how Uniswap is run. This hub will tell you when there is something to vote on, and explain it in plain words before you decide.**
-
-> **Status: being built.** The plan is finished and the app comes next. A picture of it goes here once it exists.
-
-## How a proposal becomes real
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="Uniswap DAO Governance Hub" width="420">
+  </picture><br><br>
+  Know what the Uniswap DAO is voting on, before you vote
+</h3>
 
 <p align="center">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/journey-phone.svg">
-    <img src="assets/journey.svg" width="100%" alt="Five steps. One, an idea is written up on the forum. Two, a test vote is held on Snapshot. Three, the real vote is held on-chain. Four, there is a waiting period. Five, the change is carried out. The hub will send alerts at steps two, three and five.">
-  </picture>
+  <a href="#status"><img src="https://img.shields.io/badge/Status-being%20built-D97706" alt="Status: being built"></a>
+  <a href="https://snapshot.box/#/s:uniswapgovernance.eth"><img src="https://img.shields.io/badge/Snapshot-test%20votes-C08A16" alt="Snapshot: test votes"></a>
+  <a href="https://cactushq.xyz/gov/uniswap"><img src="https://img.shields.io/badge/Cactus-real%20votes-2F66B3" alt="Cactus: real votes"></a>
+  <a href="https://gov.uniswap.org"><img src="https://img.shields.io/badge/Forum-gov.uniswap.org-D6156C" alt="Forum: gov.uniswap.org"></a>
+  <a href="https://github.com/Uniswap/URCs"><img src="https://img.shields.io/badge/URCs-official%20copies-4D9440?logo=github&logoColor=white" alt="URCs: official copies on GitHub"></a>
 </p>
 
-Some proposals skip the test vote and go straight to the real one, so the hub will watch both.
+People who hold **UNI**, Uniswap's token, vote on how Uniswap is run. The proposals are spread
+over several sites and written for insiders. This hub will bring them together in one app,
+explain each one in plain words, and send an alert when there is something to vote on.
+
+It will only read and explain. It will never ask for a wallet, and it will never vote for you.
+
+This is a personal project. It is not made by, approved by or connected to Uniswap Labs, the
+Uniswap Foundation or the Uniswap DAO.
+
+- [How it works](#how-it-works)
+- [What it will show](#what-it-will-show)
+- [Who it is for](#who-it-is-for)
+- [Where the information comes from](#where-the-information-comes-from)
+- [Status](#status)
+
+## How it works
+
+A proposal moves through five steps, and the hub will follow it from start to finish:
+
+1. **Idea.** Someone posts it on the Uniswap forum, and people respond.
+2. **Test vote.** A vote on Snapshot shows how much support it has. It changes nothing by
+   itself, and some proposals skip it.
+3. **Real vote.** The binding vote takes place on-chain, which means on the blockchain itself.
+4. **Waiting period.** A proposal that passes is held for a set time, called a timelock, before
+   anything changes.
+5. **Carried out.** The change is executed and takes effect.
+
+A proposal that fails the real vote stops there.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/pipeline-phone.svg">
+    <img src="assets/pipeline.svg" width="100%" alt="The path of a proposal. One, an idea is posted on the forum. Two, a test vote on Snapshot, which some proposals skip. Three, the binding vote on-chain. Four, a waiting period. Five, the change is carried out. Alongside it, the hub will read forum posts quietly, explain each vote and send alerts when it is posted, open, closing soon and decided, explain the wait, and send an alert when the change is executed.">
+  </picture>
+</p>
 
 ## What it will show
 
-- 🏛️ **Home:** what is open for voting, what the DAO's treasury holds, how much UNI has been burned, and who has the most voting power.
-- 🗳️ **Proposals:** each one with its original text, a plain explainer, the votes, and the main arguments people made.
-- 💬 **Forum:** the newest posts and official requests for comment, with the background you need to follow them.
-- 🌊 **Learn Uniswap:** liquidity pools, versions 1 to 4, hooks and Unichain, taught from zero with drawings.
+| Screen | What is on it |
+|---|---|
+| **Home** | Open votes, what the DAO's treasury holds, how much UNI has been burned, and who has the most voting power |
+| **Proposals** | The original text, a plain explainer, the votes, and the main arguments on each side |
+| **Forum** | The newest posts and Uniswap Requests for Comment (URCs), with the background needed to follow them |
+| **Learn Uniswap** | Liquidity pools, versions 1 to 4, hooks and Unichain, explained from zero |
 
 ## Who it is for
 
-Anyone who wants a say in Uniswap but doesn't speak fluent crypto. Every technical word will open its own short explanation when you tap it.
-
-## What it will never do
-
-It will never ask for your wallet, and it will never vote for you. It only reads public information and explains it.
+Anyone who wants to follow or vote on Uniswap proposals without already being an expert. Every
+technical word will open its own short explanation when you tap it.
 
 ## Where the information comes from
 
-[Snapshot](https://snapshot.box/#/s:uniswapgovernance.eth) · [Cactus](https://cactushq.xyz/gov/uniswap) · [Uniswap forum](https://gov.uniswap.org) · [Official requests for comment](https://github.com/Uniswap/URCs)
+- [Snapshot](https://snapshot.box/#/s:uniswapgovernance.eth): test votes
+- [Cactus](https://cactushq.xyz/gov/uniswap): on-chain votes, treasury, delegates and UNI burns
+- [Uniswap forum](https://gov.uniswap.org): ideas and discussion
+- [Uniswap/URCs](https://github.com/Uniswap/URCs): the official text and status of each URC
 
----
+## Status
 
-<p align="center"><sub>This is a personal project. It is not made by, approved by or connected to Uniswap Labs, the Uniswap Foundation or the Uniswap DAO.</sub></p>
+The plan is finished and the app is not built yet. A picture of it will go here once it exists.
