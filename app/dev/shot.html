@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>Uniswap DAO, picture for the README</title><meta name="viewport" content="width=device-width">
 <style>body{margin:0;height:900px;width:1560px;background:linear-gradient(115deg,#dcecff,#f3f0ff 55%,#ffeaf3);display:flex;gap:60px;align-items:center;justify-content:center;overflow:hidden}iframe{border:8px solid #131a3f;border-radius:44px;background:#fff;width:390px;height:812px;flex:none;box-shadow:0 26px 60px rgba(30,40,110,.28)}</style></head>
 <body><script>
-// Three phones side by side, for the picture on the front page: shot.html#home~0,learn-unichain~600,proposal-105~900~[data-ptab=explain]
+// Three phones side by side, for the picture on the front page: shot.html#proposal-105~2150~[data-ptab=explain],learn-unichain~0,learn-versions~900
 for (const s of decodeURIComponent(location.hash.slice(1)).split(",")) {
   const [x, y, tap] = s.split("~"), f = document.createElement("iframe"), q = new URLSearchParams({ still: "", y: y || 0 }); if (tap) q.set("tap", tap);
   f.title = x; f.src = "index.html?" + q + "#" + x; document.body.append(f);

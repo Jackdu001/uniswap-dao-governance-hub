@@ -34,7 +34,7 @@ const tap = new URLSearchParams(location.search).get("tap");
 document.open(); window.claude = keep; document.write(html); document.close();
 if (tap) setTimeout(async () => { for (const s of tap.split("|")) { document.querySelectorAll(s).forEach((e) => e.click()); await new Promise((r) => setTimeout(r, 80)); } }, 700);
 // ?y=3000 starts further down, and ?still turns the fade-in off, for looking at long screens in pieces.
-const more = new URLSearchParams(location.search); if (more.has("still")) setTimeout(() => { const q = document.createElement("style"); q.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}.jump{position:relative!important}"; document.head.append(q); }, 500); if (more.get("y")) setTimeout(() => scrollTo(0, +more.get("y")), 1600);
+const more = new URLSearchParams(location.search); if (more.has("still")) setTimeout(() => { const q = document.createElement("style"); q.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}.jump{position:relative!important}html{scrollbar-width:none}"; document.head.append(q); }, 500); if (more.get("y")) setTimeout(() => scrollTo(0, +more.get("y")), 1600);
 </script>
 </body>
 </html>
