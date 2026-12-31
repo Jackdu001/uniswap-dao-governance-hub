@@ -2,7 +2,7 @@
 <style>
 @keyframes d1{to{transform:translateX(-360px)}}@keyframes d2{to{transform:translateX(288px)}}
 @keyframes l1{to{transform:translateX(-110px)}}@keyframes l2{to{transform:translateX(88px)}}
-@keyframes bob{50%{transform:translateY(-7px)}}@keyframes up{0%{transform:translateY(60px);opacity:0}25%{opacity:1}80%{opacity:.8}100%{transform:translateY(-150px);opacity:0}}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes up{0%{transform:translateY(60px);opacity:0}25%{opacity:1}80%{opacity:.8}100%{transform:translateY(-24px);opacity:0}}
 @keyframes ping{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.1);opacity:0}}
 .w1{animation:d1 13s linear infinite}.w2{animation:d2 19s linear infinite}.w3{animation:d1 9s linear infinite}
 .l1{animation:l1 6s linear infinite}.l2{animation:l2 8s linear infinite}.bob{animation:bob 7s ease-in-out infinite}
@@ -81,10 +81,10 @@
 <circle cx="589" cy="173" r="1.2" fill="#fff" opacity="0.8"/>
 <circle cx="360" cy="220" r="313.5" fill="url(#gl)"/>
 <g class="b" style="animation-delay:-2.6s"><circle cx="50.4" cy="710" r="20" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/><path d="M42 710l6 6.6l11 -14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g class="b" style="animation-delay:-4.0s"><circle cx="115.2" cy="760" r="10" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
-<g class="b" style="animation-delay:-5.4s"><circle cx="194.4" cy="746" r="13" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
-<g class="b" style="animation-delay:-6.8s"><circle cx="532.8" cy="754" r="11" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
-<g class="b" style="animation-delay:-8.2s"><circle cx="612" cy="736" r="15" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-4.0s"><circle cx="93.6" cy="760" r="10" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-5.4s"><circle cx="129.6" cy="746" r="13" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-6.8s"><circle cx="590.4" cy="754" r="11" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-8.2s"><circle cx="626.4" cy="736" r="15" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
 <g class="b" style="animation-delay:-9.6s"><circle cx="669.6" cy="694" r="22" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/><path d="M660.4 694l6.6 7.3l12.1 -15.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
 <path class="w2" d="M-288 780q72 -34 144 0t144 0t144 0t144 0t144 0t144 0t144 0t144 0V905H-288Z" fill="#ffb3dc" opacity=".5"/><path class="w1" d="M0 802q90 -40 180 0t180 0t180 0t180 0t180 0t180 0V905H0Z" fill="#ff5db4" opacity=".85"/><path class="w3" d="M0 832q90 -30 180 0t180 0t180 0t180 0t180 0t180 0V905H0Z" fill="#f0117c"/>
 <g class="bob"><g transform="translate(360 220) scale(1.65)"><circle r="87" fill="url(#in)"/><g clip-path="url(#orb)">

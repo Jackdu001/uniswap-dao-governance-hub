@@ -2,7 +2,7 @@
 <style>
 @keyframes d1{to{transform:translateX(-0px)}}@keyframes d2{to{transform:translateX(0px)}}
 @keyframes l1{to{transform:translateX(-110px)}}@keyframes l2{to{transform:translateX(88px)}}
-@keyframes bob{50%{transform:translateY(-7px)}}@keyframes up{0%{transform:translateY(60px);opacity:0}25%{opacity:1}80%{opacity:.8}100%{transform:translateY(-150px);opacity:0}}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes up{0%{transform:translateY(60px);opacity:0}25%{opacity:1}80%{opacity:.8}100%{transform:translateY(0px);opacity:0}}
 @keyframes ping{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.1);opacity:0}}
 .w1{animation:d1 13s linear infinite}.w2{animation:d2 19s linear infinite}.w3{animation:d1 9s linear infinite}
 .l1{animation:l1 6s linear infinite}.l2{animation:l2 8s linear infinite}.bob{animation:bob 7s ease-in-out infinite}

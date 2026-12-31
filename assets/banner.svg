@@ -81,10 +81,10 @@
 <circle cx="813" cy="213" r="1.6" fill="#fff" opacity="0.5"/>
 <circle cx="640" cy="158" r="212.8" fill="url(#gl)"/>
 <g class="b" style="animation-delay:-2.6s"><circle cx="89.6" cy="502" r="20" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/><path d="M81.2 502l6 6.6l11 -14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g class="b" style="animation-delay:-4.0s"><circle cx="204.8" cy="552" r="10" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
-<g class="b" style="animation-delay:-5.4s"><circle cx="345.6" cy="538" r="13" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
-<g class="b" style="animation-delay:-6.8s"><circle cx="947.2" cy="546" r="11" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
-<g class="b" style="animation-delay:-8.2s"><circle cx="1088" cy="528" r="15" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-4.0s"><circle cx="166.4" cy="552" r="10" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-5.4s"><circle cx="230.4" cy="538" r="13" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-6.8s"><circle cx="1049.6" cy="546" r="11" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
+<g class="b" style="animation-delay:-8.2s"><circle cx="1113.6" cy="528" r="15" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/></g>
 <g class="b" style="animation-delay:-9.6s"><circle cx="1190.4" cy="486" r="22" fill="#fff" fill-opacity=".16" stroke="#ffd9ef" stroke-width="2"/><path d="M1181.2 486l6.6 7.3l12.1 -15.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
 <path class="w2" d="M-512 572q128 -34 256 0t256 0t256 0t256 0t256 0t256 0t256 0t256 0V645H-512Z" fill="#ffb3dc" opacity=".5"/><path class="w1" d="M0 594q160 -40 320 0t320 0t320 0t320 0t320 0t320 0V645H0Z" fill="#ff5db4" opacity=".85"/><path class="w3" d="M0 624q160 -30 320 0t320 0t320 0t320 0t320 0t320 0V645H0Z" fill="#f0117c"/>
 <g class="bob"><g transform="translate(640 158) scale(1.12)"><circle r="87" fill="url(#in)"/><g clip-path="url(#orb)">
