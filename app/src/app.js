@@ -291,7 +291,7 @@ function cmpView() {
 }
 function tripView() {
   const s = TRIP[stop];
-  return `<h4 style="font-size:21px;margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain-" + (stop + 1))}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
+  return `<h4 style="margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain-" + (stop + 1))}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
 }
 
 // ---------- Taps ----------
