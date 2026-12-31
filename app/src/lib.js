@@ -118,6 +118,9 @@ for (const [key, t] of Object.entries(TERMS)) for (const w of [key, ...(t.a || [
 TERM_LIST.sort((a, b) => b[0].length - a[0].length);
 const termKey = new Map(TERM_LIST.map(([w, k]) => [w.toLowerCase(), k]));
 const reTerm = new RegExp(`(?<![\\w$@./#-])(${TERM_LIST.map(([w]) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w@]|\\.\\w|-\\w)`, "gi");
+// Everyday uses of words that also have a technical meaning. These stay plain text, so nobody taps into the wrong definition.
+const PLAIN = /\b(?:sign|signs|signed|signing|hold|holds|enter|entering|legal|under an?|side|employment|service) contracts?\b|\bcontracts?\b(?= (?:with the (?:Foundation|DAO)|law))|\bcontract registry\b|\blarge blocks? of\b|\bblocks? (?:the|a|an|inbound|outbound|of shares)\b|\b(?:in|out)bound block\b|\bnever pools\b|\baudit(?=s? (?:committee|the|of|trail))|\baudited (?:financials?|accounts?|statements?)\b|\bchain of\b|\bat stake\b|\binformation bridge\b|\bLayer 1(?= \(Database)|\bLiquidity Book\b|\bActive Liquidity Framework\b|\b(?!Uniswap\b|With\b|But\b|If\b|Is\b|When\b|The\b|And\b|Because\b|So\b|While\b|As\b|That\b|By\b|Since\b|For\b|Only\b|Before\b|After\b|Then\b|What\b|Why\b|Can\b|Did\b|Until\b)[A-Z]\w+ (?:Labs|Foundation)\b/g;
+const PROPER = /^(foundation|labs|cactus|tally|snapshot|sentinels?|franchiser|gauntlet)$/; // names, not everyday words: "a foundation" is not the Uniswap Foundation
 const caps = (w) => /^[A-Z0-9-]{2,}s?$/.test(w);
 function markTerms(root) {
   const skip = "a,code,pre,button,.t,.def,h1,h2,h3,h5,select,option,svg,.nt,[data-md],output,.chip,label";
@@ -126,10 +129,13 @@ function markTerms(root) {
   while (w.nextNode()) if (w.currentNode.nodeValue.trim().length > 1 && !w.currentNode.parentElement.closest(skip)) list.push(w.currentNode);
   for (const n of list) {
     const s = n.nodeValue;
+    const plain = [...s.matchAll(PLAIN)].map((x) => [x.index, x.index + x[0].length]);
     reTerm.lastIndex = 0;
     let m, at = 0, f = null;
     while ((m = reTerm.exec(s))) {
+      if (plain.some(([a, b]) => m.index >= a && m.index < b)) continue;
       const key = termKey.get(m[1].toLowerCase());
+      if (PROPER.test(m[1])) continue;
       const spelled = TERM_LIST.find((x) => x[0].toLowerCase() === m[1].toLowerCase())[0];
       if (caps(spelled) && spelled !== m[1]) continue; // acronyms only match in capitals
       f ??= document.createDocumentFragment();
@@ -212,7 +218,7 @@ function explainer(x, key) {
     const cls = !vis ? "" : p.wide || (p.fig && ["vs", "fan"].includes(p.fig.type)) || p.pairs ? "wide" : `side ${side++ % 2 ? "flip" : ""}`;
     const paras = [].concat(p.p || []).map((t) => `<p>${own(t)}</p>`).join("");
     const after = [].concat(p.after || []).map((t) => `<p>${own(t)}</p>`).join("");
-    return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs"><p class="pk">${own(p.pk || "Each step comes with its own example, in the same order.")}</p>${p.pairs.map(([a, b]) => `<div class="pair"><div><small>How it works</small>${own(a)}</div><div><small>Example</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
+    return `<div class="part ${cls} rise">${p.h ? `<h4>${own(p.h)}</h4>` : ""}${paras}${p.ol ? `<ol class="st">${p.ol.map((t) => `<li>${own(t)}</li>`).join("")}</ol>` : ""}${p.pairs ? `<div class="pairs">${p.pk ? `<p class="pk">${own(p.pk)}</p>` : ""}${p.pairs.map(([a, b]) => `<div class="pair"><div><small>${esc((p.lab || ["How it works"])[0])}</small>${own(a)}</div><div><small>${esc((p.lab || [0, "Example"])[1])}</small>${own(b)}</div></div>`).join("")}</div>` : ""}${p.fig ? figure(p.fig) : ""}${p.sim ? `<div class="sim" data-sim="${esc(p.sim)}"></div>` : ""}${after}${p.go ? `<a class="btn out go" href="${esc(p.go[0])}">${esc(p.go[1])}</a>` : ""}</div>`;
   }).join("");
   const src = (x.src || []).map(([t, u]) => link(u, esc(t))).join(", ");
   return `<div class="x">${x.open ? `<p class="open1">${own(x.open)}</p>` : ""}${chk.note ? `<p class="upd">${own(chk.note)}</p>` : ""}${parts}${x.quiet ? "</div>" : `<p class="src nt">Last checked ${esc(day(chk.date || x.checked || CHECKED))}. ${src ? `Sources: ${src}.` : ""}</p></div>`}`;

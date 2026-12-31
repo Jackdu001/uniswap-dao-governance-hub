@@ -1,12 +1,12 @@
 // The cases that rarely happen, with made-up votes. Run: node special.mjs [show]
 import { decide } from "./alerts.mjs";
 const show = process.argv.includes("show"), L = "2027-01-01T00:00:00Z", iso = (h) => new Date(Date.parse(L) + h * 36e5).toISOString(); let bad = 0, n = 0;
-const T = (name, c, r) => { n++; if (!c) { bad++; console.log("FAIL", name, r && JSON.stringify(r.events), r?.post); } else if (show && r?.post) console.log(`# ${name}\n${r.post}\n`); };
+const T = (name, c, r) => { n++; if (r?.post && r.state) ALL.add(r.post); if (!c) { bad++; console.log("FAIL", name, r && JSON.stringify(r.events), r?.post); } else if (show && r?.post) console.log(`# ${name}\n${r.post}\n`); };
 const sn = (id, o) => ({ id, created: iso(0), title: "[Temp Check] Sample " + id, start: iso(0), end: iso(120), state: "active", scores: [2e7, 5, 0], choices: ["For", "Against", "Abstain"], quorum: 1e7, ...o });
 const ca = (k, o) => ({ n: k, title: "Sample " + k, status: "Active", start: iso(0), end: iso(140), for: "45M", against: "1.2M", ...o });
 const read = (h, s, c, o) => ({ now: iso(h), snapshot: { ok: true, items: s }, cactus: { ok: true, items: c }, forum: { ok: true }, ...o });
 const S0 = { launched: L }, ev = (r) => r.events.join(" | ");
-let r, s;
+let r, s; const ALL = new Set();
 r = decide(S0, read(1, [sn("old", { start: iso(-300), end: iso(-180), state: "closed" })], [ca(1, { status: "Executed", end: iso(-200), executed: iso(-100), start: iso(-340) })])); T("old proposals load quietly", !r.post && r.state.items["s:old"].done && r.state.items["c:1"].done, r);
 r = decide(S0, read(1, [], [ca(2, { status: "Active", start: iso(-60), end: iso(80) })])); T("a vote already open on launch day gets one alert", ev(r) === "c:2 open+posted", r);
 r = decide(S0, read(1, [sn("a")], [])); T("posted and open at once is one alert", ev(r) === "s:a open+posted", r);
@@ -25,7 +25,7 @@ r = decide(s, read(200, [], [ca(7, { status: "Executed", executed: iso(195), tx:
 let q = decide(s, read(141, [], [ca(7, { status: "Queued" })])); T("passed and waiting", ev(q) === "c:7 result" && q.post.includes("two days"), q);
 r = decide(q.state, read(150, [], [ca(7, { status: "Queued" })])); T("quiet while it waits", !r.post, r);
 r = decide(q.state, read(200, [], [ca(7, { status: "Executed", executed: iso(195) })])); T("carried out, transaction link missing", r.post.includes("isn't on the official page yet"), r);
-r = decide(q.state, read(200, [], [ca(7, { status: "Executed", executed: iso(195), offchain: true, record: "https://gov.uniswap.org/t/1" })])); T("carried out off-chain, with a record", r.post.includes("Off-chain. The best official record"), r);
+r = decide(q.state, read(200, [], [ca(7, { status: "Executed", executed: iso(195), offchain: true, record: "https://gov.uniswap.org/t/1" })])); T("carried out off-chain, with a record", r.post.includes("Off-chain. Look it up yourself: the best official record") && r.post.includes("[Official record](https://gov.uniswap.org/t/1)"), r);
 r = decide(q.state, read(200, [], [ca(7, { status: "Executed", offchain: true })])); T("carried out off-chain, no record", r.post.includes("no official record"), r);
 r = decide(q.state, read(600, [], [ca(7, { status: "Expired" })])); T("passed but expired", ev(r) === "c:7 stopped" && r.post.includes("won't be carried out"), r);
 r = decide(q.state, read(160, [], [ca(7, { status: "Canceled" })])); T("cancelled while waiting", ev(r) === "c:7 stopped", r);
@@ -38,4 +38,6 @@ s = decide(S0, read(1, [sn("a")], [])).state; r = decide(s, read(20, [sn("c", { 
 r = decide(s, read(20, [{ id: "a", title: "x", created: iso(0), start: iso(0), end: iso(120), state: "active" }], [])); T("a followed vote whose details weren't read is reported", r.problems.length === 1 && !r.post, r);
 r = decide(s, read(20, [sn("a"), { id: "o", title: "old one", created: iso(-900), start: iso(-900), end: iso(-800), state: "closed" }], [])); T("old votes need no details", !r.problems.length && !r.post, r);
 r = decide(S0, read(121, [sn("a", { state: "closed" }), sn("b", { state: "closed" })], [ca(9)])); T("several at once is one message", r.events.length === 3 && r.post.startsWith("3 Uniswap proposals have news, and you can vote on 1"), r);
+// The chat that passes an alert on may take the links out, either the whole link or only its address. Every alert has to survive both.
+for (const p of ALL) for (const [how, t] of [["links gone", p.replace(/\[[^\]]*\]\([^)]*\)/g, "")], ["addresses gone", p.replace(/\]\([^)]*\)/g, "]").replace(/[\[\]]/g, "")]]) { const body = t.split("\n").filter((l) => l.replace(/[ ·\d.]/g, "")).join("\n"); T(`${how}: still complete`, !/https?:/.test(t) && !/[:(]\s*$/m.test(body) && !/\s[.,]/.test(body) && (/ in the app|app's|forum hasn't opened/.test(body)), { events: [how], post: t }); }
 console.log(bad ? `${bad} of ${n} FAILED` : `ALL ${n} SPECIAL CASES PASSED`); process.exitCode = bad ? 1 : 0;

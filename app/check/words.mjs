@@ -13,8 +13,9 @@ export function checkWords(x, at) {
   x.parts.forEach((p, i) => {
     const w = `${at} part ${i + 1}`;
     if (!["p", "ol", "pairs", "fig"].some((k) => p[k])) bad(`${w}: empty`);
-    for (const k of Object.keys(p)) if (!["h", "p", "ol", "pk", "pairs", "fig", "after", "wide", "go", "sim"].includes(k)) bad(`${w}: unknown field ${k}`);
+    for (const k of Object.keys(p)) if (!["h", "p", "ol", "pk", "lab", "pairs", "fig", "after", "wide", "go", "sim"].includes(k)) bad(`${w}: unknown field ${k}`);
     if (p.pairs && !p.pairs.every((q) => q.length === 2 && q.every(str))) bad(`${w}: each pair is [rule, example]`);
+    if (p.lab && !(p.lab.length === 2 && p.lab.every(str))) bad(`${w}: "lab" is two short labels`);
     if (p.ol && !p.ol.every(str)) bad(`${w}: ol holds plain strings`);
     if (p.fig && !(TYPES[p.fig.type]?.(p.fig))) bad(`${w}: figure "${p.fig.type}" has the wrong shape`);
   });

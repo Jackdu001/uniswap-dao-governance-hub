@@ -86,6 +86,8 @@ export function decide(state, read) {
 }
 
 // ---------- Wording ----------
+// The sentences have to work with every link taken out, because the chat that passes an alert on may drop links.
+// So links stand alone on the last line, and the words say where to find the same link in the app.
 const place = { snapshot: "Snapshot", cactus: "Cactus" };
 const link = (t, u) => (/^https:\/\//.test(u || "") ? `[${t}](${u})` : t);
 const votes = (e) => `${num(e.x.for)} for, ${num(e.x.against)} against`;
@@ -94,10 +96,12 @@ const next = (e) => e.site === "snapshot"
   ? e.ph === "passed" ? "Snapshot is only a test vote, so nothing changes yet. The binding vote on Cactus comes next." : e.ph === "cancelled" ? "Nothing changes." : "It stops here, unless the author changes it and tries again."
   : e.ph === "passed" ? "It waits two days before it can be carried out. I'll tell you when that happens." : "Nothing changes.";
 const how = (e) => {
-  if (e.x.offchain) return e.x.record ? `Off-chain. The best official record is ${link("here", e.x.record)}.` : "Off-chain. There's no official record of it yet.";
+  if (e.x.offchain) return e.x.record ? "Off-chain. Look it up yourself: the best official record is linked on its card in the app." : "Off-chain. There's no official record of it yet.";
   const at = e.x.executed ? ` on ${when(e.x.executed)}` : "";
-  return `On-chain${at}. ${e.x.tx ? `Look it up yourself: ${link("the transaction on Etherscan", "https://etherscan.io/tx/" + e.x.tx)}.` : "The transaction link isn't on the official page yet."}`;
+  return `On-chain${at}. ${e.x.tx ? "Look it up yourself: the transaction on Etherscan is linked on its card in the app." : "The transaction link isn't on the official page yet."}`;
 };
+const proof = (e) => (e.kind !== "executed" ? "" : e.x.offchain ? (e.x.record ? link("Official record", e.x.record) : "") : e.x.tx ? link("Transaction on Etherscan", "https://etherscan.io/tx/" + e.x.tx) : "");
+const votable = (e) => e.kind === "open" || e.kind === "closing";
 const headline = (e) => ({
   posted: `A new Uniswap proposal is up: ${e.x.title}.`,
   open: e.soon ? `You can vote now on ${e.x.title}, and it closes soon.` : `You can vote now on ${e.x.title}.`,
@@ -127,18 +131,22 @@ function write(events, down, now) {
   const blocks = [];
   if (events.length === 1) {
     const e = events[0];
-    blocks.push(headline(e) + (e.x.gist ? `\n\n${e.x.gist}` : ""), lines(e, now).map(([a, b]) => `- **${a}:** ${b}`).join("\n"), link(e.kind === "open" || e.kind === "closing" ? "Open the vote page" : "Open the official page", e.x.url));
+    blocks.push(headline(e) + (e.x.gist ? `\n\n${e.x.gist}` : ""), lines(e, now).map(([a, b]) => `- **${a}:** ${b}`).join("\n"));
+    blocks.push(votable(e) ? `To vote, open its card in the app and tap the link to ${place[e.site]}.` : e.kind === "posted" ? "The link to vote is already on its card in the app." : proof(e) ? "" : `Its card in the app links to the official page on ${place[e.site]}.`);
+    blocks.push([proof(e), link(votable(e) ? `Vote on ${place[e.site]}` : `Official page on ${place[e.site]}`, e.x.url)].filter((t) => /^\[/.test(t)).join(" · "));
   } else if (events.length) {
-    const vote = events.filter((e) => e.kind === "open" || e.kind === "closing").length;
+    const vote = events.filter(votable).length;
     const n = new Set(events.map((e) => e.x.title)).size;
     blocks.push(n === 1 ? `Two things happened with ${events[0].x.title}.` : `${n} Uniswap proposals have news${vote === n ? ", and you can vote on all of them now" : vote ? `, and you can vote on ${vote} of them now` : ""}.`);
     // When every result leads to the same next step, say that step once, at the end.
     const same = events.every((e) => e.kind === "result" && next(e) === next(events[0]));
-    blocks.push(events.map((e, i) => { const t = short(e, now, !same); return `${i + 1}. **${e.x.title}:** ${t}${/[.]$/.test(t) ? "" : "."} ${link("Official page", e.x.url)}`; }).join("\n"));
+    blocks.push(events.map((e, i) => { const t = short(e, now, !same); return `${i + 1}. **${n === 1 && events[0].site !== events[1].site ? place[e.site] : e.x.title}:** ${t}${/[.]$/.test(t) ? "" : "."}`; }).join("\n"));
     if (same) blocks.push(next(events[0]).replace(/^It /, "Each one "));
+    blocks.push(vote ? "To vote, open the proposal's card in the app and tap the vote link." : "Each proposal's card in the app has its official links.");
+    blocks.push(events.map((e, i) => [link(`${i + 1}. ${votable(e) ? "Vote" : "Official"} page`, e.x.url), proof(e)].filter((t) => /^\[/.test(t)).join(" · ")).join("\n"));
   }
-  for (const s of down) blocks.push(s === "forum" ? "The forum hasn't opened for my last 3 checks, so new posts aren't loading. Votes aren't affected." : `${SITES[s]} hasn't opened for my last 3 checks, so you could miss a vote there. Until it's back, look at ${link(SITES[s] + " yourself", s === "cactus" ? "https://cactushq.xyz/gov/uniswap/proposals" : "https://snapshot.box/#/s:uniswapgovernance.eth")}.`);
-  return blocks.join("\n\n");
+  for (const s of down) blocks.push(s === "forum" ? "The forum hasn't opened for my last 3 checks, so new posts aren't loading. Votes aren't affected." : `${SITES[s]} hasn't opened for my last 3 checks, so you could miss a vote there. Until it's back, look at ${SITES[s]} yourself. The app's Proposals screen links to it.`);
+  return blocks.filter(Boolean).join("\n\n");
 }
 
 if (process.argv[1]?.endsWith("alerts.mjs") && process.argv.length > 4) {

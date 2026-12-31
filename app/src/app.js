@@ -172,7 +172,7 @@ function vProposals() {
   const list = P.filter(f[pFilter]);
   return `<section class="sec"><div class="wrap">${top}</div><div class="pills" role="tablist" aria-label="Filter proposals">${Object.keys(f).map((k) => `<button class="pill" role="tab" data-filter="${k}" aria-selected="${k === pFilter}">${k}</button>`).join("")}</div>
   <div class="wrap mk" style="padding-top:22px">${list.map(pCard).join("") || `<div class="card"><p class="load">${pFilter === "Open" ? "No vote is open right now." : "None in the latest set."}</p></div>`}
-  <div class="card rise" style="margin-top:34px"><div class="row"><h3>From passed to carried out</h3>${how("timelock", "How the timelock works")}</div><p class="mut" style="margin-top:8px">A proposal that passes waits two days before anything changes.</p>${howBox("timelock")}</div></div></section>`;
+  <div class="card rise" style="margin-top:34px"><div class="row"><h3>From passed to carried out</h3>${how("timelock", "How the timelock works")}</div><p class="mut" style="margin-top:8px">A proposal that passes waits two days before anything changes.</p>${howBox("timelock")}</div><p class="mut" style="text-align:center;margin-top:28px">Older votes are on ${link("https://cactushq.xyz/gov/uniswap/proposals", "Cactus")} and ${link("https://snapshot.box/#/s:uniswapgovernance.eth", "Snapshot")}.</p></div></section>`;
 }
 function pCard(p) {
   const st = stageOf(p), v = openVote(p);
@@ -188,8 +188,8 @@ function pBody(p) {
 }
 function voteBox(p) {
   const v = openVote(p) || votes(p).at(-1) || p.cactus || p.snap;
-  const open = !!openVote(p);
-  return `<div class="box"><p><b>${open ? `Vote on ${esc(v.site)}` : "Official page"}</b><br><span class="mut">${open ? "Tapping the link may open Safari, where your wallet isn't connected. Copy it and paste it into your wallet's own browser instead." : "Voting has ended. The page still shows every vote."}</span></p><div class="links"><a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open ${esc(v.site)}</a><button class="btn out" data-copy="${esc(v.url)}">Copy the link</button></div></div>`;
+  const open = !!openVote(p), soon = !open && Date.now() < +new Date(v.start);
+  return `<div class="box"><p><b>${open ? `Vote on ${esc(v.site)}` : soon ? `Voting opens ${esc(when(v.start))}` : "Official page"}</b><br><span class="mut">${open || soon ? `${soon ? "This is the page where you'll vote. " : ""}Tapping the link may open Safari, where your wallet isn't connected. Copy it and paste it into your wallet's own browser instead.` : "Voting has ended. The page still shows every vote."}</span></p><div class="links"><a class="btn" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open ${esc(v.site)}</a><button class="btn out" data-copy="${esc(v.url)}">Copy the link</button></div></div>`;
 }
 function track(p) {
   const s = p.stage, failed = ["Failed", "Cancelled"].includes(s);
@@ -208,7 +208,7 @@ function pPane(p, tab) {
   tl.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
   const box = (v, need) => figure({ type: "bars", title: `${v.site}: ${v.result}`, rows: [{ l: "For", v: +v.for, t: num(v.for), c: 3 }, { l: "Against", v: +v.against, t: num(v.against), c: 1 }, { l: "Abstain", v: +v.abstain, t: num(v.abstain), c: 5 }], mark: { v: v.need, l: `Needs ${num(v.need)} UNI voting for. ${v.for >= v.need ? "Reached." : "Not reached."}` }, cap: `${(+v.voters).toLocaleString("en-US")} addresses voted.` });
   return `<div class="grid2" style="align-items:start"><div>${p.cactus ? box({ site: "On-chain vote", ...p.cactus }) : ""}${p.snap ? `<div style="${p.cactus ? "margin-top:16px" : ""}">${box({ site: "Snapshot", ...p.snap })}</div>` : ""}</div><div>${FIG.time({ steps: tl.map((x) => [when(x[0]), x[1], x[2]]) })}
-  <div class="links" style="margin-top:20px">${p.cactus?.tx ? `<a class="btn out" href="https://etherscan.io/tx/${esc(p.cactus.tx)}" target="_blank" rel="noopener noreferrer">See the execution on Etherscan</a>` : p.stage === "Executed" || p.stage === "Passed" ? `<span class="mut">${esc(p.record || "No official execution record was found.")}</span>` : ""}${p.cactus && p.snap ? `<a class="btn out" href="${esc(p.snap.url)}" target="_blank" rel="noopener noreferrer">Open the Snapshot vote</a>` : ""}</div></div></div>`;
+  <div class="links" style="margin-top:20px">${p.cactus?.tx ? `<a class="btn out" href="https://etherscan.io/tx/${esc(p.cactus.tx)}" target="_blank" rel="noopener noreferrer">See the execution on Etherscan</a>` : p.stage === "Executed" || p.stage === "Passed" ? `<span class="mut">${mdInline(p.record || "No official execution record was found.")}</span>` : ""}${p.cactus && p.snap ? `<a class="btn out" href="${esc(p.snap.url)}" target="_blank" rel="noopener noreferrer">Open the Snapshot vote</a>` : ""}</div></div></div>`;
 }
 function toggleCard(b) {
   const f = b.nextElementSibling, inner = f.firstElementChild, on = b.getAttribute("aria-expanded") !== "true";

@@ -72,6 +72,7 @@ if (val(H.treasury?.total) > 1e6 && H.treasury.assets?.length) {
 if (val(H.burn?.total) >= val(home.burn.data.total)) {
   const b = H.burn, d = structuredClone(home.burn.data), day = now.slice(0, 10), v = +(val(b.total) / 1e6).toFixed(1);
   if (d.points.at(-1).d === day) d.points.at(-1).v = v; else if ((Date.parse(day) - Date.parse(d.points.at(-1).d)) / 864e5 >= 6 || d.points.length < 6) d.points.push({ d: day, v }); else d.points[d.points.length - 1] = { d: day, v };
+  facts.burnAll = Math.round(100 + val(b.total) / 1e6) + " million"; facts.circ = `about ${Math.round(900 - val(b.total) / 1e6)} million`; // 1 billion were created, and 100 million were burned at once in 2025
   put("set", "home/burn", { ...d, total: Math.round(val(b.total)).toLocaleString("en-US"), ...(b.rate && { rate: (val(b.rate) / 1e6).toFixed(1).replace(/\.0$/, "") + " million" }), ...(b.pct && { pct: b.pct }), ...(b.chains?.length && { chains: b.chains.map(([n, x]) => ({ n, v: val(x) })).sort((p, q) => q.v - p.v) }), read: now }, home.burn.version);
 } else if (R.cactus?.ok) warn.push("burn total was not read, or went down");
 if (H.delegates?.top?.length >= 5) {
