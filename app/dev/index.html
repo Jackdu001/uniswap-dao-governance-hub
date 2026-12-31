@@ -29,7 +29,10 @@ const col = (c, f = () => true) => ({ get: async () => ({ docs: Object.entries(d
 window.claude = { use: async (n) => (n === "db" && !location.search.includes("nodb") ? { collection: (c) => ({ ...col(c), where: (k, _, v) => col(c, (d) => d[k] === v) }) } : null) };
 const html = await (await fetch("../index.html")).text();
 const keep = window.claude;
+// ?tap=selector|selector presses those things once the page is ready, so an opened state can be looked at.
+const tap = new URLSearchParams(location.search).get("tap");
 document.open(); window.claude = keep; document.write(html); document.close();
+if (tap) setTimeout(async () => { for (const s of tap.split("|")) { document.querySelectorAll(s).forEach((e) => e.click()); await new Promise((r) => setTimeout(r, 80)); } }, 700);
 </script>
 </body>
 </html>
