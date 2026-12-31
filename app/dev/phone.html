@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><title>Uniswap DAO, one phone screen</title><meta name="viewport" content="width=device-width">
 <style>html,body{margin:0;background:#0b0c11;overflow:hidden}body{display:flex}div{width:880px;height:956px;overflow:hidden;position:relative;flex:none}iframe{border:0;width:440px;height:956px;position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(2)}div+div iframe{top:-956px}</style></head>
-<body><div></div><div></div><script>
+<body><div aria-hidden="true"></div><div aria-hidden="true"></div><script>
 // One screen at iPhone width, drawn twice as large so pictures of it are sharp. The left half of the window is the top of the screen, the right half the bottom: phone.html#home~600~[data-how=voting]
 setTimeout(() => { for (const d of document.querySelectorAll("div")) { const [x, y, tap] = decodeURIComponent(location.hash.slice(1)).split("~"), f = document.createElement("iframe"), q = new URLSearchParams({ y: y || 0, still: "bar" }); if (tap) q.set("tap", tap);
   f.title = x; f.src = "index.html?" + q + "#" + x; d.append(f); } }, 6000);
