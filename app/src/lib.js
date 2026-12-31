@@ -167,8 +167,8 @@ function tapTerm(b) {
     const d = document.createElement("span");
     d.className = "def"; d.setAttribute("role", "note");
     d.innerHTML = `<b>${esc(t.n || b.dataset.t[0].toUpperCase() + b.dataset.t.slice(1))}:</b> ${own(t.d)}`;
-    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div>div,.bl,.tl>div>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
-    if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back")) host.after(d); else host.append(d);
+    const host = b.closest("p,li,.nd,figcaption,.vr,td,.pair>div,.key>div>div,.bl,.tl>div,h4,.res,.facts>div,.think>div,.ttl,.mark,.ar,.back") || b.parentElement;
+    if (host.matches("p,h4,figcaption,.ttl,.bl,.mark,.vr,.ar,.back,.tl>div")) host.after(d); else host.append(d);
     b.classList.add("on"); b.setAttribute("aria-expanded", "true");
     openTerm = { b, d };
   }
