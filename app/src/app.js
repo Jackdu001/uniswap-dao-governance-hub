@@ -133,7 +133,7 @@ function vHome() {
   const t = h.treasury, b = h.burn, d = h.delegates;
   const mx = Math.max(...d.top.map((x) => x.v));
   return `<section class="sec wrap mk">${liveCard}</section>
-  <section class="sec wrap mk"><div class="head rise"><h2>What the DAO owns, burns and answers to</h2></div>
+  <section class="sec wrap mk"><div class="head rise"><p class="eye">The numbers</p><h2>What the DAO owns, burns and answers to</h2></div>
   <div class="card rise"><div class="row"><h3>Treasury</h3>${how("treasury")}</div>
     <p class="big" style="margin-top:16px">${esc(t.total)}</p><p class="mut">${esc(t.note)}</p>
     <div style="margin-top:20px">${t.assets.slice(0, 1).map(asset).join("")}</div>
@@ -166,7 +166,7 @@ const stageOf = (p) => (isOpen(p) ? "Open" : p.stage === "Open" ? "Counting" : p
 let pFilter = "All";
 function vProposals() {
   const P = S.proposals;
-  const top = `<div class="head rise"><h2>${P ? `The latest ${P.length}, newest first` : "The latest proposals"}</h2><p>One card per proposal, even when it was voted on in two places. Tap one to open it.</p></div>`;
+  const top = `<div class="head rise"><p class="eye">Every vote</p><h2>${P ? `The latest ${P.length}, newest first` : "The latest proposals"}</h2><p>One card per proposal, even when it was voted on in two places. Tap one to open it.</p></div>`;
   if (!P) return `<section class="sec wrap">${top}<p class="load">${S.state === "none" ? "The proposals need the saved data, which can't be reached right now." : "Loading proposals…"}</p></section>`;
   const f = { All: () => true, Open: isOpen, Executed: (p) => p.stage === "Executed", "Did not pass": (p) => ["Failed", "Cancelled"].includes(p.stage) };
   const list = P.filter(f[pFilter]);
@@ -226,7 +226,7 @@ function toggleCard(b) {
 function vForum(r) {
   const cur = FORUM.find((f) => f.id === r.sub) || FORUM[0];
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
-  <section class="wrap" style="padding-top:34px"><div class="head"><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
+  <section class="wrap" style="padding-top:34px"><div class="head"><p class="eye">Forum section</p><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
   ${cur.about ? `<div class="card mk rise">${explainer(cur.about, "forum-" + cur.id)}</div>` : ""}
   ${cur.none ? "" : `<div class="head" style="margin:44px auto 20px"><h2 style="font-size:32px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
   ${cur.go ? `<p style="text-align:center;margin-top:24px"><a class="btn" href="${cur.go[0]}">${esc(cur.go[1])}</a></p>` : ""}
@@ -261,7 +261,7 @@ function vLearn(r) {
   else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain-more")}</div>` : ""}`;
   else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
-  <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="sm">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
+  <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="eye">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
   <div class="nav2" style="margin-top:28px">${i ? `<a class="btn out" href="#learn-${LEARN[i - 1].id}">Back</a>` : "<span></span>"}${n ? `<a class="btn" href="#learn-${n.id}">Next: ${esc(n.name)}</a>` : `<a class="btn" href="#proposals">Now read a proposal</a>`}</div></section>`;
 }
 function compare(a, b) {

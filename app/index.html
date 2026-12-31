@@ -13,7 +13,7 @@
 html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16.5px/1.6 "Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
-h1,h2,h3{font-weight:300;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;text-wrap:balance}
 a{color:var(--blue2);text-underline-offset:3px;overflow-wrap:anywhere}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #6aa7ef;outline-offset:2px;border-radius:8px}
@@ -47,6 +47,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 /* sections */
 .sec{padding-top:64px}
 .sec:last-child{padding-bottom:72px}
+.eye{font-size:13px!important;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)!important;margin:0 0 12px!important}
+#view{position:relative}#view::before{content:"";position:absolute;z-index:-1;inset:-90px 0 auto;height:760px;pointer-events:none;background:radial-gradient(46% 60% at 20% 12%,rgba(150,196,250,.42),transparent 70%),radial-gradient(44% 56% at 62% 2%,rgba(255,176,170,.34),transparent 72%),radial-gradient(34% 50% at 92% 20%,rgba(206,176,250,.36),transparent 72%)}
 .head{text-align:center;max-width:42em;margin:0 auto 28px}
 .head h2{font-size:clamp(32px,4.6vw,46px);line-height:1.12}
 .head p,.hero p{text-wrap:balance}.x p,.mut{text-wrap:pretty}.head p{margin-top:12px;color:var(--soft);font-size:18px}
@@ -994,7 +996,7 @@ function vHome() {
   const t = h.treasury, b = h.burn, d = h.delegates;
   const mx = Math.max(...d.top.map((x) => x.v));
   return `<section class="sec wrap mk">${liveCard}</section>
-  <section class="sec wrap mk"><div class="head rise"><h2>What the DAO owns, burns and answers to</h2></div>
+  <section class="sec wrap mk"><div class="head rise"><p class="eye">The numbers</p><h2>What the DAO owns, burns and answers to</h2></div>
   <div class="card rise"><div class="row"><h3>Treasury</h3>${how("treasury")}</div>
     <p class="big" style="margin-top:16px">${esc(t.total)}</p><p class="mut">${esc(t.note)}</p>
     <div style="margin-top:20px">${t.assets.slice(0, 1).map(asset).join("")}</div>
@@ -1027,7 +1029,7 @@ const stageOf = (p) => (isOpen(p) ? "Open" : p.stage === "Open" ? "Counting" : p
 let pFilter = "All";
 function vProposals() {
   const P = S.proposals;
-  const top = `<div class="head rise"><h2>${P ? `The latest ${P.length}, newest first` : "The latest proposals"}</h2><p>One card per proposal, even when it was voted on in two places. Tap one to open it.</p></div>`;
+  const top = `<div class="head rise"><p class="eye">Every vote</p><h2>${P ? `The latest ${P.length}, newest first` : "The latest proposals"}</h2><p>One card per proposal, even when it was voted on in two places. Tap one to open it.</p></div>`;
   if (!P) return `<section class="sec wrap">${top}<p class="load">${S.state === "none" ? "The proposals need the saved data, which can't be reached right now." : "Loading proposals…"}</p></section>`;
   const f = { All: () => true, Open: isOpen, Executed: (p) => p.stage === "Executed", "Did not pass": (p) => ["Failed", "Cancelled"].includes(p.stage) };
   const list = P.filter(f[pFilter]);
@@ -1087,7 +1089,7 @@ function toggleCard(b) {
 function vForum(r) {
   const cur = FORUM.find((f) => f.id === r.sub) || FORUM[0];
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
-  <section class="wrap" style="padding-top:34px"><div class="head"><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
+  <section class="wrap" style="padding-top:34px"><div class="head"><p class="eye">Forum section</p><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
   ${cur.about ? `<div class="card mk rise">${explainer(cur.about, "forum-" + cur.id)}</div>` : ""}
   ${cur.none ? "" : `<div class="head" style="margin:44px auto 20px"><h2 style="font-size:32px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
   ${cur.go ? `<p style="text-align:center;margin-top:24px"><a class="btn" href="${cur.go[0]}">${esc(cur.go[1])}</a></p>` : ""}
@@ -1122,7 +1124,7 @@ function vLearn(r) {
   else if (c.id === "unichain") body = `<div class="card mk">${explainer({ ...c.x, quiet: true }, "learn-unichain")}<div id="trip" style="margin-top:28px">${tripView()}</div></div>${c.more ? `<div class="card mk rise">${explainer(c.more, "learn-unichain-more")}</div>` : ""}`;
   else body = `<div class="card mk">${explainer(c.x, "learn-" + c.id)}</div>`;
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Learn topics">${LEARN.map((x) => `<a class="pill" href="#learn-${x.id}" aria-current="${x === c}">${esc(x.name)}</a>`).join("")}</div>
-  <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="sm">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
+  <section class="wrap" style="padding-top:34px;padding-bottom:72px"><div class="head"><p class="eye">Step ${i + 1} of ${LEARN.length}</p><h2>${esc(c.title)}</h2><p class="mk">${own(c.lead)}</p></div>${body}
   <div class="nav2" style="margin-top:28px">${i ? `<a class="btn out" href="#learn-${LEARN[i - 1].id}">Back</a>` : "<span></span>"}${n ? `<a class="btn" href="#learn-${n.id}">Next: ${esc(n.name)}</a>` : `<a class="btn" href="#proposals">Now read a proposal</a>`}</div></section>`;
 }
 function compare(a, b) {

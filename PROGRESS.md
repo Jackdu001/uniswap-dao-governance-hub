@@ -22,5 +22,6 @@ What is done, and what comes next. Updated with every step.
 - `app/build.mjs` joins the page into one file, `app/index.html`. Run `node app/build.mjs`.
 - `app/check/` is the twice-a-day check: `alerts.mjs` decides which alerts to send, `check.mjs` updates the numbers,
   `words.mjs` checks new explainers. `special.mjs` and `replay.mjs` are its tests.
-- `app/dev/` opens the page with made-up numbers, to check the layout.
+- `app/dev/` opens the page with made-up numbers. `audit.html` there presses everything at four widths and lists
+  whatever is cut off, overlaps or sticks out.
 - Live numbers and the original forum posts are kept in the app's own database, not here.

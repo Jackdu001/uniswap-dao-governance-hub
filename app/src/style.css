@@ -3,7 +3,7 @@
 html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16.5px/1.6 "Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
-h1,h2,h3{font-weight:300;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;text-wrap:balance}
 a{color:var(--blue2);text-underline-offset:3px;overflow-wrap:anywhere}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #6aa7ef;outline-offset:2px;border-radius:8px}
@@ -37,6 +37,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 /* sections */
 .sec{padding-top:64px}
 .sec:last-child{padding-bottom:72px}
+.eye{font-size:13px!important;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)!important;margin:0 0 12px!important}
+#view{position:relative}#view::before{content:"";position:absolute;z-index:-1;inset:-90px 0 auto;height:760px;pointer-events:none;background:radial-gradient(46% 60% at 20% 12%,rgba(150,196,250,.42),transparent 70%),radial-gradient(44% 56% at 62% 2%,rgba(255,176,170,.34),transparent 72%),radial-gradient(34% 50% at 92% 20%,rgba(206,176,250,.36),transparent 72%)}
 .head{text-align:center;max-width:42em;margin:0 auto 28px}
 .head h2{font-size:clamp(32px,4.6vw,46px);line-height:1.12}
 .head p,.hero p{text-wrap:balance}.x p,.mut{text-wrap:pretty}.head p{margin-top:12px;color:var(--soft);font-size:18px}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Uniswap DAO, layout audit</title><style>body{margin:20px;font:15px/1.5 system-ui}iframe{border:1px solid #999;height:900px}pre{white-space:pre-wrap}</style></head>
+<body><h1>Layout audit</h1><p id="s">Running…</p><pre id="o"></pre><div id="f"></div>
+<script>
+// Opens every screen at several widths with made-up numbers, presses everything, and lists what is cut off, overlaps or sticks out. audit.html?w=360,390,700,1280
+const W = (new URLSearchParams(location.search).get("w") || "360,390,700,1280").split(",").map(Number), out = document.querySelector("#o"), S = document.querySelector("#s");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let found = 0, looked = 0, pressed = 0, terms = 0; const seen = new Set();
+const say = (w, r, m) => { const k = w + m; if (seen.has(k)) return; seen.add(k); found++; out.textContent += `${w}px ${r}: ${m}\n`; };
+const ROUTES = ["home", "proposals", ...["rfc", "urc", "temp", "fees", "foundation", "service", "delegation", "meta", "site", "v4", "cfm", "consensus", "uncat"].map((x) => "forum-" + x), ...["pools", "versions", "hooks", "uniswapx", "unichain", "tokens"].map((x) => "learn-" + x)];
+function look(w, r, win) {
+  const d = win.document, iw = d.documentElement.clientWidth, name = (e) => `<${e.tagName.toLowerCase()}${e.className && e.className.baseVal === undefined ? "." + String(e.className).trim().split(/\s+/).join(".") : ""}> "${e.textContent.trim().replace(/\s+/g, " ").slice(0, 50)}"`;
+  if (d.documentElement.scrollWidth > iw + 1) say(w, r, `the page scrolls sideways by ${d.documentElement.scrollWidth - iw}px`);
+  for (const e of d.querySelectorAll("#view *, .hero *, .jump *, footer *")) {
+    const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue; looked++;
+    const st = win.getComputedStyle(e); if (st.visibility === "hidden" || e.closest("svg") && e.tagName !== "text") continue;
+    if (!e.closest(".pills") && (b.right > iw + 1.5 || b.left < -1.5) && !e.closest(".sr")) say(w, r, `sticks out ${name(e)}`);
+    if (!e.closest("svg") && e.childElementCount === 0 && e.textContent.trim() && e.scrollWidth > e.clientWidth + 2 && st.display !== "inline" && !e.closest(".pills")) say(w, r, `text wider than its box ${name(e)}`);
+    if (st.overflow === "hidden" && !e.closest(".fold") && e.scrollWidth > e.clientWidth + 2) say(w, r, `cut off ${name(e)}`);
+    if (e.matches("button,a.btn,a.pill,select,.jump a") && b.height < 43) say(w, r, `small to tap (${Math.round(b.height)}px) ${name(e)}`);
+  }
+  for (const s of d.querySelectorAll("figure svg, .sim svg")) { // words inside drawings
+    const sb = s.getBoundingClientRect(), t = [...s.querySelectorAll("text")].map((x) => [x, x.getBoundingClientRect()]).filter((x) => x[1].width);
+    if (!sb.width) continue;
+    t.forEach(([x, b], i) => { if (b.left < sb.left - 6 || b.right > sb.right + 6) say(w, r, `drawing text leaves the drawing "${x.textContent}"`); if (b.height < 11) say(w, r, `drawing text is tiny (${b.height.toFixed(1)}px) "${x.textContent}"`);
+      t.slice(i + 1).forEach(([y, c]) => { const ox = Math.min(b.right, c.right) - Math.max(b.left, c.left), oy = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top); if (ox > 2 && oy > 3) say(w, r, `drawing texts overlap "${x.textContent}" and "${y.textContent}"`); }); });
+  }
+  for (const box of d.querySelectorAll("#view .nd,.key>div,.bl,.pair,.vr>div,.tl>div,.ar,.asset,.meta,.facts>div,.track,.row,.stops,.cmpsel,.links,.nav2")) { // neighbours on top of each other
+    const k = [...box.children].map((x) => [x, x.getBoundingClientRect()]).filter((x) => x[1].width && x[1].height && x[0].tagName !== "I");
+    k.forEach(([x, b], i) => k.slice(i + 1).forEach(([y, c]) => { const ox = Math.min(b.right, c.right) - Math.max(b.left, c.left), oy = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top); if (ox > 2 && oy > 3) say(w, r, `overlap ${name(x)} and ${name(y)}`); }));
+  }
+}
+(async () => {
+  for (const w of W) {
+    const f = document.createElement("iframe"); f.style.width = w + "px"; f.src = "index.html" + (w % 100 === 60 ? "?live" : "?x") + "#home"; document.querySelector("#f").replaceChildren(f); await wait(2600);
+    const win = () => f.contentWindow, $$ = (s, r = win().document) => [...r.querySelectorAll(s)];
+    const quiet = win().document.createElement("style"); quiet.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; win().document.head.append(quiet);
+    const press = async (e) => { pressed++; e.click(); await wait(8); };
+    const tapTerms = async (r, scope) => { const got = new Set(); for (const t of $$(".t", scope)) { if (got.has(t.dataset.t) || !t.getBoundingClientRect().width) continue; got.add(t.dataset.t); terms++; t.click(); const n = $$(".def").length; if (n !== 1) say(w, r, `tapping "${t.textContent}" opened ${n} explanations`); else { const b = $$(".def")[0].getBoundingClientRect(), iw = win().document.documentElement.clientWidth; if (b.right > iw + 1 || b.left < 0 || b.width < 150) say(w, r, `explanation of "${t.textContent}" doesn't fit (${Math.round(b.width)}px wide)`); } t.click(); if ($$(".def").length) say(w, r, `"${t.textContent}" doesn't close`); } };
+    for (const r of ROUTES) {
+      S.textContent = `Running ${w}px ${r}…`; win().location.hash = r; await wait(60); look(w, r, win());
+      for (const b of $$("[data-how],[data-more]")) await press(b); look(w, r + " opened", win()); await tapTerms(r, win().document);
+      for (const b of $$("[data-card]")) { await press(b); const c = b.closest("article"); for (const p of $$("[data-ptab],[data-ftab]", c)) { await press(p); look(w, r + " " + b.dataset.card + " " + (p.dataset.ptab || p.dataset.ftab), win()); await tapTerms(r + " " + b.dataset.card, c); } for (const x of $$("[data-ftab=post]", c)) await press(x); for (const x of $$("[data-fullpost]", c)) { await press(x); look(w, r + " full post", win()); } await press(b); }
+      for (const b of $$("[data-ver]")) { await press(b); look(w, r + " " + b.dataset.ver, win()); await tapTerms(r + b.dataset.ver, win().document); }
+      if (r === "learn-versions") for (const a of ["v1", "v2", "v3", "v4"]) for (const z of ["v1", "v2", "v3", "v4"]) { const A = $$("#cmp-a")[0], Z = $$("#cmp-b")[0]; A.value = a; A.dispatchEvent(new (win().Event)("change", { bubbles: true })); const Z2 = $$("#cmp-b")[0]; Z2.value = z; Z2.dispatchEvent(new (win().Event)("change", { bubbles: true })); await wait(5); pressed++; const t = $$("#cmp-out")[0].textContent; if (a === z ? !/same version/.test(t) : !t.includes(`From ${[a, z].sort()[0]} to ${[a, z].sort()[1]}`)) say(w, r, `compare ${a} and ${z} is wrong`); look(w, r + " compare " + a + z, win()); }
+      if (r === "learn-unichain") for (let i = 0; i < 8; i++) { await press($$(".stop")[i]); look(w, r + " stop " + (i + 1), win()); await tapTerms(r + i, win().document); }
+      for (const x of $$("input[type=range]")) for (const v of [x.min, (+x.min + +x.max) / 2, x.max]) { x.value = v; x.dispatchEvent(new (win().Event)("input", { bubbles: true })); await wait(4); look(w, r + " slider " + v, win()); }
+      for (const b of $$("[data-filter]")) { await press(b); look(w, r + " " + b.dataset.filter, win()); }
+      const t = win().document.querySelector("#view").textContent; for (const x of ["undefined", "NaN", "[object", "{{", "**"]) if (t.includes(x)) say(w, r, "shows " + x);
+    }
+  }
+  S.textContent = `DONE. ${found} problems. Widths ${W.join(", ")}. ${pressed} presses, ${terms} terms tapped, ${looked} measurements.`;
+})().catch((e) => { S.textContent = "STOPPED: " + e.message + " " + (e.stack || "").slice(0, 300); });
+</script></body>
+</html>
