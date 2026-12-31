@@ -1,6 +1,6 @@
 # Progress
 
-Every step of the build is done. New proposals and numbers are added by the twice-a-day check, not here.
+The first version is built and tested. Its look is being redesigned, so the last two steps are open again. New proposals and numbers are added by the twice-a-day check, not here.
 
 | Step | State |
 |---|---|
@@ -12,9 +12,10 @@ Every step of the build is done. New proposals and numbers are added by the twic
 | Forum: every section, with background and explainers | Done |
 | Learn Uniswap and every "How it works" | Done |
 | Twice-a-day check and alerts | Done, runs at 10:17 AM and 8:17 PM New York time |
-| Full test of the finished app | Done |
+| New look: dark, crisp, with a firmer font | In progress |
+| Full test on the new look | Not started |
 
-## What the full test covered
+## What the full test of the first version covered
 
 - **Layout:** `app/dev/audit.html` opened every screen at four widths, from a small iPhone to a computer, pressed 1,496
   things and opened 4,137 terms. It found nothing cut off, overlapping or sticking out.

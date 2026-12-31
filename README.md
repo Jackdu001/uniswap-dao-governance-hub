@@ -7,7 +7,7 @@
 </h3>
 
 <p align="center">
-  <a href="#status"><img src="https://img.shields.io/badge/Status-done-4D9440" alt="Status: done"></a>
+  <a href="#status"><img src="https://img.shields.io/badge/Status-new%20look%20in%20progress-C08A16" alt="Status: new look in progress"></a>
   <a href="https://snapshot.box/#/s:uniswapgovernance.eth"><img src="https://img.shields.io/badge/Snapshot-test%20votes-C08A16" alt="Snapshot: test votes"></a>
   <a href="https://cactushq.xyz/gov/uniswap"><img src="https://img.shields.io/badge/Cactus-real%20votes-2F66B3" alt="Cactus: real votes"></a>
   <a href="https://gov.uniswap.org"><img src="https://img.shields.io/badge/Forum-gov.uniswap.org-D6156C" alt="Forum: gov.uniswap.org"></a>
@@ -77,7 +77,7 @@ technical word opens its own short explanation when you tap it.
 
 ## Status
 
-The app is done and running. It checks Snapshot, Cactus and the forum twice a day, at 10:17 AM and
+The app runs, and its look is being redesigned. It checks Snapshot, Cactus and the forum twice a day, at 10:17 AM and
 8:17 PM New York time.
 
 The app itself is private, so there is no public link to it. This repository holds all of its code.
