@@ -68,7 +68,7 @@ function render() {
   pendingRender = false; openTerm = null;
   const r = route();
   const [h, p] = HERO[r.view];
-  $("#hero-t").textContent = h; $("#hero-p").textContent = p;
+  $("#hero-t").textContent = h; $("#hero-w").textContent = r.view === "home" ? "Home" : h; $("#hero-p").textContent = p;
   $("#hero-c").hidden = r.view !== "home";
   document.title = r.view === "home" ? "Uniswap DAO" : `${h} · Uniswap DAO`;
   $$(".jump a").forEach((a) => (a.dataset.v === r.view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
@@ -127,7 +127,7 @@ function vHome() {
   const last = P[0];
   const liveCard = `<div class="card dark"><div class="row"><h2>Live now</h2>${how("voting", "How voting works", "lt")}</div>
     ${live.length ? live.map((p) => { const v = openVote(p); return `<div style="margin-top:22px"><p class="big" data-left="${esc(v.end)}">${left(v.end)}</p><p class="mut">left to vote on ${esc(v.site)}</p><p style="font-size:20px;margin:12px 0 16px">${esc(p.title)}</p><a class="btn lt" href="#proposal-${esc(p.key)}">Open this vote</a></div>`; }).join("")
-      : `<p style="font-size:24px;font-weight:300;line-height:1.35;margin-top:18px">${S.proposals ? "No vote is open right now." : "Checking for open votes…"}</p>${soon.length ? soon.map((p) => `<p style="margin-top:12px">Next: <a href="#proposal-${esc(p.key)}" style="color:#fff">${esc(p.title)}</a> opens in <span data-left="${esc(nextVote(p).start)}">${left(nextVote(p).start)}</span>.</p>`).join("") : last ? `<p class="mut" style="margin-top:10px">The latest was <a href="#proposal-${esc(last.key)}" style="color:#fff">${esc(last.title)}</a>, ${esc(last.stage.toLowerCase())} ${esc(day(last.done || last.sort))}.</p>` : ""}`}
+      : `<p class="lead" style="margin-top:18px">${S.proposals ? "No vote is open right now." : "Checking for open votes…"}</p>${soon.length ? soon.map((p) => `<p style="margin-top:12px">Next: <a href="#proposal-${esc(p.key)}">${esc(p.title)}</a> opens in <span data-left="${esc(nextVote(p).start)}">${left(nextVote(p).start)}</span>.</p>`).join("") : last ? `<p class="mut" style="margin-top:10px">The latest was <a href="#proposal-${esc(last.key)}">${esc(last.title)}</a>, ${esc(last.stage.toLowerCase())} ${esc(day(last.done || last.sort))}.</p>` : ""}`}
     ${howBox("voting")}</div>`;
   if (!h || !h.treasury) return `<section class="sec wrap mk">${liveCard}<div class="card"><p class="load">${S.state === "none" ? "The treasury, burn and delegate numbers need the saved data." : "Loading the numbers…"}</p></div></section>`;
   const t = h.treasury, b = h.burn, d = h.delegates;
@@ -143,7 +143,7 @@ function vHome() {
     ${howBox("treasury")}</div>
   <div class="card rise"><div class="row"><h3>UNI burned</h3><div class="links">${how("burn", "How the burn works")}${how("fees", "Where the fees come from")}</div></div>
     <div class="grid2" style="margin-top:16px;align-items:center"><div><p class="big">${esc(b.total)}</p><p class="mut">UNI burned from fees since ${esc(day(b.since))}, ${esc(b.extra)}</p>
-      <p style="font-size:24px;font-weight:300;margin-top:16px">${esc(b.rate)} UNI a year</p><p class="mut">at the current pace, which is ${esc(b.pct)} of the supply</p></div>
+      <p class="lead" style="margin-top:16px">${esc(b.rate)} UNI a year</p><p class="mut">at the current pace, which is ${esc(b.pct)} of the supply</p></div>
       ${figure({ type: "line", title: "UNI burned so far, in millions", aria: `UNI burned rose from 0 to ${b.total}`, pts: b.points.map((p) => [+new Date(p.d), p.v]), marks: [[+new Date(b.points.at(-1).d), b.points.at(-1).v, `${b.points.at(-1).v}M`, 0, -12, "end"]], x: [day(b.points[0].d), day(b.points.at(-1).d)] })}</div>
     <div class="fold" id="more-burn"><div><div style="padding-top:18px">${FIG.bars({ rows: b.chains.map((c) => ({ l: c.n, v: c.v, t: c.v.toLocaleString("en-US") + " UNI", c: 1 })) })}</div></div></div>
     <button class="btn out" style="margin-top:18px" data-more="more-burn" data-a="Show it chain by chain" data-b="Show less" aria-expanded="false">Show it chain by chain</button>
@@ -228,7 +228,7 @@ function vForum(r) {
   return `<div class="pills" style="padding-top:52px" role="navigation" aria-label="Forum sections">${FORUM.map((f) => `<a class="pill" href="#forum-${f.id}" aria-current="${f === cur}">${esc(f.name)}</a>`).join("")}</div>
   <section class="wrap" style="padding-top:34px"><div class="head"><p class="eye">Forum section</p><h2>${esc(cur.full || cur.name)}</h2><p class="mk">${own(cur.lead)}</p></div>
   ${cur.about ? `<div class="card mk rise">${explainer(cur.about, "forum-" + cur.id)}</div>` : ""}
-  ${cur.none ? "" : `<div class="head" style="margin:44px auto 20px"><h2 style="font-size:32px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
+  ${cur.none ? "" : `<div class="head" style="margin:44px auto 20px"><h2 style="font-size:30px">${esc(cur.latest || "Latest posts")}</h2></div><div id="posts" class="mk"></div>`}
   ${cur.go ? `<p style="text-align:center;margin-top:24px"><a class="btn" href="${cur.go[0]}">${esc(cur.go[1])}</a></p>` : ""}
   <p style="text-align:center;padding:24px 0 72px"><a href="${esc(cur.url)}" target="_blank" rel="noopener noreferrer">Open this section on the forum</a></p></section>`;
 }
@@ -287,11 +287,11 @@ function cmpView() {
   const blk = (cls, h, l) => (l.length ? `<div class="${cls}"><h5>${h}</h5><ul>${l.map((t) => (t.n ? `<li>${own(`**${t.n}**`)}<br>${o.from}: ${own(t.p)}${t.mid.map(([v, x]) => `<br>${v}: ${own(x)}`).join("")}<br>${o.to}${esc(t.tail)}: ${own(t.q)}</li>` : `<li>${own(t)}</li>`)).join("")}</ul></div>` : "");
   return `<div class="row"><h3>Compare any two versions</h3></div><p class="mut" style="margin:8px 0 18px">Pick them in either order. The change is always shown from the older one to the newer one.</p>
   <div class="cmpsel"><label for="cmp-a">First<select id="cmp-a">${opt(cmp[0])}</select></label><span>and</span><label for="cmp-b">Second<select id="cmp-b">${opt(cmp[1])}</select></label></div>
-  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p style="font-size:20px;font-weight:300;margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}${blk("s", "Came and went in between", o.gone)}</div>`}</div>`;
+  <div class="mk" id="cmp-out">${same ? '<p style="margin-top:18px">Those are the same version. Pick two different ones.</p>' : `<p class="lead" style="margin-top:20px">From ${o.from} to ${o.to}</p>${+o.to[1] - +o.from[1] > 1 ? `<p class="mut">This includes everything that came in between.</p>` : ""}<div class="dl">${blk("a", "Added", o.added)}${blk("c", "Changed", o.changed)}${blk("r", "Removed", o.removed)}${blk("s", "Stayed the same", o.same)}${blk("s", "Came and went in between", o.gone)}</div>`}</div>`;
 }
 function tripView() {
   const s = TRIP[stop];
-  return `<h4 style="font-size:23px;font-weight:400;margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain-" + (stop + 1))}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
+  return `<h4 style="font-size:21px;margin-bottom:6px">Follow one swap through Unichain</h4><p class="mut" style="margin-bottom:16px">Tap a stop, or use Next.</p><div class="stops" role="tablist" aria-label="Stops on the journey">${TRIP.map((t, i) => `<button class="stop" role="tab" data-stop="${i}" aria-selected="${i === stop}">${ICON[t.icon]}${esc(t.name)}</button>`).join("")}</div><div class="pane mk" id="stop-out">${explainer({ open: s.open, parts: s.parts, src: s.src }, "learn-unichain-" + (stop + 1))}</div><div class="nav2">${stop ? `<button class="btn out" data-stop="${stop - 1}">Back</button>` : "<span></span>"}${stop < TRIP.length - 1 ? `<button class="btn" data-stop="${stop + 1}">Next: ${esc(TRIP[stop + 1].name)}</button>` : `<button class="btn out" data-stop="0">Start again</button>`}</div>`;
 }
 
 // ---------- Taps ----------
@@ -319,7 +319,7 @@ document.addEventListener("click", (e) => {
   if ((b = q("[data-ver]"))) { vNow = b.dataset.ver; selTab(b); return pane(b, "v", explainer(VERSIONS[vNow], "learn-versions-" + vNow)); }
   if ((b = q("[data-stop]"))) { stop = +b.dataset.stop; openTerm = null; const t = $("#trip"); const y = t.getBoundingClientRect().top; t.innerHTML = tripView(); markTerms($("#stop-out")); after(t); if (y < 0) t.scrollIntoView({ block: "start" }); }
 });
-function showCopy(b) { if (b.nextElementSibling?.matches("input")) return; const i = document.createElement("input"); i.readOnly = true; i.value = b.dataset.copy; i.setAttribute("aria-label", "Link to copy"); i.style.cssText = "width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid #9dbbe0"; b.after(i); i.select(); }
+function showCopy(b) { if (b.nextElementSibling?.matches("input")) return; const i = document.createElement("input"); i.readOnly = true; i.value = b.dataset.copy; i.setAttribute("aria-label", "Link to copy"); i.className = "copy"; b.after(i); i.select(); }
 document.addEventListener("change", (e) => { if (/^cmp-[ab]$/.test(e.target.id)) { cmp[e.target.id === "cmp-a" ? 0 : 1] = e.target.value; openTerm = null; const id = e.target.id; $("#compare").innerHTML = cmpView(); markTerms($("#cmp-out")); $("#" + id).focus(); } });
 document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".t")) { e.preventDefault(); tapTerm(e.target); } if (e.key === "Escape") closeTerm(); });
 addEventListener("hashchange", render);
